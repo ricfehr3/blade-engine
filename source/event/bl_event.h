@@ -85,4 +85,4 @@ void bl_register_event_handler(bl_EventType event_type, bl_EventHandler handler)
 void bl_dispatch_events(void);
 void bl_push_event(bl_Event* event);
 
-#endif // _EVENT_H_
+#endif // _BL_EVENT_H_

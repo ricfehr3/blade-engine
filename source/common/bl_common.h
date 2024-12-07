@@ -37,4 +37,6 @@ typedef BL_S32_OVERRIDE bl_s32;
 typedef int bl_s32;
 #endif
 
+#define BL_NULL (void*)0
+
 #endif // _BL_COMMON_H_
