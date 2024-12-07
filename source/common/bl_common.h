@@ -1,0 +1,40 @@
+#ifndef _BL_COMMON_H_
+#define _BL_COMMON_H_
+
+#ifdef BL_U8_OVERRIDE
+typedef BL_U8_OVERRIDE bl_u8;
+#else
+typedef unsigned char bl_u8;
+#endif
+
+#ifdef BL_S8_OVERRIDE
+typedef BL_S8_OVERRIDE bl_s8;
+#else
+typedef char bl_s8;
+#endif
+
+#ifdef BL_U16_OVERRIDE
+typedef BL_U16_OVERRIDE bl_u16;
+#else
+typedef unsigned short bl_u16;
+#endif
+
+#ifdef BL_S16_OVERRIDE
+typedef BL_S16_OVERRIDE bl_s16;
+#else
+typedef short bl_s16;
+#endif
+
+#ifdef BL_U32_OVERRIDE
+typedef BL_U32_OVERRIDE bl_u32;
+#else
+typedef unsigned int bl_u32;
+#endif
+
+#ifdef BL_S32_OVERRIDE
+typedef BL_S32_OVERRIDE bl_s32;
+#else
+typedef int bl_s32;
+#endif
+
+#endif // _BL_COMMON_H_
