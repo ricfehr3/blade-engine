@@ -1,85 +1,86 @@
-#ifndef _EVENT_H_
-#define _EVENT_H_
+#ifndef _BL_EVENT_H_
+#define _BL_EVENT_H_
 
 /**
- *  Events are tagged with an `EventType` and contain a  `EventParameter`. The
- *  `EventType` is associated with callbacks that register themselves to be
- *  dispatched on an `EventType` match. The `EventParameter` is a union with
+ *  Events are tagged with an `bl_EventType` and contain a  `bl_EventParameter`. The
+ *  `bl_EventType` is associated with callbacks that register themselves to be
+ *  dispatched on an `bl_EventType` match. The `bl_EventParameter` is a union with
  *  default types as well as custom types.
  *
  *  The events can be customized through a set of macros:
  *
- *      CUSTOM_EVENTS_INCLUDE_FILE ->
+ *
+ *      BL_CUSTOM_EVENTS_INCLUDE_FILE ->
  *          The headerfile that contains custom event definitions.
  *          Passed into the compiler
  *
  *          example:
- *             gcc -DCUSTOM_EVENTS_INCLUDE_FILE=\"my_events.h\" ...
+ *             gcc -DBL_CUSTOM_EVENTS_INCLUDE_FILE=\"my_events.h\" ...
  *
  *
- *     CUSTOM_EVENTS ->
- *          Defined in CUSTOM_EVENTS_INCLUDE_FILE, contins custom event types.
+ *     BL_CUSTOM_EVENTS ->
+ *          Defined in BL_CUSTOM_EVENTS_INCLUDE_FILE, contins custom event types.
  *          The name passed will be prefixed with EVENT_TYPE_ and will available
- *          in the `EventType` enum. It uses an X macro to track multiple entries.
+ *          in the `bl_EventType` enum. It uses an X macro to track multiple entries.
  *
  *          example:
- *              #define CUSTOM_EVENTS \
+ *              #define BL_CUSTOM_EVENTS \
  *                  X(LAVA_INCREASE) \
  *                  X(LEVEL_END) \
  *                  X(ENEMY_TRIGGER)
  *
  *
- *     CUSTOM_EVENT_PARAMETERS ->
- *          Defined in CUSTOM_EVENTS_INCLUDE_FILE, contins custom types to be
- *          included in the `EventParameter` union. It directly puts it in the
+ *     BL_CUSTOM_EVENT_PARAMETERS ->
+ *          Defined in BL_CUSTOM_EVENTS_INCLUDE_FILE, contins custom types to be
+ *          included in the `bl_EventParameter` union. It directly puts it in the
  *          union adding a semicolon and newline. Follow example on syntax:
  *
  *          example:
- *              #define CUSTOM_EVENT_PARAMETERS \
+ *              #define BL_CUSTOM_EVENT_PARAMETERS \
  *                  X(MyCoolStruct cool_struct) \
  *                  X(EnemyHitContext hit_context) \
  *                  X(enum SomeCoolType cool_type)
  */
 
-#ifdef CUSTOM_EVENTS_INCLUDE_FILE
-#include CUSTOM_EVENTS_INCLUDE_FILE
+#ifdef BL_CUSTOM_EVENTS_INCLUDE_FILE
+#include BL_CUSTOM_EVENTS_INCLUDE_FILE
 #endif
 
 // tmp
-typedef struct {} Vec2D;
+typedef struct {} bl_Vec2D;
 
 typedef enum {
-    EVENT_TYPE_CHANGE_GAME_STATE,
-    EVENT_TYPE_APPLY_FORCE,
-    #define CUSTOM_EVENT_TYPE START EVENT_TYPE_APPLY_FORCE
-    #ifdef CUSTOM_EVENTS
-    #define X(name) EVENT_TYPE_##name,
-        CUSTOM_EVENTS
+    BL_EVENT_TYPE_CHANGE_GAME_STATE,
+    BL_EVENT_TYPE_APPLY_FORCE,
+    #define BL_CUSTOM_EVENT_TYPE_START BL_EVENT_TYPE_APPLY_FORCE
+    #ifdef BL_CUSTOM_EVENTS
+    #define X(name) BL_EVENT_TYPE_##name,
+        BL_CUSTOM_EVENTS
     #undef X
     #endif
-    EVENT_TYPE_MAX,
-} EventType;
+    BL_EVENT_TYPE_MAX,
+} bl_EventType;
 
 typedef union {
     int integer;
-    Vec2D vec2d;
+    bl_Vec2D vec2d;
     void* ptr;
-    #ifdef CUSTOM_EVENT_PARAMETERS
+    #ifdef BL_CUSTOM_EVENT_PARAMETERS
     #define X(name) name;
-        CUSTOM_EVENT_PARAMETERS
+        BL_CUSTOM_EVENT_PARAMETERS
     #undef X
     #endif
-} EventParameter;
+} bl_EventParameter;
 
 typedef struct {
-    EventParameter param;
-    EventType type;
-} Event;
+    bl_EventParameter param;
+    bl_EventType type;
+} bl_Event;
 
-typedef void (*EventHandler)(Event* event);
+typedef void (*bl_EventHandler)(bl_Event* event);
 
-void register_event_handler(EventType event_type, EventHandler handler);
-void dispatch_events(void);
-void push_event(Event* event);
+void bl_register_event_handler(bl_EventType event_type, bl_EventHandler handler);
+void bl_dispatch_events(void);
+void bl_push_event(bl_Event* event);
 
 #endif // _EVENT_H_
