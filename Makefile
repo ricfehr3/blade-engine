@@ -25,21 +25,23 @@ LIBTONC := $(DEVKITPRO)/libtonc
 # the makefile is found
 #
 #---------------------------------------------------------------------------------
-ENGINEDIRS  := source/common      \
-               source/entity      \
-               source/event       \
-               source/game_state  \
-               source/graphic     \
-               source/input       \
-               source/math        \
-               source/memory      \
-               source/platform    \
-               source/queue
+ENGINEDIRS  := source/common       \
+               source/entity       \
+               source/event        \
+               source/game_state   \
+               source/graphic      \
+               source/input        \
+               source/math         \
+               source/memory       \
+               source/platform     \
+               source/platform/gba \
+               source/queue        \
+               source              \
 TARGET		:= $(notdir $(CURDIR))
 GAMEDIR     := games/breakout
 BUILD		:= build
-SOURCES		:= source $(ENGINEDIRS) $(GAMEDIR)
-INCLUDES	:= include $(ENGINEDIRS) $(GAMEDIR)
+SOURCES		:= $(ENGINEDIRS) $(GAMEDIR)
+INCLUDES	:= $(ENGINEDIRS) $(GAMEDIR)
 DATA		:=
 MUSIC		:=
 GRAPHICS	:= graphics

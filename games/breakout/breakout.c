@@ -1,4 +1,7 @@
+#include "blade.h"
+
 int main() {
-    while(1);
+    bl_init();
+    bl_run();
     return 0;
 }
