@@ -2,7 +2,7 @@
 #define _BL_QUEUE_H_
 
 #include "bl_common.h"
-#include "tonc.h"
+#include "bl_memory.h"
 
 typedef struct {
     void* events;
@@ -15,7 +15,7 @@ typedef struct {
 // TODO: custom memcpy overriden in system
 inline void push_queue(BLQueue* queue, void* p_entry) {
     void* dest_ptr = queue->events + (queue->tail + queue->size);
-    memcpy32(dest_ptr, p_entry, queue->size / sizeof(bl_u32));
+    BL_MEMCPY(dest_ptr, p_entry, queue->size / sizeof(bl_u32));
     queue->tail = (queue->tail + 1) % queue->len;
 }
 
@@ -28,7 +28,7 @@ inline bl_s32 pop_queue(BLQueue* queue, void* p_entry) {
     }
 
     void* src_ptr = queue->events + (queue->head + queue->size);
-    memcpy32(p_entry, src_ptr, queue->size / sizeof(bl_u32));
+    BL_MEMCPY(p_entry, src_ptr, queue->size / sizeof(bl_u32));
     queue->tail = (queue->tail + 1) % queue->len;
 
     return bl_true;

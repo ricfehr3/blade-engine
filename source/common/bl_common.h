@@ -1,13 +1,21 @@
 #ifndef _BL_COMMON_H_
 #define _BL_COMMON_H_
 
-// TODO: Move to defines file per project
-#define BL_ALIGN
 /**
- * BL_ALIGNMENT_SIZE->
- *    Size in bytes of desired
+ * BL_ALIGN ->
+ *     Align structs to bytes defined by BL_ALIGNMENT_SIZE
+ *
+ * BL_ALIGNMENT_SIZE ->
+ *     Size in bytes of struct alignment size
  */
-#define BL_ALIGNMENT_SIZE 4
+#ifdef BL_ALIGN
+#ifndef BL_ALIGNMENT_SIZE
+#error "BL_ALIGN defined but not BL_ALIGNMENT_SIZE"
+#endif
+#define BL_STRUCT typedef struct __attribute__((aligned(BL_ALIGNMENT_SIZE)))
+#else
+#define BL_STRUCT typedef struct
+#endif
 
 #ifdef BL_U8_OVERRIDE
 typedef BL_U8_OVERRIDE bl_u8;

@@ -74,7 +74,7 @@ typedef union {
     #endif
 } bl_EventParameter;
 
-typedef struct __attribute__((aligned(BL_ALIGNMENT_SIZE))) {
+BL_STRUCT {
     bl_EventParameter param;
     bl_EventType type;
 } bl_Event;
