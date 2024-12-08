@@ -1,6 +1,22 @@
 #ifndef _BL_COMMON_H_
 #define _BL_COMMON_H_
 
+#define BL_PLATFORM_HEADER_FILE "bl_gba.h"
+
+/**
+ * BL_PLATFORM_HEADER_FILE ->
+ *     Headerfile with platform specific configurations, including memory section
+ *     with the following defintions:
+ *         bl_memory.h:
+ *             BL_MEMCPY
+ *             BL_MEMSET
+ */
+#ifndef BL_PLATFORM_HEADER_FILE
+#error "BL_PLATFORM_HEADER_FILE is not defined!"
+#else
+#include BL_PLATFORM_HEADER_FILE
+#endif
+
 /**
  * BL_ALIGN ->
  *     Align structs to bytes defined by BL_ALIGNMENT_SIZE

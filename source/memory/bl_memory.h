@@ -1,21 +1,7 @@
 #ifndef _BL_MEMORY_H_
 #define _BL_MEMORY_H_
 
-
-#define BL_PLATFORM_HEADER_FILE "bl_gba.h"
-
-/**
- * BL_PLATFORM_HEADER_FILE ->
- *     Headerfile with platform specific configurations, including memory section
- *     with the following defintions:
- *         BL_MEMCPY
- *         BL_MEMSET
- */
-#ifndef BL_PLATFORM_HEADER_FILE
-#error "BL_PLATFORM_HEADER_FILE is not defined!"
-#endif
-
-#include BL_PLATFORM_HEADER_FILE
+#include "bl_common.h"
 
 /**
  * BL_MEMCPY ->
