@@ -64,7 +64,7 @@ typedef enum {
 typedef union {
     bl_u32 integer;
     bl_Vec2D vec2d;
-    void* ptr;
+    void* pointer;
     #ifdef BL_CUSTOM_EVENT_PARAMETERS
     #define X(name) name;
         BL_CUSTOM_EVENT_PARAMETERS
@@ -73,7 +73,8 @@ typedef union {
 } bl_EventParameter;
 
 BL_STRUCT {
-    bl_EventParameter param;
+    bl_EventParameter param1;
+    bl_EventParameter param2;
     bl_EventType type;
 } bl_Event;
 

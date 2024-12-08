@@ -1,4 +1,3 @@
-#include "bl_common.h"
 #include "bl_event.h"
 #include "bl_game_state.h"
 
@@ -54,9 +53,9 @@ static bl_GameStateType _current_state = BL_GAME_STATE_INIT;
 /////│                                                     │/////
 /////└─────────────────────────────────────────────────────┘/////
 
-static inline void _check_and_run_state_callback(bl_StateCallback cb);
+static inline void _check_and_run_state_callback(bl_StateCallback cb, void* context);
 static void _change_state_event_handler(bl_Event* event);
-static void _change_state(bl_GameStateType new_state);
+static void _change_state(bl_GameStateType new_state, void* context);
 
 
 /////┌─────────────────────────────────────────────────────┐/////
@@ -70,15 +69,16 @@ void bl_init_game_states(void) {
     bl_register_event_handler(BL_EVENT_TYPE_CHANGE_GAME_STATE, _change_state_event_handler);
 }
 
-// Run update callback of surrent state (if it exitst :) )
+// Run update callback of current state (if it exitst :) )
 void bl_run_state_update(void) {
-    _check_and_run_state_callback(_game_states[_current_state].on_update_cb);
+    _check_and_run_state_callback(_game_states[_current_state].on_update_cb, NULL);
 }
 
-void bl_register_game_state_change_event(bl_GameStateType new_state) {
+void bl_register_game_state_change_event(bl_GameStateType new_state, void* context) {
     bl_Event change_state_event;
     change_state_event.type = BL_EVENT_TYPE_CHANGE_GAME_STATE;
-    change_state_event.param.integer = new_state;
+    change_state_event.param1.integer = new_state;
+    change_state_event.param2.pointer = context;
 
     bl_push_event(&change_state_event);
 }
@@ -94,19 +94,20 @@ bl_GameStateType bl_get_current_game_state(void) {
 /////└─────────────────────────────────────────────────────┘/////
 
 // Check if callback is NULL then run accordingly
-static inline void _check_and_run_state_callback(bl_StateCallback cb) {
-    if(cb) {cb();}
+static inline void _check_and_run_state_callback(bl_StateCallback cb, void* context) {
+    if(cb) {cb(context);}
 }
 
 // Handler for EVENT_TYPE_CHANGE_GAME_STATE
 static void _change_state_event_handler(bl_Event* event) {
-    bl_GameStateType new_state = event->param.integer;
-    _change_state(new_state);
+    bl_GameStateType new_state = event->param1.integer;
+    void* context = event->param1.pointer;
+    _change_state(new_state, context);
 }
 
 // Change the state, run exit and entry callbacks
-static void _change_state(bl_GameStateType new_state) {
-    _check_and_run_state_callback(_game_states[_current_state].on_exit_cb);
+static void _change_state(bl_GameStateType new_state, void* context) {
+    _check_and_run_state_callback(_game_states[_current_state].on_exit_cb, NULL);
     _current_state = new_state;
-    _check_and_run_state_callback(_game_states[_current_state].on_enter_cb);
+    _check_and_run_state_callback(_game_states[_current_state].on_enter_cb, context);
 }

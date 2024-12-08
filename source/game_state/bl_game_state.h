@@ -1,6 +1,8 @@
 #ifndef _BL_GAME_STATES_H_
 #define _BL_GAME_STATES_H_
 
+#include "bl_common.h"
+
 typedef enum {
     BL_GAME_STATE_INIT,
     BL_GAME_STATE_STILL_IMAGE,
@@ -13,9 +15,9 @@ typedef enum {
 } bl_GameStateType;
 
 // used for all state handlers
-typedef void (*bl_StateCallback)(void);
+typedef void (*bl_StateCallback)(void* context);
 
-typedef struct {
+BL_STRUCT {
     bl_StateCallback on_enter_cb;
     bl_StateCallback on_update_cb;
     bl_StateCallback on_exit_cb;
@@ -23,7 +25,7 @@ typedef struct {
 
 void bl_init_game_states(void);
 void bl_run_state_update(void);
-void bl_register_game_state_change_event(bl_GameStateType new_state);
+void bl_register_game_state_change_event(bl_GameStateType new_state, void* context);
 bl_GameStateType bl_get_current_game_state(void);
 
 #endif // _BL_GAME_STATES_H_

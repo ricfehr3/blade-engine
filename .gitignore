@@ -10,3 +10,5 @@ compile_flags.txt
 *.d
 *.o
 *.s
+
+*.gdb_history
