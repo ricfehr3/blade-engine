@@ -2,6 +2,7 @@
 #define _BL_EVENT_H_
 
 #include "bl_common.h"
+#include "bl_math.h"
 
 /**
  *  Events are tagged with an `bl_EventType` and contain a  `bl_EventParameter`. The
@@ -47,9 +48,6 @@
 #ifdef BL_CUSTOM_EVENTS_INCLUDE_FILE
 #include BL_CUSTOM_EVENTS_INCLUDE_FILE
 #endif
-
-// tmp
-typedef struct {} bl_Vec2D;
 
 typedef enum {
     BL_EVENT_TYPE_CHANGE_GAME_STATE,
