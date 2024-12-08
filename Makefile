@@ -25,8 +25,16 @@ LIBTONC := $(DEVKITPRO)/libtonc
 # the makefile is found
 #
 #---------------------------------------------------------------------------------
+ENGINEDIRS  := source/common      \
+               source/entity      \
+               source/event       \
+               source/game_state  \
+               source/graphic     \
+               source/math        \
+               source/memory      \
+               source/platform    \
+               source/queue
 TARGET		:= $(notdir $(CURDIR))
-ENGINEDIRS  := source/common source/entity source/event source/game_state source/graphic source/math source/memory source/platform source/queue
 GAMEDIR     := games/breakout
 BUILD		:= build
 SOURCES		:= source $(ENGINEDIRS) $(GAMEDIR)
