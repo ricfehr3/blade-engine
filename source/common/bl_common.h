@@ -1,6 +1,14 @@
 #ifndef _BL_COMMON_H_
 #define _BL_COMMON_H_
 
+// TODO: Move to defines file per project
+#define BL_ALIGN
+/**
+ * BL_ALIGNMENT_SIZE->
+ *    Size in bytes of desired
+ */
+#define BL_ALIGNMENT_SIZE 4
+
 #ifdef BL_U8_OVERRIDE
 typedef BL_U8_OVERRIDE bl_u8;
 #else
@@ -40,7 +48,7 @@ typedef int bl_s32;
 
 typedef bl_s8 bl_bool;
 
+#define bl_true  1
 #define bl_false 0
-#define bl_true 0
 
 #endif // _BL_COMMON_H_
