@@ -26,10 +26,11 @@ LIBTONC := $(DEVKITPRO)/libtonc
 #
 #---------------------------------------------------------------------------------
 TARGET		:= $(notdir $(CURDIR))
-ENGINEDIRS  := source/common source/event source/game_state source/math source/memory source/platform source/queue
+ENGINEDIRS  := source/common source/entity source/event source/game_state source/graphic source/math source/memory source/platform source/queue
+GAMEDIR     := games/breakout
 BUILD		:= build
-SOURCES		:= source $(ENGINEDIRS)
-INCLUDES	:= include $(ENGINEDIRS)
+SOURCES		:= source $(ENGINEDIRS) $(GAMEDIR)
+INCLUDES	:= include $(ENGINEDIRS) $(GAMEDIR)
 DATA		:=
 MUSIC		:=
 GRAPHICS	:= graphics

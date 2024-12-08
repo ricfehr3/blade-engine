@@ -20,4 +20,11 @@
 #define BL_U32_OVERRIDE  u32
 #define BL_S32_OVERRIDE  s32
 
+#define BL_CUSTOM_SPRITE_ATTRIBUTES \
+    OBJ_ATTR* attribute;            \
+    bl_u32 tile_index;              \
+    bl_u32 palette_bank_index;
+
+#define BL_SPRITE_CUSTOM_INIT
+
 #endif // _BL_GBA_H_
