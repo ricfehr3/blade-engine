@@ -27,7 +27,7 @@
 
 #define BL_SPRITE_CUSTOM_INIT
 
-
+// Inputs
 #define BL_KEY_CURR_STATE_OVERRIDE key_curr_state()
 #define BL_KEY_PREV_STATE_OVERRIDE key_prev_state()
 #define BL_KEY_IS_DOWN_OVERRIDE key_is_down(key)

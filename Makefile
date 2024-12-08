@@ -30,6 +30,7 @@ ENGINEDIRS  := source/common      \
                source/event       \
                source/game_state  \
                source/graphic     \
+               source/input       \
                source/math        \
                source/memory      \
                source/platform    \

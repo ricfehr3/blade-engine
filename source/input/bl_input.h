@@ -3,119 +3,154 @@
 
 #include "bl_common.h"
 
-// custom enum for keys
+/**
+ * key_type is a name for a u32 assumed to be overriden by custom
+ * inputs defined at the platform level. Macros are use since
+ * these function need to be `static inline`. The current required
+ * macro overrides are:
+    BL_KEY_CURR_STATE_OVERRIDE -> bl_u32 bl_key_curr_state(void)
+    BL_KEY_PREV_STATE_OVERRIDE -> bl_u32 bl_key_prev_state(void)
+    BL_KEY_IS_DOWN_OVERRIDE -> bl_u32 bl_key_is_down(key_type key)
+    BL_KEY_IS_UP_OVERRIDE -> bl_u32 bl_key_is_up(key_type key)
+    BL_KEY_WAS_DOWN_OVERRIDE -> bl_u32 bl_key_was_down(key_type key)
+    BL_KEY_WAS_UP_OVERRIDE -> bl_u32 bl_key_was_up(key_type key)
+    BL_KEY_TRANSIT_OVERRIDE -> bl_u32 bl_key_transit(key_type key)
+    BL_KEY_HELD_OVERRIDE -> static inline bl_u32 bl_key_held(key_type key)
+    BL_KEY_HIT_OVERRIDE -> static inline bl_u32 bl_key_hit(key_type key)
+    BL_KEY_RELEASED_OVERRIDE -> static inline bl_u32 bl_key_released(key_type key)
+    BL_KEY_TRI_HORZ_OVERRIDE -> static inline bl_s32 bl_key_tri_horz(void)
+    BL_KEY_TRI_VERT_OVERRIDE -> static inline bl_s32 bl_key_tri_vert(void)
+    BL_KEY_TRI_SHOULDER_OVERRIDE -> static inline bl_s32 bl_key_tri_shoulder(void)
+    BL_KEY_TRI_FIRE_OVERRIDE -> static inline bl_s32 bl_key_tri_fire(void)
+*/
 
-inline bl_u32 bl_key_curr_state(void) {
+typedef bl_u32 key_type;
+
+static inline bl_u32 bl_key_curr_state(void) {
 #ifdef BL_KEY_CURR_STATE_OVERRIDE
-    BL_KEY_CURR_STATE_OVERRIDE;
+    return BL_KEY_CURR_STATE_OVERRIDE;
 #else
-    #error "BL_KEY_CURR_STATE_OVERRIDE is not defined!"
+    #warning "BL_KEY_CURR_STATE_OVERRIDE is not defined!"
+    return 0;
 #endif
 }
 
-inline bl_u32 bl_key_prev_state(void) {
+static inline bl_u32 bl_key_prev_state(void) {
 #ifdef BL_KEY_PREV_STATE_OVERRIDE
-    BL_KEY_PREV_STATE_OVERRIDE;
+    return BL_KEY_PREV_STATE_OVERRIDE;
 #else
-    #error "BL_KEY_PREV_STATE_OVERRIDE is not defined!"
+    #warning "BL_KEY_PREV_STATE_OVERRIDE is not defined!"
+    return 0;
 #endif
 }
 
-inline bl_u32 bl_key_is_down(bl_u32 key) {
+static inline bl_u32 bl_key_is_down(key_type key) {
 #ifdef BL_KEY_IS_DOWN_OVERRIDE
-    BL_KEY_IS_DOWN_OVERRIDE;
+    return BL_KEY_IS_DOWN_OVERRIDE;
 #else
-    #error "BL_KEY_IS_DOWN_OVERRIDE is not defined!"
+    #warning "BL_KEY_IS_DOWN_OVERRIDE is not defined!"
+    return 0;
 #endif
 }
 
-inline bl_u32 bl_key_is_up(bl_u32 key) {
+static inline bl_u32 bl_key_is_up(key_type key) {
 #ifdef BL_KEY_IS_UP_OVERRIDE
-    BL_KEY_IS_UP_OVERRIDE;
+    return BL_KEY_IS_UP_OVERRIDE;
 #else
-    #error "BL_KEY_IS_UP_OVERRIDE is not defined!"
+    #warning "BL_KEY_IS_UP_OVERRIDE is not defined!"
+    return 0;
 #endif
 }
 
-inline bl_u32 bl_key_was_down(bl_u32 key) {
+static inline bl_u32 bl_key_was_down(key_type key) {
 #ifdef BL_KEY_WAS_DOWN_OVERRIDE
-    BL_KEY_WAS_DOWN_OVERRIDE;
+    return BL_KEY_WAS_DOWN_OVERRIDE;
 #else
-    #error "BL_KEY_WAS_DOWN_OVERRIDE is not defined!"
+    #warning "BL_KEY_WAS_DOWN_OVERRIDE is not defined!"
+    return 0;
 #endif
 }
 
-inline bl_u32 bl_key_was_up(bl_u32 key) {
+static inline bl_u32 bl_key_was_up(key_type key) {
 #ifdef BL_KEY_WAS_UP_OVERRIDE
-    BL_KEY_WAS_UP_OVERRIDE;
+    return BL_KEY_WAS_UP_OVERRIDE;
 #else
-    #error "BL_KEY_WAS_UP_OVERRIDE is not defined!"
+    #warning "BL_KEY_WAS_UP_OVERRIDE is not defined!"
+    return 0;
 #endif
 }
 
 //! \name Transitional keystates
-inline bl_u32 bl_key_transit(bl_u32 key) {
+static inline bl_u32 bl_key_transit(key_type key) {
 #ifdef BL_KEY_TRANSIT_OVERRIDE
-    BL_KEY_TRANSIT_OVERRIDE;
+    return BL_KEY_TRANSIT_OVERRIDE;
 #else
-    #error "BL_KEY_TRANSIT_OVERRIDE is not defined!"
+    #warning "BL_KEY_TRANSIT_OVERRIDE is not defined!"
+    return 0;
 #endif
 }
 
-inline bl_u32 bl_key_held(bl_u32 key) {
+static inline bl_u32 bl_key_held(key_type key) {
 #ifdef BL_KEY_HELD_OVERRIDE
-    BL_KEY_HELD_OVERRIDE;
+    return BL_KEY_HELD_OVERRIDE;
 #else
-    #error "BL_KEY_HELD_OVERRIDE is not defined!"
+    #warning "BL_KEY_HELD_OVERRIDE is not defined!"
+    return 0;
 #endif
 }
 
-inline bl_u32 bl_key_hit(bl_u32 key) {
+static inline bl_u32 bl_key_hit(key_type key) {
 #ifdef BL_KEY_HIT_OVERRIDE
-    BL_KEY_HIT_OVERRIDE;
+    return BL_KEY_HIT_OVERRIDE;
 #else
-    #error "BL_KEY_HIT_OVERRIDE is not defined!"
+    #warning "BL_KEY_HIT_OVERRIDE is not defined!"
+    return 0;
 #endif
 }
 
-inline bl_u32 bl_key_released(bl_u32 key) {
+static inline bl_u32 bl_key_released(key_type key) {
 #ifdef BL_KEY_RELEASED_OVERRIDE
-    BL_KEY_RELEASED_OVERRIDE;
+    return BL_KEY_RELEASED_OVERRIDE;
 #else
-    #error "BL_KEY_RELEASED_OVERRIDE is not defined!"
+    #warning "BL_KEY_RELEASED_OVERRIDE is not defined!"
+    return 0;
 #endif
 }
 
 //! \name Tribools
-inline bl_s32 bl_key_tri_horz(void) {
+static inline bl_s32 bl_key_tri_horz(void) {
 #ifdef BL_KEY_TRI_HORZ_OVERRIDE
-    BL_KEY_TRI_HORZ_OVERRIDE;
+    return BL_KEY_TRI_HORZ_OVERRIDE;
 #else
-    #error "BL_KEY_TRI_HORZ_OVERRIDE is not defined!"
+    #warning "BL_KEY_TRI_HORZ_OVERRIDE is not defined!"
+    return 0;
 #endif
 }
 
-inline bl_s32 bl_key_tri_vert(void) {
+static inline bl_s32 bl_key_tri_vert(void) {
 #ifdef BL_KEY_TRI_VERT_OVERRIDE
-    BL_KEY_TRI_VERT_OVERRIDE;
+    return BL_KEY_TRI_VERT_OVERRIDE;
 #else
-    #error "BL_KEY_TRI_VERT_OVERRIDE is not defined!"
+    #warning "BL_KEY_TRI_VERT_OVERRIDE is not defined!"
+    return 0;
 #endif
 }
 
-inline bl_s32 bl_key_tri_shoulder(void) {
+static inline bl_s32 bl_key_tri_shoulder(void) {
 #ifdef BL_KEY_TRI_SHOULDER_OVERRIDE
-    BL_KEY_TRI_SHOULDER_OVERRIDE;
+    return BL_KEY_TRI_SHOULDER_OVERRIDE;
 #else
-    #error "BL_KEY_TRI_SHOULDER_OVERRIDE is not defined!"
+    #warning "BL_KEY_TRI_SHOULDER_OVERRIDE is not defined!"
+    return 0;
 #endif
 }
 
-inline bl_s32 bl_key_tri_fire(void) {
+static inline bl_s32 bl_key_tri_fire(void) {
 #ifdef BL_KEY_TRI_FIRE_OVERRIDE
-    BL_KEY_TRI_FIRE_OVERRIDE;
+    return BL_KEY_TRI_FIRE_OVERRIDE;
 #else
-    #error "BL_KEY_TRI_FIRE_OVERRIDE is not defined!"
+    #warning "BL_KEY_TRI_FIRE_OVERRIDE is not defined!"
+    return 0;
 #endif
 }
 
