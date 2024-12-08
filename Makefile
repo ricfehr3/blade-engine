@@ -36,7 +36,7 @@ ENGINEDIRS  := source/common       \
                source/platform     \
                source/platform/gba \
                source/queue        \
-               source              \
+               source
 TARGET		:= $(notdir $(CURDIR))
 GAMEDIR     := games/breakout
 BUILD		:= build
