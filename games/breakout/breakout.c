@@ -5,10 +5,26 @@
 
 #include "aesthetic.h"
 
+static bl_ImageInfo image_info = {
+#ifdef PLATFORM_GBA
+    .tiles_len = aestheticTilesLen,
+    .p_tiles = aestheticTiles,
+    .map_len = aestheticMapLen,
+    .p_map = aestheticMap,
+    .palette_len = aestheticPalLen,
+    .p_palette = aestheticPal,
+    .sbb = 24,
+    .cbb = 0,
+    .bpp = BG_4BPP,
+    .bg_reg = &REG_BG0CNT,
+    .bg_size = BG_REG_64x64,
+#endif
+};
+
 int main() {
     bl_init();
 
-    bl_register_game_state_change_event(BL_GAME_STATE_STILL_IMAGE, NULL);
+    bl_register_game_state_change_event(BL_GAME_STATE_STILL_IMAGE, (void*)&image_info);
 
     bl_run();
 

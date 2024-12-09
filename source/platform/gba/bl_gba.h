@@ -1,6 +1,8 @@
 #ifndef _BL_GBA_H_
 #define _BL_GBA_H_
 
+#include "bl_common.h"
+
 #include "tonc.h"
 
 #define BL_MEMCPY memcpy32
@@ -8,6 +10,9 @@
 
 #define BL_ALIGN
 #define BL_ALIGNMENT_SIZE 4
+
+#define CBB_0  0
+#define SBB_0  24
 
 /**
  * Defined here for example, basically copying
@@ -44,5 +49,21 @@
 #define BL_KEY_TRI_FIRE_OVERRIDE key_tri_fire()
 
 #define BL_INPUT_POLL_OVERRIDE key_poll()
+
+typedef struct bl_ImageInfo {
+    u16 tiles_len;
+    const u32* p_tiles;
+    u32 map_len;
+    const u16* p_map;
+    u32 palette_len;
+    const u16* p_palette;
+    u32 sbb;
+    u32 cbb;
+    u32 bpp;
+    vu16* bg_reg;
+    u32 bg_size;
+} bl_ImageInfo;
+
+#define PLATFORM_GBA
 
 #endif // _BL_GBA_H_

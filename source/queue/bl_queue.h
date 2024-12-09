@@ -13,8 +13,8 @@ typedef struct {
 } BLQueue;
 
 // TODO: custom memcpy overriden in system
-inline void push_queue(BLQueue* queue, void* p_entry) {
-    void* dest_ptr = queue->events + (queue->tail + queue->size);
+static inline void push_queue(BLQueue* queue, void* p_entry) {
+    void* dest_ptr = queue->events + (queue->tail * queue->size);
     BL_MEMCPY(dest_ptr, p_entry, queue->size / sizeof(bl_u32));
     queue->tail = (queue->tail + 1) % queue->len;
 }
@@ -22,14 +22,13 @@ inline void push_queue(BLQueue* queue, void* p_entry) {
 /**
  * @return "true" if data available, "false" if tail == head
  */
-inline bl_s32 pop_queue(BLQueue* queue, void* p_entry) {
+static inline bl_s32 pop_queue(BLQueue* queue, void** p_entry) {
     if(queue->head == queue->tail) {
         return bl_false;
     }
 
-    void* src_ptr = queue->events + (queue->head + queue->size);
-    BL_MEMCPY(p_entry, src_ptr, queue->size / sizeof(bl_u32));
-    queue->tail = (queue->tail + 1) % queue->len;
+    *p_entry = (void*)(queue->events + (queue->head * queue->size));
+    queue->head = (queue->head + 1) % queue->len;
 
     return bl_true;
 }

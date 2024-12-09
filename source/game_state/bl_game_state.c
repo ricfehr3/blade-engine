@@ -1,6 +1,8 @@
 #include "bl_event.h"
 #include "bl_game_state.h"
 
+#include "bl_game_state_still_image.h"
+
 /////┌─────────────────────────────────────────────────────┐/////
 /////│                                                     │/////
 /////│                Static Variables                     │/////
@@ -14,9 +16,9 @@ static const bl_GameState _game_states[BL_GAME_STATE_MAX] = {
         .on_exit_cb = BL_NULL,
     },
     [BL_GAME_STATE_STILL_IMAGE] = {
-        .on_enter_cb = BL_NULL,
-        .on_update_cb = BL_NULL,
-        .on_exit_cb = BL_NULL,
+        .on_enter_cb = bl_game_state_still_image_entry_cb,
+        .on_update_cb = bl_game_state_still_image_update_cb,
+        .on_exit_cb = bl_game_state_still_image_exit_cb,
     },
     [BL_GAME_STATE_MENU] = {
         .on_enter_cb = BL_NULL,
@@ -101,7 +103,7 @@ static inline void _check_and_run_state_callback(bl_StateCallback cb, void* cont
 // Handler for EVENT_TYPE_CHANGE_GAME_STATE
 static void _change_state_event_handler(bl_Event* event) {
     bl_GameStateType new_state = event->param1.integer;
-    void* context = event->param1.pointer;
+    void* context = event->param2.pointer;
     _change_state(new_state, context);
 }
 

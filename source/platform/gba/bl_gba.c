@@ -1,29 +1,22 @@
 #include "bl_platform_interface.h"
 #include "bl_gba.h"
 
-#define CBB_0  0
-#define SBB_0  24
-
 #include "aesthetic.h"
-
-static void _init_map(void) {
-    memcpy16(pal_bg_mem, aestheticPal, aestheticPalLen / sizeof(u16));
-    memcpy32(&tile_mem[0][0], aestheticTiles, aestheticTilesLen / sizeof(u32));
-    memcpy32(&se_mem[SBB_0][0], aestheticMap, aestheticMapLen / sizeof(u32));
-    REG_BG0CNT = BG_CBB(CBB_0) | BG_SBB(SBB_0) | BG_4BPP | BG_REG_64x64;
-}
 
 void bl_platform_frame_update() {
     VBlankIntrWait();
 }
-
-
 
 void bl_platform_init() {
 	IRQ_INIT();
 	irq_add(II_VBLANK, NULL);
 
     REG_DISPCNT = DCNT_MODE0 | DCNT_BG0;
+}
 
-    _init_map();
+void bl_image_load(bl_ImageInfo* p_info) {
+    memcpy16(pal_bg_mem, p_info->p_palette, p_info->palette_len / sizeof(u16));
+    memcpy32(&tile_mem[p_info->cbb][0], p_info->p_tiles, p_info->tiles_len / sizeof(u32));
+    memcpy32(&se_mem[p_info->sbb][0], p_info->p_map, p_info->map_len / sizeof(u32));
+    *(vu16*)p_info->bg_reg = BG_CBB(p_info->cbb) | BG_SBB(p_info->sbb) | p_info->bpp | p_info->bg_size;
 }
