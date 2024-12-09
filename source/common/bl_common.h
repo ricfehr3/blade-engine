@@ -1,7 +1,10 @@
 #ifndef _BL_COMMON_H_
 #define _BL_COMMON_H_
 
+// these should be defined outside of the project
 #define BL_PLATFORM_HEADER_FILE "bl_gba.h"
+#define BL_GAME_HEADER_FILE "breakout.h"
+#define BL_ENTITIES_FILE "breakout_entities.h"
 
 /**
  * BL_PLATFORM_HEADER_FILE ->
@@ -16,6 +19,13 @@
 #else
 #include BL_PLATFORM_HEADER_FILE
 #endif
+
+#ifndef BL_GAME_HEADER_FILE
+#error "BL_GAME_HEADER_FILE is not defined!"
+#else
+#include BL_GAME_HEADER_FILE
+#endif
+
 
 /**
  * BL_ALIGN ->
