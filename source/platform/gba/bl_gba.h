@@ -64,6 +64,17 @@ typedef struct bl_ImageInfo {
     u32 bg_size;
 } bl_ImageInfo;
 
+typedef struct bl_SpriteInfo {
+    u32 tile_index;
+    u32 palette_bank_index;
+    bool registered;
+    OBJ_ATTR* attribute;
+    u32 tiles_len;
+    const u32* tiles;
+    u32 palette_len;
+    const u32* palette;
+} bl_SpriteInfo;
+
 #define PLATFORM_GBA
 
 #endif // _BL_GBA_H_

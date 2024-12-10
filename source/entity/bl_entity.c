@@ -1,4 +1,5 @@
 #include "bl_entity.h"
+#include "tonc.h"
 
 #ifndef BL_ENTITIES_FILE
 #error "BL_ENTITY_LIST is not defined! If you don't know what that means you're probably doing something wrong!"
@@ -21,8 +22,16 @@ static bl_SpriteEntityCallbacks _sprite_entity_callbacks[BL_SPRITE_ENTITY_TYPES_
     },
 };
 
+BL_STRUCT {
+    u32 tile_index;
+    u32 palette_bank_index;
+    bool registered;
+} bl_ObjectGraphicAttribute;
+
 static OBJ_ATTR _obj_buffer[128] = {0};
 static bl_SpriteEntity _sprite_entities[BL_SPRITE_ENTITY_TYPES_MAX] = {0};
+
+static bl_ObjectGraphicAttribute _object_graphic_attr[BL_SPRITE_ENTITY_TYPES_MAX] = {0};
 
 void init_sprite_entities_pool(void) {
     int i;
