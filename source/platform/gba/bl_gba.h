@@ -25,11 +25,6 @@
 #define BL_U32_OVERRIDE  u32
 #define BL_S32_OVERRIDE  s32
 
-#define BL_CUSTOM_SPRITE_ATTRIBUTES \
-    OBJ_ATTR* attribute;            \
-    bl_u32 tile_index;              \
-    bl_u32 palette_bank_index;
-
 #define BL_SPRITE_CUSTOM_INIT
 
 // Inputs
@@ -64,16 +59,24 @@ typedef struct bl_ImageInfo {
     u32 bg_size;
 } bl_ImageInfo;
 
-typedef struct bl_SpriteInfo {
+typedef struct {
     u32 tile_index;
     u32 palette_bank_index;
     bool registered;
-    OBJ_ATTR* attribute;
+} bl_ObjectGraphicAttribute;
+
+typedef struct {
     u32 tiles_len;
     const u32* tiles;
     u32 palette_len;
-    const u32* palette;
-} bl_SpriteInfo;
+    const u16* palette;
+} bl_SpriteData;
+
+typedef struct bl_Sprite {
+    bl_ObjectGraphicAttribute graphic_attr;
+    bl_SpriteData data;
+    OBJ_ATTR* attribute;
+} bl_Sprite ;
 
 #define PLATFORM_GBA
 

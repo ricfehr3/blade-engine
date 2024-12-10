@@ -4,6 +4,7 @@
 #include "bl_common.h"
 #include "bl_math.h"
 #include "bl_graphic.h"
+#include "bl_sprite.h"
 
 #ifndef BL_ENTITY_LIST
 #warning "BL_ENTITY_LIST is not defined! If you don't know what that means you're probably doing something wrong!"
@@ -17,34 +18,31 @@ typedef enum {
     #endif
     BL_SPRITE_ENTITY_EMPTY,
     BL_SPRITE_ENTITY_TYPES_MAX,
-} bl_SpriteEntityType;
+} bl_EntityType;
 
 typedef struct bl_SpriteEntity bl_SpriteEntity;
 
-typedef void (*InitCallback)(bl_SpriteEntity* sprite_entity, bl_SpriteAttributes sprite_attributes);
-typedef void (*FrameCallback)(bl_SpriteEntity* sprite_entity);
-typedef void (*DestroyCallback)(bl_SpriteEntity* sprite_entity);
+typedef void (*bl_EntityCallback)(bl_SpriteEntity* sprite_entity);
+typedef bl_EntityCallback bl_InitEntityCallback;
+typedef bl_EntityCallback bl_FrameEntityCallback;
+typedef bl_EntityCallback bl_DestroyEntityCallback;
 
 BL_STRUCT {
-    InitCallback init_cb;
-    FrameCallback frame_update_cb;
-    DestroyCallback destroy_cb;
-} bl_SpriteEntityCallbacks;
+    bl_InitEntityCallback init_cb;
+    bl_FrameEntityCallback frame_update_cb;
+    bl_DestroyEntityCallback destroy_cb;
+} bl_EntityCallbacks;
 
 BL_STRUCT bl_SpriteEntity {
-    bl_SpriteEntityCallbacks callbacks;
-    bl_SpriteEntityType type;
+    bl_EntityCallbacks callbacks;
+    bl_EntityType type;
 
-    bl_SpriteAttributes sprite;
+    bl_Sprite sprite;
 
     bl_Vec2D screen_pos;
     bl_Vec2D world_pos;
 
     bl_bool visible;
-} bl_SpriteEntity;
-
-void init_sprite_entities_pool(void);
-void load_sprite_entity(bl_SpriteEntityType sprite_type, bl_Vec2D world_pos);
-void sprite_entities_frame_update(void);
+} bl_Entity;
 
 #endif /* _ENTITY_H_ */

@@ -2,6 +2,7 @@
 
 #include "bl_game_state.h"
 #include "bl_event.h"
+#include "bl_sprite.h"
 
 #include "aesthetic.h"
 
@@ -23,6 +24,8 @@ static bl_ImageInfo image_info = {
 
 int main() {
     bl_init();
+
+    bl_sprite_load(BL_SPRITE_DEMON);
 
     bl_register_game_state_change_event(BL_GAME_STATE_STILL_IMAGE, (void*)&image_info);
 

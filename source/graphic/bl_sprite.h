@@ -13,7 +13,7 @@ typedef enum {
     BL_SPRITE_TYPES_MAX,
 } bl_SpriteType;
 
-struct bl_SpriteInfo;
+struct bl_Sprite;
 
 void bl_sprite_init(void);
 void bl_sprite_load(bl_SpriteType type);
