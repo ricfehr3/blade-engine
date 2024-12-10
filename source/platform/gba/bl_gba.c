@@ -73,6 +73,10 @@ void bl_sprite_load(bl_SpriteType type) {
     _load_sprite(&_sprites[type]);
 }
 
+bl_Sprite* bl_sprite_get(bl_SpriteType type) {
+    return &_sprites[type];
+}
+
 void bl_sprite_run(void) {
     oam_copy(oam_mem, _obj_buffer, 128);
 }

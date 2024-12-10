@@ -1,5 +1,6 @@
 #include "blade.h"
 #include "bl_game_state.h"
+#include "bl_entity.h"
 #include "bl_event.h"
 #include "bl_input.h"
 #include "bl_sprite.h"
@@ -15,9 +16,11 @@ void bl_init(void) {
 
 void bl_run(void) {
     while(true) {
-        //bl_poll_input();
+        bl_poll_input();
         bl_dispatch_events();
+        bl_entity_frame();
         bl_sprite_run();
+        bl_user_game_update();
         bl_platform_frame_update();
         //bl_run_state_update();
     }

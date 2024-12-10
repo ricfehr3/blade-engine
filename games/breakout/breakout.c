@@ -1,6 +1,7 @@
 #include "blade.h"
 
 #include "bl_game_state.h"
+#include "bl_entity.h"
 #include "bl_event.h"
 #include "bl_sprite.h"
 
@@ -22,10 +23,15 @@ static bl_ImageInfo image_info = {
 #endif
 };
 
+void bl_user_game_update(void) {
+
+}
+
 int main() {
     bl_init();
 
     bl_sprite_load(BL_SPRITE_DEMON);
+    bl_load_entity(BL_ENTITY_PLAYER);
 
     bl_register_game_state_change_event(BL_GAME_STATE_STILL_IMAGE, (void*)&image_info);
 

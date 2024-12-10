@@ -17,6 +17,7 @@ struct bl_Sprite;
 
 void bl_sprite_init(void);
 void bl_sprite_load(bl_SpriteType type);
+bl_Sprite* bl_sprite_get(bl_SpriteType type);
 void bl_sprite_run(void);
 
 #endif // _BL_SPRITE_H_

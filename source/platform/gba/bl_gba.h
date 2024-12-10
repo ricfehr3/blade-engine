@@ -5,6 +5,8 @@
 
 #include "tonc.h"
 
+#define MAX_ACTIVE_ENTITIES 32
+
 #define BL_MEMCPY memcpy32
 #define BL_MEMSET memset32
 
@@ -76,7 +78,7 @@ typedef struct bl_Sprite {
     bl_ObjectGraphicAttribute graphic_attr;
     bl_SpriteData data;
     OBJ_ATTR* attribute;
-} bl_Sprite ;
+} bl_Sprite;
 
 #define PLATFORM_GBA
 
