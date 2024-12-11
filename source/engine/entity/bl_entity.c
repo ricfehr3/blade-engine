@@ -27,11 +27,14 @@ static bl_Entity _entities[MAX_ACTIVE_ENTITIES] = {0};
 static u32 _active_entity_offset = 0;
 
 void bl_load_entity(bl_EntityType type) {
-    _entity_callbacks[type].init_cb(&_entities[_active_entity_offset++]);
+    _entities[_active_entity_offset].callbacks = _entity_callbacks[type];
+    _entities[_active_entity_offset].callbacks.frame_update_cb(&_entities[_active_entity_offset]);
+    _active_entity_offset++;
 }
 
 void bl_entity_frame(void) {
     for(int entity_itr = 0; entity_itr < _active_entity_offset; entity_itr++) {
+        //j_entities[entity_itr].callbacks.frame_update_cb(&_entities[entity_itr]);
         _entities[entity_itr].callbacks.frame_update_cb(&_entities[entity_itr]);
     }
 }
