@@ -28,7 +28,7 @@ static u32 _active_entity_offset = 0;
 
 void bl_load_entity(bl_EntityType type) {
     _entities[_active_entity_offset].callbacks = _entity_callbacks[type];
-    _entities[_active_entity_offset].callbacks.frame_update_cb(&_entities[_active_entity_offset]);
+    _entities[_active_entity_offset].callbacks.init_cb(&_entities[_active_entity_offset]);
     _active_entity_offset++;
 }
 

@@ -7,18 +7,20 @@ void player_init_callback(bl_Entity* entity) {
     entity->sprite_type = BL_SPRITE_DEMON;
     entity->visible = true;
     entity->type = BL_ENTITY_PLAYER;
+
+    entity->screen_pos.x = 120;
+    entity->screen_pos.y = 80;
 }
 
 // TODO: fix the sprites here or wherever
 void player_frame_update_callback(bl_Entity* entity) {
-    //entity->screen_pos.x += 1;
+    entity->screen_pos.x += bl_key_tri_horz();
+    entity->screen_pos.y += bl_key_tri_vert();
 
-    //obj_set_pos(
-        //bl_sprite_get(entity->sprite_type)->attribute,
-        //0,
-        //0);
-        //entity->screen_pos.x,
-        //entity->screen_pos.y);
+    obj_set_pos(
+        bl_sprite_get(entity->sprite_type)->attribute,
+        entity->screen_pos.x,
+        entity->screen_pos.y);
 }
 
 void player_destroy_callback(bl_Entity* entity) {
