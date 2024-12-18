@@ -8,8 +8,8 @@ void player_init_callback(bl_Entity* entity) {
     entity->visible = true;
     entity->type = BL_ENTITY_PLAYER;
 
-    entity->screen_pos.x = 120;
-    entity->screen_pos.y = 80;
+    entity->screen_pos.x = BL_SCREEN_WIDTH / 2;
+    entity->screen_pos.y = BL_SCREEN_HEIGHT / 2;
 }
 
 // TODO: fix the sprites here or wherever

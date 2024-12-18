@@ -10,7 +10,7 @@ static bl_Event* _pop_event(void);
 
 static bl_Event _event_queue_array[BL_MAX_EVENTS] = {0};
 static BLQueue _event_queue = {
-    .events = _event_queue_array,
+    .p_entries = _event_queue_array,
     .head = 0,
     .tail = 0,
     .size = sizeof(bl_Event),
@@ -41,12 +41,12 @@ void bl_dispatch_events(void) {
 }
 
 void bl_push_event(bl_Event* p_event) {
-    push_queue(&_event_queue, (void*)p_event);
+    bl_enqueue(&_event_queue, (void*)p_event);
 }
 
 static bl_Event* _pop_event(void) {
     bl_Event* p_event = BL_NULL;
-    pop_queue(&_event_queue, (void**)&p_event);
+    bl_dequeue(&_event_queue, (void**)&p_event);
 
     return p_event;
 }

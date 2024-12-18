@@ -8,7 +8,9 @@
  *     Platform specific memcpy implementation
  */
 #ifndef BL_MEMCPY
-#error "BL_MEMCPY is not defined!"
+#include <string.h>
+#warning "BL_MEMCPY is not defined! Using <string.h> memcpy"
+#define BL_MEMCPY memcpy
 #endif
 
 /**
@@ -16,7 +18,9 @@
  *     Platform specific memset implementation
  */
 #ifndef BL_MEMSET
-#error "BL_MEMSET is not defined!"
+#include <string.h>
+#warning "BL_MEMSET is not defined! Using <string.h> memset"
+#define BL_MEMSET memset
 #endif
 
 #endif // _BL_MEMORY_H_

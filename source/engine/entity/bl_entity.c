@@ -34,7 +34,6 @@ void bl_load_entity(bl_EntityType type) {
 
 void bl_entity_frame(void) {
     for(int entity_itr = 0; entity_itr < _active_entity_offset; entity_itr++) {
-        //j_entities[entity_itr].callbacks.frame_update_cb(&_entities[entity_itr]);
         _entities[entity_itr].callbacks.frame_update_cb(&_entities[entity_itr]);
     }
 }

@@ -78,8 +78,14 @@ typedef struct bl_Sprite {
     bl_ObjectGraphicAttribute graphic_attr;
     bl_SpriteData data;
     OBJ_ATTR* attribute;
-} bl_Sprite;
+} bl_Sprite ;
 
 #define PLATFORM_GBA
+
+#define GBA_SCREEN_WIDTH 240
+#define GBA_SCREEN_HEIGHT 160
+
+#define BL_SCREEN_WIDTH GBA_SCREEN_WIDTH
+#define BL_SCREEN_HEIGHT GBA_SCREEN_HEIGHT
 
 #endif // _BL_GBA_H_
