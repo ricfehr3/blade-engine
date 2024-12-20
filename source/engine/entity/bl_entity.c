@@ -9,12 +9,14 @@
 // TODO, let player initialize itself, register to a list of active ones so callback and stuff can be going.
 
 static bl_EntityCallbacks _entity_callbacks[BL_ENTITY_TYPES_MAX] = {
+    #ifdef BL_ENTITY_LIST
     #define X(x, name) \
         { .init_cb = name##_init_callback,                 \
           .frame_update_cb = name##_frame_update_callback, \
           .destroy_cb = name##_destroy_callback, },
         BL_ENTITY_LIST
     #undef X
+    #endif
     // SPRITE_ENTITY_EMPTY
     {
         .init_cb = NULL,
@@ -23,7 +25,7 @@ static bl_EntityCallbacks _entity_callbacks[BL_ENTITY_TYPES_MAX] = {
     },
 };
 
-static bl_Entity _entities[MAX_ACTIVE_ENTITIES] = {0};
+static bl_Entity _entities[BL_MAX_ACTIVE_ENTITIES] = {0};
 static u32 _active_entity_offset = 0;
 
 void bl_load_entity(bl_EntityType type) {

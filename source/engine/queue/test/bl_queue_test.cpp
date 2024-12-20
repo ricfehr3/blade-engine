@@ -55,10 +55,14 @@ TEST(BlQueueTest, bl_QueueEnqueueDequeue) {
     EXPECT_EQ(peek_val, enqueue_val);
     EXPECT_EQ(queue.head, 0);
     EXPECT_EQ(queue.tail, 1);
-    bl_s32 dequeue_val = BL_DEQUEUE(&queue, bl_s32);
+    bl_s32 dequeue_val;
+    bl_bool works = BL_DEQUEUE(&queue, &dequeue_val, bl_s32);
+    EXPECT_EQ(works, bl_true);
     EXPECT_EQ(queue.head, 1);
     EXPECT_EQ(queue.tail, 1);
     EXPECT_EQ(dequeue_val, enqueue_val);
+    works = BL_DEQUEUE(&queue, &dequeue_val, bl_s32);
+    EXPECT_EQ(works, bl_false);
 }
 
 

@@ -5,8 +5,6 @@
 
 #include "tonc.h"
 
-#define MAX_ACTIVE_ENTITIES 32
-
 #define BL_MEMCPY memcpy32
 #define BL_MEMSET memset32
 

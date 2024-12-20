@@ -3,7 +3,7 @@
 
 #include "bl_common.h"
 
-struct bl_ImageInfo;
+typedef struct bl_ImageInfo bl_ImageInfo;
 
 void bl_image_load(bl_ImageInfo* p_info);
 

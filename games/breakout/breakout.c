@@ -7,6 +7,7 @@
 
 #include "aesthetic.h"
 
+/*
 static bl_ImageInfo image_info = {
 #ifdef PLATFORM_GBA
     .tiles_len = aestheticTilesLen,
@@ -39,3 +40,4 @@ int main() {
 
     return 0;
 }
+*/

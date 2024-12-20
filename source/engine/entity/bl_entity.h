@@ -6,6 +6,8 @@
 #include "bl_graphic.h"
 #include "bl_sprite.h"
 
+#define BL_MAX_ACTIVE_ENTITIES 32
+
 #ifndef BL_ENTITY_LIST
 #warning "BL_ENTITY_LIST is not defined! If you don't know what that means you're probably doing something wrong!"
 #endif

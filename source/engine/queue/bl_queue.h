@@ -84,7 +84,7 @@ void _bl_enqueue_generic(bl_Queue* p_queue, void* p_entry);
  * @param[in] bl_s32 length: length of p_entries array
  */
 #define BL_MAKE_QUEUE(name, type, length, array)            \
-    bl_Queue name = {                                        \
+    bl_Queue name = {                                       \
         .p_entries = (void*)array,                          \
         .head = 0,                                          \
         .tail = 0,                                          \
@@ -111,10 +111,18 @@ void _bl_enqueue_generic(bl_Queue* p_queue, void* p_entry);
  * @param[in] bl_s32 size: Size of individual element in bytes. **Must be on 4 byte boundry**
  * @param[in] bl_s32 length: length of p_entries array
  */
-#define BL_DEQUEUE(p_queue, type)                           \
+#define BL_DEQUEUE(p_queue, p_entry, type)                  \
 ({                                                          \
-    void* _entry = _bl_dequeue_generic(p_queue);            \
-    _entry ? (*(type*)_entry) : (type){0};                  \
+    void* _p_entry = _bl_dequeue_generic(p_queue);          \
+    bl_bool _result;                                        \
+    if(_p_entry) {                                          \
+        *p_entry = (*(type*)_p_entry);                      \
+        _result =  bl_true;                                 \
+    } else {                                                \
+        *p_entry = (type){0};                               \
+        _result =  bl_false;                                \
+    }                                                       \
+    _result;                                                \
 })
 
 #endif // _BL_QUEUE_H_

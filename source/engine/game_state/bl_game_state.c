@@ -73,7 +73,7 @@ void bl_init_game_states(void) {
 
 // Run update callback of current state (if it exitst :) )
 void bl_run_state_update(void) {
-    _check_and_run_state_callback(_game_states[_current_state].on_update_cb, NULL);
+    _check_and_run_state_callback(_game_states[_current_state].on_update_cb, BL_NULL);
 }
 
 void bl_register_game_state_change_event(bl_GameStateType new_state, void* context) {
@@ -109,7 +109,7 @@ static void _change_state_event_handler(bl_Event* event) {
 
 // Change the state, run exit and entry callbacks
 static void _change_state(bl_GameStateType new_state, void* context) {
-    _check_and_run_state_callback(_game_states[_current_state].on_exit_cb, NULL);
+    _check_and_run_state_callback(_game_states[_current_state].on_exit_cb, BL_NULL);
     _current_state = new_state;
     _check_and_run_state_callback(_game_states[_current_state].on_enter_cb, context);
 }

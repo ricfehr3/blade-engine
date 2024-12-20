@@ -15,7 +15,7 @@ void bl_init(void) {
 }
 
 void bl_run(void) {
-    while(true) {
+    while(bl_true) {
         bl_poll_input();
         bl_dispatch_events();
         bl_sprite_run();
