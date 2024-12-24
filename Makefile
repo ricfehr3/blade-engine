@@ -1,3 +1,5 @@
+-include config.mk
+
 #---------------------------------------------------------------------------------
 .SUFFIXES:
 #---------------------------------------------------------------------------------
@@ -57,6 +59,11 @@ CFLAGS	:=	-g -Wall -O2\
 		$(ARCH)
 
 CFLAGS	+=	$(INCLUDE)
+CFLAGS += -DBL_PLATFORM_HEADER_FILE=\"$(BL_PLATFORM_HEADER_FILE)\"
+CFLAGS += -DBL_GAME_HEADER_FILE=\"$(BL_GAME_HEADER_FILE)\"
+CFLAGS += -DBL_ENTITIES_FILE=\"$(BL_ENTITIES_FILE)\"
+
+#CFLAGS += -DBL_ENTITIES_FILE='"breakout_entities.h"'
 
 CXXFLAGS	:=	$(CFLAGS) -fno-rtti -fno-exceptions
 
@@ -199,3 +206,6 @@ soundbank.bin soundbank.h : $(AUDIOFILES)
 #---------------------------------------------------------------------------------------
 endif
 #---------------------------------------------------------------------------------------
+
+debug:
+	@echo "CFLAGS: $(CFLAGS)"

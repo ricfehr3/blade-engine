@@ -37,8 +37,8 @@ void bl_dispatch_events(void) {
     }
 }
 
-void bl_push_event(bl_Event* p_event) {
-    BL_ENQUEUE(&_event_queue, (void*)p_event);
+void bl_push_event(bl_Event event) {
+    BL_ENQUEUE(&_event_queue, (void*)&event);
 }
 
 static bl_bool _pop_event(bl_Event* p_event) {

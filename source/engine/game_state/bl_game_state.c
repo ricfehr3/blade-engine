@@ -25,7 +25,7 @@ static const bl_GameState _game_states[BL_GAME_STATE_MAX] = {
         .on_update_cb = BL_NULL,
         .on_exit_cb = BL_NULL,
     },
-    [BL_GAME_STATE_CUTSCENE] = {
+    [BL_GAME_STATE_VIDEO] = {
         .on_enter_cb = BL_NULL,
         .on_update_cb = BL_NULL,
         .on_exit_cb = BL_NULL,
@@ -82,7 +82,7 @@ void bl_register_game_state_change_event(bl_GameStateType new_state, void* conte
     change_state_event.param1.integer = new_state;
     change_state_event.param2.pointer = context;
 
-    bl_push_event(&change_state_event);
+    bl_push_event(change_state_event);
 }
 
 bl_GameStateType bl_get_current_game_state(void) {

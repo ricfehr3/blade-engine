@@ -1,3 +1,10 @@
+/**
+ * @file bl_sprite.h
+ * @author Big Boi
+ * @date 23 Dec 2024
+ * @brief Blade game engine sprite file
+ */
+
 #ifndef _BL_SPRITE_H_
 #define _BL_SPRITE_H_
 

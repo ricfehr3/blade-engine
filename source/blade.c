@@ -25,3 +25,5 @@ void bl_run(void) {
         //bl_run_state_update();
     }
 }
+
+void main(){}

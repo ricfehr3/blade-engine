@@ -1,19 +1,21 @@
+/**
+ * @file bl_common.h
+ * @author Big Boi
+ * @date 23 Dec 2024
+ * @brief File containing common types and utility functions for the blade
+ * game engine
+ *
+ * @ref BL_PLATFORM_HEADER_FILE \n
+ * @ref BL_GAME_HEADER_FILE \n
+ * @ref BL_ALIGN \n
+ * @ref BL_ALIGNMENT_SIZE \n
+ *
+ * @note Optional macros are described in @ref optional_macros.h
+ */
+
 #ifndef _BL_COMMON_H_
 #define _BL_COMMON_H_
 
-// these should be defined outside of the project
-#define BL_PLATFORM_HEADER_FILE "bl_gba.h"
-#define BL_GAME_HEADER_FILE "breakout.h"
-#define BL_ENTITIES_FILE "breakout_entities.h"
-
-/**
- * BL_PLATFORM_HEADER_FILE ->
- *     Headerfile with platform specific configurations, including memory section
- *     with the following defintions:
- *         bl_memory.h:
- *             BL_MEMCPY
- *             BL_MEMSET
- */
 #ifndef BL_PLATFORM_HEADER_FILE
 #error "BL_PLATFORM_HEADER_FILE is not defined!"
 #else
@@ -26,14 +28,6 @@
 //#include BL_GAME_HEADER_FILE
 #endif
 
-
-/**
- * BL_ALIGN ->
- *     Align structs to bytes defined by BL_ALIGNMENT_SIZE
- *
- * BL_ALIGNMENT_SIZE ->
- *     Size in bytes of struct alignment size
- */
 #ifdef BL_ALIGN
 #ifndef BL_ALIGNMENT_SIZE
 #error "BL_ALIGN defined but not BL_ALIGNMENT_SIZE"

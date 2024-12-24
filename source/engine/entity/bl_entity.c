@@ -2,10 +2,10 @@
 #include "tonc.h"
 
 #ifndef BL_ENTITIES_FILE
-#error "BL_ENTITY_LIST is not defined! If you don't know what that means you're probably doing something wrong!"
+#error "BL_ENTITIES_FILE is not defined! If you don't know what that means you're probably doing something wrong!"
 #endif
 
-#include BL_ENTITIES_FILE
+//#include BL_ENTITIES_FILE
 // TODO, let player initialize itself, register to a list of active ones so callback and stuff can be going.
 
 static bl_EntityCallbacks _entity_callbacks[BL_ENTITY_TYPES_MAX] = {

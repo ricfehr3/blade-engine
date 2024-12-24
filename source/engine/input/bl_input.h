@@ -1,3 +1,10 @@
+/**
+ * @file bl_input.h
+ * @author Big Boi
+ * @date 23 Dec 2024
+ * @brief Blade game engine input file
+ */
+
 #ifndef _BL_INPUT_H_
 #define _BL_INPUT_H_
 

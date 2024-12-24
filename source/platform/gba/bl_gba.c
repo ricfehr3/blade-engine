@@ -1,8 +1,9 @@
 #include "bl_platform_interface.h"
 #include "bl_gba.h"
 #include "bl_sprite.h"
+#include "bl_image.h"
 
-#include BL_ENTITIES_FILE
+//#include BL_ENTITIES_FILE
 
 #include "aesthetic.h"
 
@@ -17,7 +18,7 @@ void bl_platform_init() {
     REG_DISPCNT = DCNT_MODE0 | DCNT_BG0 | DCNT_OBJ | DCNT_OBJ_1D;
 }
 
-void bl_image_load(bl_ImageInfo* p_info) {
+void bl_platform_image_load(bl_ImageInfoPlatformPtr p_info) {
     memcpy16(pal_bg_mem, p_info->p_palette, p_info->palette_len / sizeof(u16));
     memcpy32(&tile_mem[p_info->cbb][0], p_info->p_tiles, p_info->tiles_len / sizeof(u32));
     memcpy32(&se_mem[p_info->sbb][0], p_info->p_map, p_info->map_len / sizeof(u32));
