@@ -17,6 +17,18 @@
 #endif
 
 /**
+ * @def BL_MAX_EVENT_HANDLERS
+ * @brief Maximum number of handlers per event type
+ */
+#define BL_MAX_EVENT_HANDLERS 8
+
+/**
+ * @def BL_MAX_QUEUE_EVENTS
+ * @brief Maximum number of events that can be queue'd
+ */
+#define BL_MAX_QUEUE_EVENTS  64
+
+/**
  * @enum bl_EventType
  * @brief Events are tagged with an `bl_EventType` and contain a  `bl_EventParameter`. The
  *  `bl_EventType` is associated with callbacks that register themselves to be
@@ -114,19 +126,27 @@ BL_STRUCT {
 /**
  * @brief Function pointer type for event callbacks
  */
-typedef void (*bl_EventHandler)(bl_Event* p_event);
+typedef void (*bl_EventHandler)(const bl_Event* p_event);
+
+/**
+ * @brief Initialize or Reset event system
+ */
+void bl_init_events(void);
 
 /**
  * @brief Register an event and it's callback into the event system
  * @param[in] event_type: Type of  bl_EventType that will dispatch the
  * callback function.
  * @param[in] handler: bl_EventHandler to be called on event dispatch
+ * @returns true if registered successfully, false otherwise
  */
-void bl_register_event_handler(bl_EventType event_type, bl_EventHandler handler);
+bl_bool bl_register_event_handler(bl_EventType event_type, bl_EventHandler handler);
+
 /**
  * @brief Process event queue completely. Called per update frame.
  */
 void bl_dispatch_events(void);
+
 /**
  * @brief Push an event into the queue
  * @param[in] event: bl_Event to be queued. Note that it is copied here
