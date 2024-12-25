@@ -65,6 +65,19 @@ TEST(BlQueueTest, bl_QueueEnqueueDequeue) {
     EXPECT_EQ(works, bl_false);
 }
 
+TEST(BlQueueTest, bl_QueueStruct) {
+    struct _tmp {
+        bl_u32 a[64];
+    };
+    struct _tmp s = {0};
+    struct _tmp p = {0};
+    s.a[63] = 3;
+    BL_MAKE_STATIC_QUEUE(queue, struct _tmp, 4);
+    BL_ENQUEUE(&queue, &s);
+    bl_bool works = BL_DEQUEUE(&queue, &p, struct _tmp);
+    EXPECT_EQ(works, bl_true);
+    EXPECT_EQ(p.a[63], 3);
+}
 
 int main(int argc, char **argv) {
     ::testing::InitGoogleTest(&argc, argv);

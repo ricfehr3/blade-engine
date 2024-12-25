@@ -71,6 +71,8 @@ typedef enum {
         BL_CUSTOM_EVENTS
     #undef X
     #endif
+    /** A value to represent a "null" event for testing. */
+    BL_EVENT_TYPE_EMPTY,
     /** Max event type value, used for static definitions. */
     BL_EVENT_TYPE_MAX,
 } bl_EventType;
@@ -112,7 +114,7 @@ BL_STRUCT {
 /**
  * @brief Function pointer type for event callbacks
  */
-typedef void (*bl_EventHandler)(bl_Event* event);
+typedef void (*bl_EventHandler)(bl_Event* p_event);
 
 /**
  * @brief Register an event and it's callback into the event system

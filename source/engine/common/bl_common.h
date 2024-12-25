@@ -17,13 +17,13 @@
 #define _BL_COMMON_H_
 
 #ifndef BL_PLATFORM_HEADER_FILE
-#error "BL_PLATFORM_HEADER_FILE is not defined!"
+#warning "BL_PLATFORM_HEADER_FILE is not defined! Default will be used"
 #else
 //#include BL_PLATFORM_HEADER_FILE
 #endif
 
 #ifndef BL_GAME_HEADER_FILE
-#error "BL_GAME_HEADER_FILE is not defined!"
+#warning "BL_GAME_HEADER_FILE is not defined! Default will be used"
 #else
 //#include BL_GAME_HEADER_FILE
 #endif

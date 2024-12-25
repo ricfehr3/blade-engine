@@ -102,7 +102,7 @@ void _bl_enqueue_generic(bl_Queue* p_queue, void* p_entry);
  *                     to value to enqueue.
  */
 #define BL_ENQUEUE(p_queue, p_entry)                        \
-    _bl_enqueue_generic(p_queue, p_entry);
+    _bl_enqueue_generic(p_queue, (void*)p_entry);
 
 /**
  * @def BL_DEQUEUE(p_queue, type)
@@ -113,10 +113,10 @@ void _bl_enqueue_generic(bl_Queue* p_queue, void* p_entry);
  */
 #define BL_DEQUEUE(p_queue, p_entry, type)                  \
 ({                                                          \
-    void* _p_entry = _bl_dequeue_generic(p_queue);          \
+    type* _p_entry = (type*)_bl_dequeue_generic(p_queue);   \
     bl_bool _result;                                        \
     if(_p_entry) {                                          \
-        *p_entry = (*(type*)_p_entry);                      \
+        *p_entry = *_p_entry;                               \
         _result =  bl_true;                                 \
     } else {                                                \
         *p_entry = (type){0};                               \

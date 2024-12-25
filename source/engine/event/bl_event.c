@@ -4,18 +4,18 @@
 #define BL_MAX_EVENT_HANDLERS 8   // maximum number of handlers per event type
 #define BL_MAX_EVENTS         64
 
-bl_EventHandler _handlers[BL_EVENT_TYPE_MAX][BL_MAX_EVENT_HANDLERS];
-
 static bl_bool _pop_event(bl_Event* p_event);
 
 static bl_Event _event_queue_array[BL_MAX_EVENTS] = {0};
 static bl_Queue _event_queue = {
-    .p_entries = _event_queue_array,
+    .p_entries = (void*)_event_queue_array,
     .head = 0,
     .tail = 0,
     .size = sizeof(bl_Event),
     .len = BL_MAX_EVENTS,
 };
+
+static bl_EventHandler _handlers[BL_EVENT_TYPE_MAX][BL_MAX_EVENT_HANDLERS] = {0};
 
 void bl_register_event_handler(bl_EventType event_type, bl_EventHandler handler) {
     for(bl_s32 i = 0; i < BL_MAX_EVENT_HANDLERS; i++) {
@@ -30,15 +30,17 @@ void bl_dispatch_events(void) {
     bl_Event event;
     while(_pop_event(&event)) {
         for(int i = 0; i < BL_MAX_EVENT_HANDLERS; i++) {
-            if(_handlers[event.type][i] != BL_NULL) {
-                _handlers[event.type][i](&event);
+            if(_handlers[event.type][i] == BL_NULL) {
+                // there shouldn't be any gaps. Once one is BL_NULL the rest are too
+                break;
             }
+            _handlers[event.type][i](&event);
         }
     }
 }
 
 void bl_push_event(bl_Event event) {
-    BL_ENQUEUE(&_event_queue, (void*)&event);
+    BL_ENQUEUE(&_event_queue, &event);
 }
 
 static bl_bool _pop_event(bl_Event* p_event) {
