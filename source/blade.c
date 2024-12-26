@@ -7,11 +7,11 @@
 #include "bl_platform_interface.h"
 
 void bl_init(void) {
+    bl_init_entities();
+    bl_init_events();
     bl_init_game_states();
-
-    bl_platform_init();
-
     bl_sprite_init();
+    bl_platform_init();
 }
 
 void bl_run(void) {
@@ -22,8 +22,6 @@ void bl_run(void) {
         bl_entity_frame();
         bl_user_game_update();
         bl_platform_frame_update();
-        //bl_run_state_update();
+        bl_run_state_update();
     }
 }
-
-void main(){}

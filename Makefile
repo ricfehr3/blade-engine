@@ -41,10 +41,10 @@ ENGINEDIRS  := source/engine/common       \
                source/platform/gba        \
                source
 TARGET		:= $(notdir $(CURDIR))
-GAMEDIR     := games/breakout
+GAMEDIRS    := games/breakout games/breakout/entity
 BUILD		:= build
-SOURCES		:= $(ENGINEDIRS) $(GAMEDIR)
-INCLUDES	:= $(ENGINEDIRS) $(GAMEDIR)
+SOURCES		:= $(ENGINEDIRS) $(GAMEDIRS)
+INCLUDES	:= $(ENGINEDIRS) $(GAMEDIRS)
 DATA		:=
 MUSIC		:=
 GRAPHICS	:= graphics

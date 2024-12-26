@@ -3,33 +3,31 @@
  * @author Big Boi
  * @date 23 Dec 2024
  * @brief Blade game engine input file
+ *
+ * key_type is a name for a u32 assumed to be overriden by custom
+ * inputs defined at the platform level. Macros are use since
+ * these function need to be `static inline`. The current required
+ * macro overrides are: \n
+ *  BL_KEY_CURR_STATE_OVERRIDE -> bl_u32 bl_key_curr_state(void) \n
+ *  BL_KEY_PREV_STATE_OVERRIDE -> bl_u32 bl_key_prev_state(void) \n
+ *  BL_KEY_IS_DOWN_OVERRIDE -> bl_u32 bl_key_is_down(key_type key) \n
+ *  BL_KEY_IS_UP_OVERRIDE -> bl_u32 bl_key_is_up(key_type key) \n
+ *  BL_KEY_WAS_DOWN_OVERRIDE -> bl_u32 bl_key_was_down(key_type key) \n
+ *  BL_KEY_WAS_UP_OVERRIDE -> bl_u32 bl_key_was_up(key_type key) \n
+ *  BL_KEY_TRANSIT_OVERRIDE -> bl_u32 bl_key_transit(key_type key) \n
+ *  BL_KEY_HELD_OVERRIDE -> static inline bl_u32 bl_key_held(key_type key) \n
+ *  BL_KEY_HIT_OVERRIDE -> static inline bl_u32 bl_key_hit(key_type key) \n
+ *  BL_KEY_RELEASED_OVERRIDE -> static inline bl_u32 bl_key_released(key_type key) \n
+ *  BL_KEY_TRI_HORZ_OVERRIDE -> static inline bl_s32 bl_key_tri_horz(void) \n
+ *  BL_KEY_TRI_VERT_OVERRIDE -> static inline bl_s32 bl_key_tri_vert(void) \n
+ *  BL_KEY_TRI_SHOULDER_OVERRIDE -> static inline bl_s32 bl_key_tri_shoulder(void) \n
+ *  BL_KEY_TRI_FIRE_OVERRIDE -> static inline bl_s32 bl_key_tri_fire(void) \n
  */
 
 #ifndef _BL_INPUT_H_
 #define _BL_INPUT_H_
 
 #include "bl_common.h"
-
-/**
- * key_type is a name for a u32 assumed to be overriden by custom
- * inputs defined at the platform level. Macros are use since
- * these function need to be `static inline`. The current required
- * macro overrides are:
-    BL_KEY_CURR_STATE_OVERRIDE -> bl_u32 bl_key_curr_state(void)
-    BL_KEY_PREV_STATE_OVERRIDE -> bl_u32 bl_key_prev_state(void)
-    BL_KEY_IS_DOWN_OVERRIDE -> bl_u32 bl_key_is_down(key_type key)
-    BL_KEY_IS_UP_OVERRIDE -> bl_u32 bl_key_is_up(key_type key)
-    BL_KEY_WAS_DOWN_OVERRIDE -> bl_u32 bl_key_was_down(key_type key)
-    BL_KEY_WAS_UP_OVERRIDE -> bl_u32 bl_key_was_up(key_type key)
-    BL_KEY_TRANSIT_OVERRIDE -> bl_u32 bl_key_transit(key_type key)
-    BL_KEY_HELD_OVERRIDE -> static inline bl_u32 bl_key_held(key_type key)
-    BL_KEY_HIT_OVERRIDE -> static inline bl_u32 bl_key_hit(key_type key)
-    BL_KEY_RELEASED_OVERRIDE -> static inline bl_u32 bl_key_released(key_type key)
-    BL_KEY_TRI_HORZ_OVERRIDE -> static inline bl_s32 bl_key_tri_horz(void)
-    BL_KEY_TRI_VERT_OVERRIDE -> static inline bl_s32 bl_key_tri_vert(void)
-    BL_KEY_TRI_SHOULDER_OVERRIDE -> static inline bl_s32 bl_key_tri_shoulder(void)
-    BL_KEY_TRI_FIRE_OVERRIDE -> static inline bl_s32 bl_key_tri_fire(void)
-*/
 
 typedef bl_u32 key_type;
 
