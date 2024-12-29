@@ -2,11 +2,7 @@
 #include "bl_gba.h"
 #include "bl_sprite.h"
 #include "bl_image.h"
-#include "demon.h"
 
-//#include BL_ENTITIES_FILE
-
-#include "aesthetic.h"
 
 void bl_platform_frame_update() {
     VBlankIntrWait();
@@ -18,14 +14,6 @@ void bl_platform_init() {
 
     REG_DISPCNT = DCNT_MODE0 | DCNT_BG0 | DCNT_OBJ | DCNT_OBJ_1D;
 }
-
-void bl_platform_image_load(bl_ImageInfoPlatformPtr p_info) {
-    memcpy16(pal_bg_mem, p_info->p_palette, p_info->palette_len / sizeof(u16));
-    memcpy32(&tile_mem[p_info->cbb][0], p_info->p_tiles, p_info->tiles_len / sizeof(u32));
-    memcpy32(&se_mem[p_info->sbb][0], p_info->p_map, p_info->map_len / sizeof(u32));
-    *(vu16*)p_info->bg_reg = BG_CBB(p_info->cbb) | BG_SBB(p_info->sbb) | p_info->bpp | p_info->bg_size;
-}
-
 
 OBJ_ATTR _obj_buffer[128] = {0};
 static u32 _obj_offset = 0;
@@ -65,6 +53,99 @@ void bl_sprite_run(void) {
 void bl_sprite_system_platform_init(void) {
 
 }
+
+
+static bl_GBAImageData _gba_images[BL_IMAGE_TYPES_MAX] = {
+    #ifdef BL_MAPPED_IMAGE_LIST
+    #define X(id, name)  {                                \
+                .graphic_attr = {                         \
+                    .tile_index = 0,                      \
+                    .palette_bank_index = 0,              \
+                    .registered = 0,                      \
+                },                                        \
+                .tiles_len = name##TilesLen,              \
+                .tiles = name##Tiles,                     \
+                .palette_len = name##PalLen,              \
+                .palette = name##Pal,                     \
+                .map_len = name##MapLen,                  \
+                .map = name##Map,                         \
+            },
+    BL_MAPPED_IMAGE_LIST
+    #undef X
+    #else
+    #warning "BL_MAPPED_IMAGE_LIST is not defined!"
+    #endif
+    #ifdef BL_SPRITE_IMAGE_LIST
+    #define X(id, name)  {                                \
+                .graphic_attr = {                         \
+                    .tile_index = 0,                      \
+                    .palette_bank_index = 0,              \
+                    .registered = 0,                      \
+                },                                        \
+                .tiles_len = name##TilesLen,              \
+                .tiles = name##Tiles,                     \
+                .palette_len = name##PalLen,              \
+                .palette = name##Pal,                     \
+                .map_len = 0,                             \
+                .map = BL_NULL,                           \
+            },
+    BL_SPRITE_IMAGE_LIST
+    #undef X
+    #else
+    #warning "BL_SPRITE_IMAGE_LIST is not defined!"
+    #endif
+};
+
+static void _gba_bg_image_load(bl_ImageNew* p_image);
+static void _gba_bg_image_unload(bl_ImageNew* p_image);
+#define MAX_IMAGES 16
+typedef struct {
+    bl_ImageNew image;
+    bl_bool in_use;
+} bl_GbaImagePoolEntry;
+
+static bl_GbaImagePoolEntry _gba_image_pool[MAX_IMAGES];
+void init_gba_images() {
+    for (int i = 0; i < MAX_IMAGES; i++) {
+        _gba_image_pool[i].in_use = false;
+    }
+}
+
+// associate these with the function pointers in bl_ImageNew
+bl_ImageNew* bl_gba_image_create(bl_ImageType type) {
+    for (int i = 0; i < MAX_IMAGES; i++) {
+        if (!_gba_image_pool[i].in_use) {
+            _gba_image_pool[i].image.p_platform_data = &_gba_images[type];
+            _gba_image_pool[i].image.bg_load = _gba_bg_image_load;
+            _gba_image_pool[i].in_use = bl_true;
+
+            return &_gba_image_pool[i].image;
+        }
+    }
+    return BL_NULL;
+}
+
+void bl_gba_image_destroy(bl_ImageNew* p_image) {
+    for (int i = 0; i < MAX_IMAGES; i++) {
+        if (p_image == &_gba_image_pool[i].image) {
+            _gba_image_pool[i].in_use = bl_false;
+            break;
+        }
+    }
+}
+
+static void _gba_bg_image_load(bl_ImageNew* p_image) {
+    bl_GBAImageData* p_data = p_image->p_platform_data;
+    memcpy16(pal_bg_mem, p_data->palette, p_data->palette_len / sizeof(u16));
+    memcpy32(&tile_mem[0][0], p_data->tiles, p_data->tiles_len / sizeof(u32));
+    memcpy32(&se_mem[31][0], p_data->map, p_data->map_len / sizeof(u32));
+    REG_BG0CNT = BG_CBB(0) | BG_SBB(31) | BG_4BPP | BG_REG_64x64;
+}
+
+static void _gba_bg_image_unload(bl_ImageNew* p_image) {
+    (void*) p_image;
+}
+
 
 static void _load_sprite(bl_SpritePtr p_sprite) {
     bl_SpriteInfoPlatformPtr p_pinfo = p_sprite->p_platform_info;

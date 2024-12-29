@@ -25,7 +25,7 @@ typedef struct {
 
     void (*render)(struct bl_SpriteNew* p_sprite);
     void (*update)(struct bl_SpriteNew* p_sprite);
-    void (*set_position)(struct bl_SpriteNew* p_sprite, bl_s32 x, bl_s32 y);
+    void (*set_position)(struct bl_SpriteNew* p_sprite, bl_Vec2D pos);
 } bl_SpriteNew;
 
 bl_SpriteNew* bl_sprite_create(bl_s32 width, bl_s32 height);

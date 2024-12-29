@@ -13,6 +13,7 @@
 #include "aesthetic.h"
 #include "entity/player.h"
 
+/*
 static bl_ImageInfoPlatform platform_image_info = {
 //#ifdef PLATFORM_GBA
     .tiles_len = aestheticTilesLen,
@@ -28,11 +29,7 @@ static bl_ImageInfoPlatform platform_image_info = {
     .bg_size = BG_REG_64x64,
 //#endif
 };
-
-static bl_ImageInfo image_info = {
-    .p_platform_info = &platform_image_info,
-    .size = {.x = 0, .y = 0},
-};
+*/
 
 void bl_user_game_update(void) {
 
@@ -43,7 +40,9 @@ int main() {
 
     bl_load_entity(get_player_entity_callbacks());
 
-    bl_register_game_state_change_event(BL_GAME_STATE_STILL_IMAGE, (void*)&image_info);
+    bl_ImageNew* p_image = bl_image_create(BL_IMAGE_AESTHETIC);
+
+    bl_register_game_state_change_event(BL_GAME_STATE_STILL_IMAGE, (void*)p_image);
 
     bl_run();
 

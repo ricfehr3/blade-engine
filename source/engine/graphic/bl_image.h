@@ -12,42 +12,18 @@
 #include "bl_common.h"
 #include "bl_math.h"
 
-/**
- * @brief Platform specific info, to be described later in platform
- * definition file
- */
-typedef struct bl_ImageInfoPlatform bl_ImageInfoPlatform;
+typedef enum bl_ImageType bl_ImageType;
 
-/**
- * @brief Pretty pointer type to @ref bl_ImageInfoPlatform
- */
-typedef struct bl_ImageInfoPlatform* bl_ImageInfoPlatformPtr;
+typedef struct bl_Image bl_ImageNew;
 
-/**
- * @brief Blade image info.
- */
-typedef struct bl_ImageInfo {
+typedef struct bl_Image {
+    void* p_platform_data; // Pointer to platform specific data (opaque for developers)
 
-    bl_Vec2D size; /** Size in pixels of image */
-    bl_ImageInfoPlatformPtr p_platform_info; /** Pointer to platform specific scruct with info for images */
-} bl_ImageInfo;
+    void (*bg_load)(bl_ImageNew *p_image);
+    void (*bg_unload)(bl_ImageNew *p_image);
+} bl_ImageNew;
 
-/**
- * @brief Pretty pointer type to @ref bl_ImageInfo
- */
-typedef bl_ImageInfo* bl_ImageInfoPtr;
-
-/**
- * @brief Load an image
- * @param[in] p_info: pointer to image info
- */
-void bl_image_load(bl_ImageInfoPtr p_info);
-
-/**
- * @brief Load an image, platform specific. Not implemented by default.
- * Must be implemented in the platform layer.
- * @param[in] p_info: pointer to image info
- */
-void bl_platform_image_load(bl_ImageInfoPlatformPtr p_info);
+bl_ImageNew* bl_image_create(bl_ImageType identifier);
+void bl_image_destroy(bl_ImageNew *p_image);
 
 #endif // _BL_IMAGE_H_

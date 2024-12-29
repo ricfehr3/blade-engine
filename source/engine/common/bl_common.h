@@ -43,6 +43,8 @@ typedef BL_U8_OVERRIDE bl_u8;
 typedef unsigned char bl_u8;
 #endif
 
+typedef bl_u8 bl_char;
+
 #ifdef BL_S8_OVERRIDE
 typedef BL_S8_OVERRIDE bl_s8;
 #else
