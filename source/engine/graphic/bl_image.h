@@ -14,16 +14,16 @@
 
 typedef enum bl_ImageType bl_ImageType;
 
-typedef struct bl_Image bl_ImageNew;
+typedef struct bl_Image bl_Image;
 
 typedef struct bl_Image {
     void* p_platform_data; // Pointer to platform specific data (opaque for developers)
 
-    void (*bg_load)(bl_ImageNew *p_image);
-    void (*bg_unload)(bl_ImageNew *p_image);
-} bl_ImageNew;
+    void (*bg_load)(bl_Image *p_image);
+    void (*bg_unload)(bl_Image *p_image);
+} bl_Image;
 
-bl_ImageNew* bl_image_create(bl_ImageType identifier);
-void bl_image_destroy(bl_ImageNew *p_image);
+bl_Image* bl_image_create(bl_ImageType identifier);
+void bl_image_destroy(bl_Image *p_image);
 
 #endif // _BL_IMAGE_H_

@@ -14,6 +14,7 @@
 
 #include "bl_common.h"
 #include "bl_image.h"
+#include "bl_sprite.h"
 
 #include "tonc.h"
 
@@ -189,30 +190,11 @@ typedef struct {
     //bl_GBABackgroundRenderData bg_data;
 } bl_GBAImageData;
 
-typedef struct bl_ImageInfoPlatform {
-    u16 tiles_len;
-    const u32* p_tiles;
-    u32 map_len;
-    const u16* p_map;
-    u32 palette_len;
-    const u16* p_palette;
-    u32 sbb;
-    u32 cbb;
-    u32 bpp;
-    vu16* bg_reg;
-    u32 bg_size;
-} bl_ImageInfoPlatform;
+bl_Image* bl_gba_image_create(const bl_ImageType type);
 
-typedef struct bl_SpriteInfoPlatform {
-    u32 tiles_len;
-    const u32* tiles;
-    u32 palette_len;
-    const u16* palette;
-    bl_ObjectGraphicAttribute graphic_attr;
-    OBJ_ATTR* attribute;
-} bl_SpriteInfoPlatform;
-
-bl_ImageNew* bl_gba_image_create(const bl_ImageType type);
+void bl_gba_sprite_init(void);
+bl_Sprite* bl_gba_sprite_create(bl_Vec2D pos, bl_ImageType image_type);
+void bl_gba_sprite_destroy(bl_Sprite* p_sprite);
 
 #define GBA_SCREEN_WIDTH 240
 #define GBA_SCREEN_HEIGHT 160

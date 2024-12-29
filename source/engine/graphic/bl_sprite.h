@@ -9,37 +9,33 @@
 #define _BL_SPRITE_H_
 
 #include "bl_math.h"
+#include "bl_image.h"
 
 // for just the sprite
 typedef struct bl_SpriteInfoPlatform bl_SpriteInfoPlatform;
 typedef bl_SpriteInfoPlatform* bl_SpriteInfoPlatformPtr;
 
-typedef struct {
-    bl_SpriteInfoPlatformPtr p_platform_info;
+typedef struct bl_Sprite bl_Sprite;
+
+typedef struct bl_Sprite {
+    bl_Vec2D pos;
+    bl_s32 width, height;
+    bl_Image* p_image;
+
+    void* p_platform_data; // Opaque pointer to platform specific data.
+
+    void (*render)(bl_Sprite* p_sprite);
+    void (*update)(bl_Sprite* p_sprite);
+    void (*set_position)(bl_Sprite* p_sprite, bl_Vec2D pos);
 } bl_Sprite;
 
-typedef struct {
-    bl_s32 x, y;
-    bl_s32 width, height;
-    void* platform_data; // Opaque pointer to platform specific data.
-
-    void (*render)(struct bl_SpriteNew* p_sprite);
-    void (*update)(struct bl_SpriteNew* p_sprite);
-    void (*set_position)(struct bl_SpriteNew* p_sprite, bl_Vec2D pos);
-} bl_SpriteNew;
-
-bl_SpriteNew* bl_sprite_create(bl_s32 width, bl_s32 height);
-void bl_sprite_destroy(bl_SpriteNew* p_sprite);
+bl_Sprite* bl_sprite_create(bl_Vec2D pos, bl_ImageType image_type);
+void bl_sprite_destroy(bl_Sprite* p_sprite);
 
 typedef bl_Sprite* bl_SpritePtr;
 
 
-void bl_sprite_system_init(void);
-void bl_sprite_system_platform_init(void);
-
 void bl_sprite_init(void);
-void bl_sprite_load(bl_SpritePtr p_sprite, bl_Vec2D position);
-void bl_sprite_move(bl_SpritePtr p_sprite, bl_Vec2D position);
 void bl_sprite_run(void);
 
 #endif // _BL_SPRITE_H_
