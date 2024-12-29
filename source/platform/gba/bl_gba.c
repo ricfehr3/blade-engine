@@ -2,6 +2,7 @@
 #include "bl_gba.h"
 #include "bl_sprite.h"
 #include "bl_image.h"
+#include "demon.h"
 
 //#include BL_ENTITIES_FILE
 
@@ -33,29 +34,6 @@ void bl_sprite_init(void) {
     oam_init(_obj_buffer, 128);
 }
 
-
-bl_Sprite _sprites[BL_SPRITE_TYPES_MAX] = {
-    #ifdef BL_SPRITE_LIST
-    #define X(x, name)  { \
-                .graphic_attr = { \
-                    .tile_index = 0, \
-                    .palette_bank_index = 0, \
-                    .registered = 0},        \
-                .attribute = BL_NULL, \
-                .data = { \
-                    .tiles_len = name##TilesLen, \
-                    .tiles = name##Tiles, \
-                    .palette_len = name##PalLen, \
-                    .palette = name##Pal \
-                } \
-            } ,
-    BL_SPRITE_LIST
-    #undef X
-    #else
-    #warning "BL_SPRITE_LIST is not defined!"
-    #endif
-};
-
 static void _register_object_graphic_attribute(bl_ObjectGraphicAttribute* p_attr) {
     static u32 index_tracker = 0;
 
@@ -66,32 +44,39 @@ static void _register_object_graphic_attribute(bl_ObjectGraphicAttribute* p_attr
 
 static void _load_sprite(bl_Sprite* sprite);
 
-void bl_sprite_load(bl_SpriteType type) {
-    bl_ObjectGraphicAttribute* p_attr = &_sprites[type].graphic_attr;
-    if(!p_attr->registered) {
-        _register_object_graphic_attribute(p_attr);
+void bl_sprite_load(bl_SpritePtr p_sprite, bl_Vec2D position) {
+    bl_SpriteInfoPlatformPtr p_platform_info = p_sprite->p_platform_info;
+    bl_ObjectGraphicAttribute* p_graphic_attr = &p_sprite->p_platform_info->graphic_attr;
+    if(!p_graphic_attr->registered) {
+        _register_object_graphic_attribute(p_graphic_attr);
     }
-    _load_sprite(&_sprites[type]);
+    _load_sprite(p_sprite);
+    bl_sprite_move(p_sprite, position);
 }
 
-bl_Sprite* bl_sprite_get(bl_SpriteType type) {
-    return &_sprites[type];
+void bl_sprite_move(bl_SpritePtr p_sprite, bl_Vec2D position) {
+    obj_set_pos(p_sprite->p_platform_info->attribute, position.x, position.y);
 }
 
 void bl_sprite_run(void) {
     oam_copy(oam_mem, _obj_buffer, 128);
 }
 
-static void _load_sprite(bl_Sprite* sprite) {
-    sprite->attribute = &_obj_buffer[_obj_offset++];
+void bl_sprite_system_platform_init(void) {
 
-	memcpy32(&tile_mem[4][sprite->graphic_attr.tile_index], sprite->data.tiles, sprite->data.tiles_len >> 2);
-	memcpy32(&pal_obj_mem[sprite->graphic_attr.palette_bank_index << 4], sprite->data.palette, sprite->data.palette_len >> 2);
+}
+
+static void _load_sprite(bl_SpritePtr p_sprite) {
+    bl_SpriteInfoPlatformPtr p_pinfo = p_sprite->p_platform_info;
+    p_pinfo->attribute = &_obj_buffer[_obj_offset++];
+
+	memcpy32(&tile_mem[4][p_pinfo->graphic_attr.tile_index], p_pinfo->tiles, p_pinfo->tiles_len >> 2);
+	memcpy32(&pal_obj_mem[p_pinfo->graphic_attr.palette_bank_index << 4], p_pinfo->palette, p_pinfo->palette_len >> 2);
 
 	obj_set_attr(
-		sprite->attribute,
+		p_pinfo->attribute,
 		ATTR0_SQUARE,
 		ATTR1_SIZE_32,
-		ATTR2_PALBANK(sprite->graphic_attr.palette_bank_index) | sprite->graphic_attr.tile_index
+		ATTR2_PALBANK(p_pinfo->graphic_attr.palette_bank_index) | p_pinfo->graphic_attr.tile_index
     );
 }

@@ -9,6 +9,8 @@
 #define _BL_MEMORY_H_
 
 #include "bl_common.h"
+// TODO: this should be like ifndef'd or whatev, it's platform specific
+#include "bl_gba.h"
 
 /**
  * BL_MEMCPY ->

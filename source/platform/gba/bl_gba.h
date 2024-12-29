@@ -153,18 +153,14 @@ typedef struct {
     bool registered;
 } bl_ObjectGraphicAttribute;
 
-typedef struct {
+typedef struct bl_SpriteInfoPlatform {
     u32 tiles_len;
     const u32* tiles;
     u32 palette_len;
     const u16* palette;
-} bl_SpriteData;
-
-typedef struct bl_Sprite {
     bl_ObjectGraphicAttribute graphic_attr;
-    bl_SpriteData data;
     OBJ_ATTR* attribute;
-} bl_Sprite ;
+} bl_SpriteInfoPlatform;
 
 #define PLATFORM_GBA
 

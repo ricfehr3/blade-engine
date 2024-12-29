@@ -41,8 +41,7 @@ void bl_user_game_update(void) {
 int main() {
     bl_init();
 
-    //bl_sprite_load(BL_SPRITE_DEMON);
-    //bl_load_entity(get_player_entity_callbacks());
+    bl_load_entity(get_player_entity_callbacks());
 
     bl_register_game_state_change_event(BL_GAME_STATE_STILL_IMAGE, (void*)&image_info);
 

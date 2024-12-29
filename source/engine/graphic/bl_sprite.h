@@ -8,23 +8,38 @@
 #ifndef _BL_SPRITE_H_
 #define _BL_SPRITE_H_
 
-typedef enum {
-    #ifdef BL_SPRITE_LIST
-    #define X(name, x) BL_SPRITE_##name ,
-    BL_SPRITE_LIST
-    #undef X
-    #else
-    #warning "BL_SPRITE_LIST is not defined!"
-    #endif
-    BL_SPRITE_EMPTY,
-    BL_SPRITE_TYPES_MAX,
-} bl_SpriteType;
+#include "bl_math.h"
 
-typedef struct bl_Sprite bl_Sprite;
+// for just the sprite
+typedef struct bl_SpriteInfoPlatform bl_SpriteInfoPlatform;
+typedef bl_SpriteInfoPlatform* bl_SpriteInfoPlatformPtr;
+
+typedef struct {
+    bl_SpriteInfoPlatformPtr p_platform_info;
+} bl_Sprite;
+
+typedef struct {
+    bl_s32 x, y;
+    bl_s32 width, height;
+    void* platform_data; // Opaque pointer to platform specific data.
+
+    void (*render)(struct bl_SpriteNew* p_sprite);
+    void (*update)(struct bl_SpriteNew* p_sprite);
+    void (*set_position)(struct bl_SpriteNew* p_sprite, bl_s32 x, bl_s32 y);
+} bl_SpriteNew;
+
+bl_SpriteNew* bl_sprite_create(bl_s32 width, bl_s32 height);
+void bl_sprite_destroy(bl_SpriteNew* p_sprite);
+
+typedef bl_Sprite* bl_SpritePtr;
+
+
+void bl_sprite_system_init(void);
+void bl_sprite_system_platform_init(void);
 
 void bl_sprite_init(void);
-void bl_sprite_load(bl_SpriteType type);
-bl_Sprite* bl_sprite_get(bl_SpriteType type);
+void bl_sprite_load(bl_SpritePtr p_sprite, bl_Vec2D position);
+void bl_sprite_move(bl_SpritePtr p_sprite, bl_Vec2D position);
 void bl_sprite_run(void);
 
 #endif // _BL_SPRITE_H_

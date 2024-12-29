@@ -13,16 +13,18 @@ static void _entity_set_all_values_zero(void);
 static bl_Entity _entities[BL_MAX_ACTIVE_ENTITIES] = {0};
 static bl_u32 _active_entity_offset = 0;
 
+/*
+// TODO: not used?
 static bl_Entity _get_default_entity() {
     bl_Entity entity = {
         .p_callback_info = BL_NULL,
-        .sprite_type = BL_SPRITE_EMPTY,
         .screen_pos = {.x = 0, .y = 0},
         .world_pos = {.x = 0, .y = 0},
         .visible = bl_false,
     };
     return entity;
 }
+*/
 
 void bl_init_entities(void) {
     bl_unload_entities();

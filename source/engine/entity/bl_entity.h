@@ -73,9 +73,6 @@ BL_STRUCT bl_Entity {
     /** Pointer to init/update/destroy callbacks for entity */
     bl_EntityCallbackInfo* p_callback_info;
 
-    /** Sprite type */
-    bl_SpriteType sprite_type;
-
     /** Entity position on screen */
     bl_Vec2D screen_pos;
 
