@@ -76,8 +76,11 @@ BL_STRUCT bl_Entity {
     /** Entity position on screen */
     bl_Vec2D screen_pos;
 
-    /** Entity position in world */
+    /** Entity position in world. Top left is 0,0 */
     bl_Vec2D world_pos;
+
+    /** Entity collision offset, makes a box from the world_pos + collision_boundry_offset*/
+    bl_Vec2D collision_boundry_offset;
 
     /** Flag for if the entity will be rendered or not */
     bl_bool visible;

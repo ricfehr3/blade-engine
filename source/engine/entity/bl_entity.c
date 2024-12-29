@@ -1,30 +1,10 @@
 #include "bl_entity.h"
 #include "bl_memory.h"
 
-#ifndef BL_ENTITIES_FILE
-#warning "BL_ENTITIES_FILE is not defined! If you don't know what that means you're probably doing something wrong!"
-#endif
-
-//#include BL_ENTITIES_FILE
-// TODO, let player initialize itself, register to a list of active ones so callback and stuff can be going.
-
 static void _entity_set_all_values_zero(void);
 
 static bl_Entity _entities[BL_MAX_ACTIVE_ENTITIES] = {0};
 static bl_u32 _active_entity_offset = 0;
-
-/*
-// TODO: not used?
-static bl_Entity _get_default_entity() {
-    bl_Entity entity = {
-        .p_callback_info = BL_NULL,
-        .screen_pos = {.x = 0, .y = 0},
-        .world_pos = {.x = 0, .y = 0},
-        .visible = bl_false,
-    };
-    return entity;
-}
-*/
 
 void bl_init_entities(void) {
     bl_unload_entities();

@@ -12,18 +12,35 @@
 #include "bl_common.h"
 #include "bl_math.h"
 
+// forward declarations
 typedef enum bl_ImageType bl_ImageType;
-
 typedef struct bl_Image bl_Image;
 
+/**
+ * @brief Blade Image Type. Provides an interface for images with an opaque pointer
+ * for platform specific data
+ */
 typedef struct bl_Image {
-    void* p_platform_data; // Pointer to platform specific data (opaque for developers)
+    /** Pointer to platform specific data (opaque for developers) */
+    void* p_platform_data;
 
+    /** Function pointer for loading an image. Overridden at platform level*/
     void (*bg_load)(bl_Image *p_image);
+    /** Function pointer for unloading an image. Overridden at platform level*/
     void (*bg_unload)(bl_Image *p_image);
 } bl_Image;
 
+/**
+ * @brief Create an image and get a pointer to the implementation
+ * @param[in]: identifier of image in the game specific implementation of @ref bl_ImageType
+ * @return: A valid pointer if memory is available. BL_NULL otherwise.
+ */
 bl_Image* bl_image_create(bl_ImageType identifier);
+
+/**
+ * @brief Destroy an image, fucking demolish it.
+ * @param[in]: Valid pointer to the image to be destroyed.
+ */
 void bl_image_destroy(bl_Image *p_image);
 
 #endif // _BL_IMAGE_H_

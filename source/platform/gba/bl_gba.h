@@ -6,15 +6,17 @@
 #ifndef _BL_GBA_H_
 #define _BL_GBA_H_
 
+
 #ifdef BL_ASSETS_FILE
 #include BL_ASSETS_FILE
 #else
 #warning "BL_ASSETS_FILE is not defined!"
 #endif
 
+#include "bl_gba_sprite.h"
+#include "bl_gba_image.h"
+
 #include "bl_common.h"
-#include "bl_image.h"
-#include "bl_sprite.h"
 
 #include "tonc.h"
 
@@ -140,61 +142,6 @@
 #define BL_KEY_TRI_FIRE_OVERRIDE key_tri_fire()
 
 #define BL_INPUT_POLL_OVERRIDE key_poll()
-
-typedef struct {
-    u32 tile_index;
-    u32 palette_bank_index;
-    bool registered;
-} bl_ObjectGraphicAttribute;
-
-typedef enum bl_ImageType {
-    #ifdef BL_MAPPED_IMAGE_LIST
-    #define X(id, name) BL_IMAGE_##id ,
-    BL_MAPPED_IMAGE_LIST
-    #undef X
-    #else
-    #warning "BL_MAPPED_IMAGE_LIST is not defined!"
-    #endif
-    #ifdef BL_SPRITE_IMAGE_LIST
-    #define X(id, name) BL_IMAGE_##id ,
-    BL_SPRITE_IMAGE_LIST
-    #undef X
-    #else
-    #warning "BL_IMAGE_LIST is not defined!"
-    #endif
-    BL_IMAGE_EMPTY,
-    BL_IMAGE_TYPES_MAX,
-} bl_ImageType;
-
-// TODO: figure out a way to separate functionality of sprite images and background images
-// but reuse the image like tiles, pal, map and ye
-typedef struct {
-    u32 sbb;
-    u32 cbb;
-    u32 bpp;
-    vu16* bg_reg;
-    u32 bg_size;
-} bl_GBABackgroundRenderData;
-
-typedef struct {
-    const bl_ImageType type;
-
-    u32 tiles_len;
-    const u32* tiles;
-    u32 map_len;
-    const u16* map;
-    u32 palette_len;
-    const u16* palette;
-
-    bl_ObjectGraphicAttribute graphic_attr;
-    //bl_GBABackgroundRenderData bg_data;
-} bl_GBAImageData;
-
-bl_Image* bl_gba_image_create(const bl_ImageType type);
-
-void bl_gba_sprite_init(void);
-bl_Sprite* bl_gba_sprite_create(bl_Vec2D pos, bl_ImageType image_type);
-void bl_gba_sprite_destroy(bl_Sprite* p_sprite);
 
 #define GBA_SCREEN_WIDTH 240
 #define GBA_SCREEN_HEIGHT 160
