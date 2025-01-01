@@ -36,6 +36,7 @@ ENGINEDIRS  := source/engine/common          \
                source/engine/input           \
                source/engine/math            \
                source/engine/memory          \
+               source/engine/physics         \
                source/engine/queue           \
                source/platform               \
                source/platform/gba           \

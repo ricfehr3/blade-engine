@@ -12,6 +12,7 @@
 
 #include "aesthetic.h"
 #include "entity/player.h"
+#include "entity/enemy.h"
 
 /*
 static bl_ImageInfoPlatform platform_image_info = {
@@ -39,6 +40,7 @@ int main() {
     bl_init();
 
     bl_load_entity(get_player_entity_callbacks());
+    bl_load_entity(get_enemy_entity_callbacks());
 
     bl_Image* p_image = bl_image_create(BL_IMAGE_AESTHETIC);
 

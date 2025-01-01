@@ -88,3 +88,7 @@ static void _gba_sprite_update(bl_SpritePtr p_sprite) {}
 static void _gba_sprite_set_position(bl_SpritePtr p_sprite, bl_Vec2D position) {
     obj_set_pos(*(OBJ_ATTR**)p_sprite->p_platform_data, position.x, position.y);
 }
+
+// TODO, there's like 3 positions lol. this one wont even work bcuz it's going
+// to be a different sprite every time even if it's the same on cuz like, you
+// can't set the position like that. THIS should be screen pos tho

@@ -9,9 +9,9 @@
 #ifndef _BL_ENTITY_H_
 #define _BL_ENTITY_H_
 
+#include "bl_collision.h"
 #include "bl_common.h"
 #include "bl_math.h"
-#include "bl_graphic.h"
 #include "bl_sprite.h"
 
 /**
@@ -66,21 +66,20 @@ typedef bl_EntityCallbackInfo* bl_EntityCallbackInfoPtr;
  * file should have the init, destroy, and frame update functions that are
  * registered as callbacks on entity creation. The entity is in charge of it's
  * own management of resources over the lifetime of the object. Other members
- * of the struct are parameters required for other systems; e.g. world_pos for
- * collision or visible flag for renderer
+ * of the struct are parameters required for other systems
  */
 BL_STRUCT bl_Entity {
     /** Pointer to init/update/destroy callbacks for entity */
     bl_EntityCallbackInfo* p_callback_info;
 
-    /** Entity position on screen */
-    bl_Vec2D screen_pos;
-
+    // TODO: see other todo in bl_gba_sprite.c that's where screen pos is supposed
+    // to be stored but ur using this for now cuz you a freq
     /** Entity position in world. Top left is 0,0 */
-    bl_Vec2D world_pos;
+    bl_Vec2D pos;
 
-    /** Entity collision offset, makes a box from the world_pos + collision_boundry_offset*/
-    bl_Vec2D collision_boundry_offset;
+    /** Optional collision information. See @ref bl_EntityCollision info.
+     *  A value of BL_NULL indicates no collision. */
+    const bl_CollisionInfo* p_collision_info;
 
     /** Flag for if the entity will be rendered or not */
     bl_bool visible;
@@ -112,6 +111,15 @@ bl_bool bl_load_entity(bl_EntityCallbackInfoPtr p_entity_callback_info);
  * @brief Process update frame for loaded entities
  */
 void bl_entity_frame(void);
+
+// TODO: have a smart array type that holds this info better, passing
+// a pointer is rather ugly. It will get the job done tho
+/**
+ * @brief Get current array of loaded entities
+ * @param[in]: p_len, a valid pointer to a bl_u32, will be overriden with correct
+ * informatio
+ */
+bl_Entity* bl_get_entity_array(bl_u32* p_len);
 
 
 #endif /* _ENTITY_H_ */

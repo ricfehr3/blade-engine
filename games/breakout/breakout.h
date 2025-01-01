@@ -10,6 +10,11 @@
 #define BL_MAPPED_IMAGE_LIST          \
     X(AESTHETIC, aesthetic)
 
+typedef enum {
+    COLLIDER_ENEMY,
+    COLLIDER_PLAYER,
+} EntityColliderType;
+
 // X(id, name)
 
 #endif // _BREAKOUT_H_

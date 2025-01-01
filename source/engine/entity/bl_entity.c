@@ -32,6 +32,11 @@ void bl_entity_frame(void) {
     }
 }
 
+bl_Entity* bl_get_entity_array(bl_u32* p_len) {
+    *p_len = _active_entity_offset;
+    return _entities;
+}
+
 static void _entity_set_all_values_zero(void) {
     BL_MEMSET(_entities, 0, sizeof(_entities));
     _active_entity_offset = 0;
