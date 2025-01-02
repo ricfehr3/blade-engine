@@ -7,7 +7,8 @@
 #include "bl_sin_cos_lookup.h"
 #include "bl_sprite.h"
 
-#define BALL_MAX_SPEED 2
+#define BALL_MAX_SPEED_X 2
+#define BALL_MAX_SPEED_Y 3
 
 #define BALL_START_X BL_SCREEN_WIDTH  / 2
 #define BALL_START_Y BL_SCREEN_HEIGHT / 2
@@ -35,13 +36,8 @@ static bl_EntityCallbackInfo _ball_callback_info = {
 };
 
 static void _ball_init_callback(bl_Entity* p_entity) {
-    //_ball_angle = 30;
-    //_ball_velocity.y = bl_sin_lut(_ball_angle) * BALL_MAX_SPEED;
-    //_ball_velocity.x = bl_cos_lut(_ball_angle) * BALL_MAX_SPEED;
-
     _ball_velocity.y = BL_SCALE_FACTOR;
     _ball_velocity.x = 0;
-    //_ball_velocity.x = BL_SCALE_FACTOR;
 
     p_entity->visible = bl_true;
 
@@ -66,7 +62,6 @@ static bl_bool _ball_in_bounds_x(bl_Entity* p_entity, bl_s32 velocity_x) {
         BL_SCREEN_WIDTH;
 }
 
-// TODO: fix the sprites here or wherever
 static void _ball_frame_update_callback(bl_Entity* p_entity) {
     if(!_ball_in_bounds_x(p_entity, _ball_velocity.x)) {
         _ball_velocity.x = -_ball_velocity.x;
@@ -101,13 +96,14 @@ static void _ball_on_collision_callback(bl_Entity* p_entity_me, bl_Entity* p_ent
         bl_s32 diff = p_entity_me->pos.x - other_half;
 
         _ball_velocity.x += (diff / BL_SCALE_FACTOR) * 750;
-        // TODO abs func here bb
-        //if(_ball_velocity.x > BALL_MAX_SPEED * BL_SCALE_FACTOR) {_ball_velocity.x = BALL_MAX_SPEED;}
-        //if(diff > 0) {
-            //_ball_velocity.x += BL_SCALE_FACTOR;
-        //} else {
-            //_ball_velocity.x -= BL_SCALE_FACTOR;
-        //}
+
+        if(bl_abs(_ball_velocity.x) > BALL_MAX_SPEED_X * BL_SCALE_FACTOR) {
+            _ball_velocity.x = bl_sign(_ball_velocity.x) * BALL_MAX_SPEED_X;
+        } if(diff > 0) {
+            _ball_velocity.x += BL_SCALE_FACTOR;
+        } else {
+            _ball_velocity.x -= BL_SCALE_FACTOR;
+        }
     }
 }
 

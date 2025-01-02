@@ -40,7 +40,6 @@ static void _enemy_init_callback(bl_Entity* p_entity) {
     //bl_sprite_load(&demon_sprite, entity->screen_pos);
 }
 
-// TODO: fix the sprites here or wherever
 static void _enemy_frame_update_callback(bl_Entity* p_entity) {
     p_sprite_demon->set_position(p_sprite_demon, p_entity->pos);
 }

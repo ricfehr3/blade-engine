@@ -42,7 +42,6 @@ static void _player_init_callback(bl_Entity* p_entity) {
     p_sprite_player->render(p_sprite_player);
 }
 
-// TODO: fix the sprites here or wherever
 static void _player_frame_update_callback(bl_Entity* p_entity) {
     p_entity->pos.x += bl_key_tri_horz() * BL_SCALE_FACTOR * 2;
 

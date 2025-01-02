@@ -14,6 +14,16 @@ BL_STRUCT {
     bl_s32 x,y;
 } bl_Vec2D;
 
+inline bl_s32 bl_abs(bl_s32 value) {
+    bl_s32 mask = value >> (sizeof(bl_s32) * 8 - 1); // Shift sign bit to all bits
+    return (value + mask) ^ mask;
+}
+
+inline bl_s32 bl_sign(bl_s32 x) {
+    return (x >> (sizeof(bl_s32) * 8 - 1)) | !!x;
+}
+
+// Platform specific functons here. Can't Sqrt without help.
 #ifdef BL_PLATFORM_GBA
 #include "tonc_bios.h"
 
