@@ -14,4 +14,10 @@ BL_STRUCT {
     bl_s32 x,y;
 } bl_Vec2D;
 
+#ifdef BL_PLATFORM_GBA
+#include "tonc_bios.h"
+
+#define bl_sqrt Sqrt;
+#endif
+
 #endif // _BL_MATH_H_

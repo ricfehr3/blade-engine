@@ -1,4 +1,1 @@
-#
-# Metroid : 4bpp, not compressed. Only use the last 64 columns.
-#
 -gB4 -Mh4 -Mw4

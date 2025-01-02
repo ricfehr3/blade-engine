@@ -11,26 +11,10 @@
 #include "bl_sprite.h"
 
 #include "aesthetic.h"
-#include "entity/player.h"
-#include "entity/enemy.h"
 
-/*
-static bl_ImageInfoPlatform platform_image_info = {
-//#ifdef PLATFORM_GBA
-    .tiles_len = aestheticTilesLen,
-    .p_tiles = aestheticTiles,
-    .map_len = aestheticMapLen,
-    .p_map = aestheticMap,
-    .palette_len = aestheticPalLen,
-    .p_palette = aestheticPal,
-    .sbb = 24,
-    .cbb = 0,
-    .bpp = BG_4BPP,
-    .bg_reg = &REG_BG0CNT,
-    .bg_size = BG_REG_64x64,
-//#endif
-};
-*/
+#include "entity/ball.h"
+#include "entity/enemy.h"
+#include "entity/player.h"
 
 void bl_user_game_update(void) {
 
@@ -40,7 +24,8 @@ int main() {
     bl_init();
 
     bl_load_entity(get_player_entity_callbacks());
-    bl_load_entity(get_enemy_entity_callbacks());
+    //bl_load_entity(get_enemy_entity_callbacks());
+    bl_load_entity(get_ball_entity_callbacks());
 
     bl_Image* p_image = bl_image_create(BL_IMAGE_AESTHETIC);
 

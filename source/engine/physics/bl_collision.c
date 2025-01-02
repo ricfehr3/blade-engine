@@ -1,5 +1,6 @@
 #include "bl_collision.h"
 #include "bl_entity.h"
+#include "bl_sin_cos_lookup.h"
 
 static bl_bool _is_collision(bl_Entity* A, bl_Entity* B);
 
@@ -31,8 +32,8 @@ void bl_collision_frame(bl_Entity* p_entities, bl_u32 len) {
 
 static bl_bool _is_collision(bl_Entity* A, bl_Entity* B) {
     return
-        A->pos.x + A->p_collision_info->collision_boundry_offset.x >= B->pos.x &&
-        A->pos.x <= B->pos.x + B->p_collision_info->collision_boundry_offset.x &&
-        A->pos.y + A->p_collision_info->collision_boundry_offset.y >= B->pos.y &&
-        A->pos.y <= B->pos.y + B->p_collision_info->collision_boundry_offset.y;
+        A->pos.x + A->p_collision_info->collision_boundry_offset.x * BL_SCALE_FACTOR >= B->pos.x &&
+        A->pos.x <= B->pos.x + B->p_collision_info->collision_boundry_offset.x * BL_SCALE_FACTOR &&
+        A->pos.y + A->p_collision_info->collision_boundry_offset.y * BL_SCALE_FACTOR >= B->pos.y &&
+        A->pos.y <= B->pos.y + B->p_collision_info->collision_boundry_offset.y * BL_SCALE_FACTOR;
 }
