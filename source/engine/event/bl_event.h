@@ -73,7 +73,7 @@
  * from game events.
  */
 typedef enum {
-    /** An event to request a game state change, see bl_GameStateType */
+    /** An event to request a game state change, see @ref bl_GameStateType */
     BL_EVENT_TYPE_CHANGE_GAME_STATE,
     /** An event to apply a force an entity with physics. */
     BL_EVENT_TYPE_APPLY_FORCE,

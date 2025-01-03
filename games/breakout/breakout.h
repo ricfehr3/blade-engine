@@ -2,6 +2,7 @@
 #define _BREAKOUT_H_
 
 #include "aesthetic.h"
+#include "chris.h"
 #include "demon.h"
 #include "player_block.h"
 #include "smile_ball.h"
@@ -12,7 +13,8 @@
     X(SMILE_BALL, smile_ball)
 
 #define BL_MAPPED_IMAGE_LIST          \
-    X(AESTHETIC, aesthetic)
+    X(AESTHETIC, aesthetic)           \
+    X(CHRIS, chris)
 
 typedef enum {
     COLLIDER_ENEMY,

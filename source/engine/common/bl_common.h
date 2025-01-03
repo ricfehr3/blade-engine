@@ -67,4 +67,6 @@ typedef bl_s8 bl_bool;
 #define bl_true  1
 #define bl_false 0
 
+typedef void (*bl_GeneralCallback)(void* context);
+
 #endif // _BL_COMMON_H_

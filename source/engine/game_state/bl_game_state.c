@@ -2,6 +2,7 @@
 #include "bl_game_state.h"
 
 #include "bl_game_state_still_image.h"
+#include "bl_game_state_playing.h"
 
 /////┌─────────────────────────────────────────────────────┐/////
 /////│                                                     │/////
@@ -41,9 +42,9 @@ static const bl_GameState _game_states[BL_GAME_STATE_MAX] = {
         .on_exit_cb = BL_NULL,
     },
     [BL_GAME_STATE_PLAYING] = {
-        .on_enter_cb = BL_NULL,
-        .on_update_cb = BL_NULL,
-        .on_exit_cb = BL_NULL,
+        .on_enter_cb = bl_game_state_playing_entry_cb,
+        .on_update_cb = bl_game_state_playing_update_cb,
+        .on_exit_cb = bl_game_state_playing_exit_cb,
     },
 };
 

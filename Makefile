@@ -27,23 +27,30 @@ LIBTONC := $(DEVKITPRO)/libtonc
 # the makefile is found
 #
 #---------------------------------------------------------------------------------
-ENGINEDIRS  := source/engine/common          \
-               source/engine/entity          \
-               source/engine/event           \
-               source/engine/game_state      \
-               source/engine/graphic         \
-               source/engine/image           \
-               source/engine/input           \
-               source/engine/math            \
-               source/engine/memory          \
-               source/engine/physics         \
-               source/engine/queue           \
-               source/platform               \
-               source/platform/gba           \
-               source/platform/gba/graphic   \
+ENGINEDIRS  := source/engine/common                     \
+               source/engine/entity                     \
+               source/engine/event                      \
+               source/engine/game_state                 \
+               source/engine/game_state/levels          \
+               source/engine/game_state/playing         \
+               source/engine/game_state/still_image     \
+               source/engine/graphic                    \
+               source/engine/image                      \
+               source/engine/input                      \
+               source/engine/math                       \
+               source/engine/memory                     \
+               source/engine/physics                    \
+               source/engine/queue                      \
+               source/platform                          \
+               source/platform/gba                      \
+               source/platform/gba/graphic              \
                source
+
 TARGET		:= $(notdir $(CURDIR))
-GAMEDIRS    := games/breakout games/breakout/entity
+GAMEDIRS    := games/breakout games/breakout/entity     \
+               games/breakout/levels/0                  \
+               games/breakout/levels/1
+
 BUILD		:= build
 SOURCES		:= $(ENGINEDIRS) $(GAMEDIRS)
 INCLUDES	:= $(ENGINEDIRS) $(GAMEDIRS)
@@ -61,6 +68,9 @@ CFLAGS	:=	-g -Wall -O2\
 		$(ARCH)
 
 CFLAGS	+=	$(INCLUDE)
+
+CFLAGS += -DBL_PLATFORM_HEADER_FILE='"bl_gba.h"'
+
 CFLAGS += -DBL_PLATFORM_GBA
 
 CFLAGS += -DBL_ASSETS_FILE='"breakout.h"'
@@ -148,7 +158,11 @@ $(BUILD):
 	@[ -d $@ ] || mkdir -p $@
 	@$(MAKE) --no-print-directory -C $(BUILD) -f $(CURDIR)/Makefile
 
-#--------------------------------------------------------------------------
+#---------------------------------------------------------------------------------
+clean:
+	@echo clean ...
+	@rm -fr $(BUILD) $(TARGET).elf $(TARGET).gba
+
 else
 
 #---------------------------------------------------------------------------------
