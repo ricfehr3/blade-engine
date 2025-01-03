@@ -8,6 +8,7 @@
 #include "bl_level.h"
 
 #include "level_0.h"
+#include "level_1.h"
 
 void bl_user_game_update(void) {
 
@@ -18,6 +19,7 @@ int main() {
 
     bl_level level = 0;
     bl_register_level_callback(get_breakout_level_0_callbacks_info());
+    bl_register_level_callback(get_breakout_level_1_callbacks_info());
     bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&level);
 
     bl_run();

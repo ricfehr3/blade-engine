@@ -20,7 +20,7 @@ static void _exit(void* context) {
     //p_image->bg_unload(p_image);
 }
 
-const bl_LevelCallbacksInfo get_breakout_level_0_callbacks_info(void) {
+const bl_LevelCallbacksInfo get_breakout_level_1_callbacks_info(void) {
     static const bl_LevelCallbacksInfo _callbacks = {
         .on_enter_cb = _init,
         .on_update_cb = _update,

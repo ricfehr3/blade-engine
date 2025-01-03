@@ -17,7 +17,7 @@ file game_engine.elf
 #break _check_and_run_state_callback
 #break bl_game_state_still_image_entry_cb
 #break bl_dispatch_events
-break bl_collision_frame
+#break bl_collision_frame
 
 target remote localhost:2345
 

@@ -13,21 +13,22 @@
 
 #include "aesthetic.h"
 
+static bl_Image* _p_image = BL_NULL;
+
 static void _init(void* context) {
     bl_load_entity(get_player_entity_callbacks());
     bl_load_entity(get_ball_entity_callbacks());
     //bl_load_entity(get_enemy_entity_callbacks());
 
     // TODO: graphical error if entities are loaded below this line
-    bl_Image* p_image = bl_image_create(BL_IMAGE_AESTHETIC);
-    p_image->bg_load(p_image);
+    _p_image = bl_image_create(BL_IMAGE_AESTHETIC);
+    _p_image->bg_load(_p_image);
 }
 
 static void _update(void* context) {}
 
 static void _exit(void* context) {
-    //bl_Image* p_image = context;
-    //p_image->bg_unload(p_image);
+    _p_image->bg_unload(_p_image);
 }
 
 const bl_LevelCallbacksInfo get_breakout_level_0_callbacks_info(void) {

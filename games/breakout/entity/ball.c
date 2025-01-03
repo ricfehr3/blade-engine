@@ -62,13 +62,17 @@ static bl_bool _ball_in_bounds_x(bl_Entity* p_entity, bl_s32 velocity_x) {
         BL_SCREEN_WIDTH;
 }
 
+// FIXME this is for quick testing level changes rn
+#include "bl_game_state.h"
+bl_u32 level = 1;
 static void _ball_frame_update_callback(bl_Entity* p_entity) {
     if(!_ball_in_bounds_x(p_entity, _ball_velocity.x)) {
         _ball_velocity.x = -_ball_velocity.x;
     }
 
     if(!_ball_in_bounds_y(p_entity, _ball_velocity.y)) {
-        _ball_velocity.y = -_ball_velocity.y;
+        bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&level);
+        //_ball_velocity.y = -_ball_velocity.y;
     }
 
     p_entity->pos.x += _ball_velocity.x;

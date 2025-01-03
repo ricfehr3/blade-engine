@@ -64,6 +64,7 @@ bl_Image* bl_gba_image_create(bl_ImageType type) {
         if (!_gba_image_pool[i].in_use) {
             _gba_image_pool[i].image.p_platform_data = &_gba_images[type];
             _gba_image_pool[i].image.bg_load = _gba_bg_image_load;
+            _gba_image_pool[i].image.bg_unload = _gba_bg_image_unload;
             _gba_image_pool[i].in_use = bl_true;
 
             return &_gba_image_pool[i].image;
@@ -90,5 +91,9 @@ static void _gba_bg_image_load(bl_Image* p_image) {
 }
 
 static void _gba_bg_image_unload(bl_Image* p_image) {
-    (void)p_image;
+    for (int i = 0; i < MAX_IMAGES; i++) {
+        if (&_gba_image_pool[i].image == p_image) {
+            _gba_image_pool[i].in_use = bl_false;
+        }
+    }
 }

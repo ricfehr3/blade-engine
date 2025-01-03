@@ -1,5 +1,8 @@
 #include "bl_level.h"
 
+#include "bl_entity.h"
+#include "bl_sprite.h"
+
 // TODO make this a config in the pretend config file
 #define BL_MAX_LEVELS 32
 
@@ -21,6 +24,10 @@ void bl_level_set(bl_level level) {
     if(_initialized) {
         _callbacks[_current_level].on_exit_cb(BL_NULL);
     }
+
+    // reset entitie and sprites
+    bl_unload_entities();
+    bl_sprite_init();
 
     _current_level = level;
 
