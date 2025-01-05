@@ -11,8 +11,6 @@
 #include "level_0.h"
 #include "level_1.h"
 
-static bl_u32 _score;
-
 int main() {
     bl_init();
 

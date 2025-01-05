@@ -26,7 +26,7 @@
  * @def BL_MAX_QUEUE_EVENTS
  * @brief Maximum number of events that can be queue'd
  */
-#define BL_MAX_QUEUE_EVENTS  2
+#define BL_MAX_QUEUE_EVENTS  64
 
 /**
  * @enum bl_EventType

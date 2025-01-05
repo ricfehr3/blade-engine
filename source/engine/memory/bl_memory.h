@@ -10,7 +10,7 @@
 
 #include "bl_common.h"
 // TODO: this should be like ifndef'd or whatev, it's platform specific
-#ifdef PLATFORM_GBA
+#ifdef BL_PLATFORM_GBA
 #include "bl_gba.h"
 #endif
 

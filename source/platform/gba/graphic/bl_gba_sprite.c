@@ -18,9 +18,13 @@ typedef struct {
 static bl_GbaSpritePoolEntry _gba_sprite_pool[MAX_SPRITES];
 
 OBJ_ATTR _obj_buffer[128] = {0};
+
+static u32 _index_tracker = 0;
 static u32 _obj_offset = 0;
 
 void bl_gba_sprite_init(void) {
+    _obj_offset = 0;
+    _index_tracker = 0;
     oam_init(_obj_buffer, 128);
 }
 
@@ -58,25 +62,25 @@ void bl_gba_sprite_destroy(bl_Sprite* p_sprite) {
 }
 
 static void _load_sprite(bl_SpritePtr p_sprite) {
-    *(OBJ_ATTR**)p_sprite->p_platform_data = &_obj_buffer[_obj_offset++];
+    *(OBJ_ATTR**)p_sprite->p_platform_data = &_obj_buffer[_obj_offset];
     bl_GBAImageData* p_data = p_sprite->p_image->p_platform_data;
 
 	memcpy16(&pal_obj_bank[p_data->graphic_attr.palette_bank_index], p_data->palette, p_data->palette_len / sizeof(u16));
 	memcpy32(&tile_mem[4][p_data->graphic_attr.tile_index], p_data->tiles, p_data->tiles_len / sizeof(u32));
 
 	obj_set_attr(
-        *(OBJ_ATTR**)p_sprite->p_platform_data = &_obj_buffer[_obj_offset++],
+        *(OBJ_ATTR**)p_sprite->p_platform_data = &_obj_buffer[_obj_offset],
 		ATTR0_SQUARE,
 		ATTR1_SIZE_32,
 		ATTR2_PALBANK(p_data->graphic_attr.palette_bank_index) | p_data->graphic_attr.tile_index
     );
+
+    _obj_offset++;
 }
 
 static void _register_object_graphic_attribute(bl_ObjectGraphicAttribute* p_attr) {
-    static u32 index_tracker = 0;
-
-    p_attr->palette_bank_index = index_tracker++;
-    p_attr->tile_index = index_tracker * 64;
+    p_attr->palette_bank_index = _index_tracker++;
+    p_attr->tile_index = _index_tracker * 64;
     p_attr->registered = true;
 }
 

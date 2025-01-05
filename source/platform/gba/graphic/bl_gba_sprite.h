@@ -4,7 +4,7 @@
 #include "bl_image.h"
 #include "bl_sprite.h"
 
-#define MAX_SPRITES 16
+#define MAX_SPRITES 8
 
 void bl_gba_sprite_init(void);
 bl_Sprite* bl_gba_sprite_create(bl_Vec2D pos, bl_ImageType image_type);
