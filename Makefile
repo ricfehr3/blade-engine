@@ -34,6 +34,7 @@ ENGINEDIRS  := source/engine/common                     \
                source/engine/game_state/levels          \
                source/engine/game_state/playing         \
                source/engine/game_state/still_image     \
+               source/engine/audio                      \
                source/engine/graphic                    \
                source/engine/image                      \
                source/engine/input                      \
@@ -43,6 +44,7 @@ ENGINEDIRS  := source/engine/common                     \
                source/engine/queue                      \
                source/platform                          \
                source/platform/gba                      \
+               source/platform/gba/audio                \
                source/platform/gba/graphic              \
                source
 

@@ -13,8 +13,9 @@
 #warning "BL_ASSETS_FILE is not defined!"
 #endif
 
-#include "bl_gba_sprite.h"
+#include "bl_gba_audio.h"
 #include "bl_gba_image.h"
+#include "bl_gba_sprite.h"
 
 #include "bl_common.h"
 

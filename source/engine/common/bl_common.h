@@ -69,9 +69,9 @@ typedef bl_s8 bl_bool;
 
 typedef void (*bl_GeneralCallback)(void* context);
 
-typedef struct bl_U8FatPtr {
+typedef struct {
     bl_u8* arr;
     bl_u32 len;
-};
+} bl_U8FatPtr;
 
 #endif // _BL_COMMON_H_
