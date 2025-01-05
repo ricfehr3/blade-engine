@@ -1,7 +1,9 @@
 #include "breakout.h"
 #include "ball.h"
+#include "bl_custom_events.h"
 
 #include "bl_collision.h"
+#include "bl_event.h"
 #include "bl_input.h"
 #include "bl_gba.h"
 #include "bl_sin_cos_lookup.h"
@@ -64,15 +66,23 @@ static bl_bool _ball_in_bounds_x(bl_Entity* p_entity, bl_s32 velocity_x) {
 
 // FIXME this is for quick testing level changes rn
 #include "bl_game_state.h"
-bl_u32 level = 1;
+bl_u32 level = 0;
 static void _ball_frame_update_callback(bl_Entity* p_entity) {
     if(!_ball_in_bounds_x(p_entity, _ball_velocity.x)) {
         _ball_velocity.x = -_ball_velocity.x;
     }
 
     if(!_ball_in_bounds_y(p_entity, _ball_velocity.y)) {
-        bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&level);
-        //_ball_velocity.y = -_ball_velocity.y;
+        if(p_entity->pos.y > BL_SCREEN_HEIGHT / 2) {
+            bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&level);
+        } else {
+            bl_Event event = {
+                .param1.integer = 1,
+                .type = BL_EVENT_TYPE_INCREASE_SCORE,
+            };
+            bl_push_event(event);
+            _ball_velocity.y = -_ball_velocity.y;
+        }
     }
 
     p_entity->pos.x += _ball_velocity.x;

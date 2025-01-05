@@ -87,7 +87,7 @@ static void _gba_bg_image_load(bl_Image* p_image) {
     memcpy16(pal_bg_mem, p_data->palette, p_data->palette_len / sizeof(u16));
     memcpy32(&tile_mem[0][0], p_data->tiles, p_data->tiles_len / sizeof(u32));
     memcpy32(&se_mem[31][0], p_data->map, p_data->map_len / sizeof(u32));
-    REG_BG0CNT = BG_CBB(0) | BG_SBB(31) | BG_4BPP | BG_REG_64x64;
+    REG_BG0CNT = BG_CBB(0) | BG_SBB(31) | BG_4BPP | BG_REG_64x64 | BG_PRIO(3);
 }
 
 static void _gba_bg_image_unload(bl_Image* p_image) {

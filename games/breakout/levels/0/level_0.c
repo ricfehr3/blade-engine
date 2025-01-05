@@ -10,6 +10,7 @@
 #include "entity/player.h"
 #include "entity/ball.h"
 #include "entity/enemy.h"
+#include "entity/hud.h"
 
 #include "aesthetic.h"
 
@@ -18,6 +19,7 @@ static bl_Image* _p_image = BL_NULL;
 static void _init(void* context) {
     bl_load_entity(get_player_entity_callbacks());
     bl_load_entity(get_ball_entity_callbacks());
+    bl_load_entity(get_hud_entity_callbacks());
     //bl_load_entity(get_enemy_entity_callbacks());
 
     // TODO: graphical error if entities are loaded below this line

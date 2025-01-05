@@ -4,15 +4,14 @@
 
 #include "blade.h"
 
+#include "bl_event.h"
 #include "bl_game_state.h"
 #include "bl_level.h"
 
 #include "level_0.h"
 #include "level_1.h"
 
-void bl_user_game_update(void) {
-
-}
+static bl_u32 _score;
 
 int main() {
     bl_init();

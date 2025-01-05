@@ -18,7 +18,15 @@ void bl_init_events(void) {
     BL_MEMSET(_handlers, 0, sizeof(_handlers));
 }
 
+//TODO add a deregisters
 bl_bool bl_register_event_handler(bl_EventType event_type, bl_EventHandler handler) {
+    // verify that the handler is not already registered
+    for(bl_s32 i = 0; i < BL_MAX_EVENT_HANDLERS; i++) {
+        if(_handlers[event_type][i] == handler) {
+            return bl_true;
+        }
+    }
+
     for(bl_s32 i = 0; i < BL_MAX_EVENT_HANDLERS; i++) {
         if(_handlers[event_type][i] == BL_NULL) {
             _handlers[event_type][i] = handler;

@@ -49,7 +49,8 @@ ENGINEDIRS  := source/engine/common                     \
 TARGET		:= $(notdir $(CURDIR))
 GAMEDIRS    := games/breakout games/breakout/entity     \
                games/breakout/levels/0                  \
-               games/breakout/levels/1
+               games/breakout/levels/1                  \
+			   games/breakout/events
 
 BUILD		:= build
 SOURCES		:= $(ENGINEDIRS) $(GAMEDIRS)
