@@ -40,6 +40,48 @@ TEST(BlQueueTest, bl_QueueFull) {
     EXPECT_EQ(bl_queue_is_full(&queue), true);
 }
 
+TEST(BlQueueTest, bl_QueueFullDequeue) {
+    BL_MAKE_STATIC_QUEUE(queue, bl_s32, 4);
+
+    EXPECT_EQ(bl_queue_is_empty(&queue), true);
+    EXPECT_EQ(bl_queue_is_full(&queue), false);
+
+    bl_s32 val = 3;
+    for(int i = 0; i < 6; i++) {
+        BL_ENQUEUE(&queue, &val);
+        std::cout << "i: " << i << ", tail: " << queue.tail << ", head: " << queue.head << std::endl;
+    }
+
+    EXPECT_EQ(bl_queue_is_empty(&queue), false);
+    EXPECT_EQ(bl_queue_is_full(&queue), true);
+
+    for(int i = 0; i < 6; i++) {
+        BL_DEQUEUE(&queue, &val, bl_s32);
+        std::cout << "i: " << i << ", tail: " << queue.tail << ", head: " << queue.head << std::endl;
+    }
+
+    EXPECT_EQ(bl_queue_is_empty(&queue), true);
+    EXPECT_EQ(bl_queue_is_full(&queue), false);
+    std::cout << "tail: " << queue.tail << ", head: " << queue.head << std::endl;
+
+    for(int i = 0; i < 6; i++) {
+        BL_ENQUEUE(&queue, &val);
+        std::cout << "i: " << i << ", tail: " << queue.tail << ", head: " << queue.head << std::endl;
+    }
+
+    EXPECT_EQ(bl_queue_is_empty(&queue), false);
+    EXPECT_EQ(bl_queue_is_full(&queue), true);
+
+    for(int i = 0; i < 6; i++) {
+        BL_DEQUEUE(&queue, &val, bl_s32);
+        std::cout << "i: " << i << ", tail: " << queue.tail << ", head: " << queue.head << std::endl;
+    }
+
+    EXPECT_EQ(bl_queue_is_empty(&queue), true);
+    EXPECT_EQ(bl_queue_is_full(&queue), false);
+    std::cout << "tail: " << queue.tail << ", head: " << queue.head << std::endl;
+}
+
 TEST(BlQueueTest, bl_QueueEnqueueDequeue) {
     BL_MAKE_STATIC_QUEUE(queue, bl_s32, 4);
 

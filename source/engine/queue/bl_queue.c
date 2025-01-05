@@ -1,11 +1,7 @@
 #include "bl_queue.h"
 
 bl_bool bl_queue_is_full(bl_Queue* p_queue) {
-    return
-        (p_queue->head > p_queue->tail ?
-            p_queue->head - p_queue->tail :
-            p_queue->tail - p_queue->head)
-        == p_queue->len;
+    return (p_queue->tail + 1) % p_queue->len == p_queue->head;
 }
 
 bl_bool bl_queue_is_empty(bl_Queue* p_queue) {
@@ -17,7 +13,7 @@ void _bl_enqueue_generic(bl_Queue* p_queue, void* p_entry) {
     void* dest_ptr = p_queue->p_entries + (p_queue->tail * p_queue->size);
     //BL_MEMCPY(dest_ptr, p_entry, p_queue->size / sizeof(bl_u32));
     BL_MEMCPY(dest_ptr, p_entry, p_queue->size);
-    p_queue->tail = (p_queue->tail + 1) % (p_queue->len + 1);
+    p_queue->tail = (p_queue->tail + 1) % p_queue->len;
 }
 
 void* _bl_dequeue_generic(bl_Queue* p_queue) {

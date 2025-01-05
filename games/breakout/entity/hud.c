@@ -41,7 +41,7 @@ static void _score_increment_event_handler(const bl_Event* p_event) {
 }
 
 static void _hud_init_callback(bl_Entity* p_entity) {
-    _score = 0;
+    //_score = 0;
     _init_text();
 	tte_init_con();
 	tte_printf("#{P:4,4}Score: %02u", _score);
