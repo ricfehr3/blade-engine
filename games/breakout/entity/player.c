@@ -45,6 +45,14 @@ static void _player_init_callback(bl_Entity* p_entity) {
 static void _player_frame_update_callback(bl_Entity* p_entity) {
     p_entity->pos.x += bl_key_tri_horz() * BL_SCALE_FACTOR * 2;
 
+    bl_s32 x_max = (BL_SCREEN_WIDTH - p_entity->p_collision_info->collision_boundry_offset.x) * BL_SCALE_FACTOR;
+
+    if(p_entity->pos.x < 0) {
+        p_entity->pos.x = 0;
+    } else if(p_entity->pos.x > x_max) {
+        p_entity->pos.x = x_max;
+    }
+
     bl_Vec2D screen_pos = {
         .x = p_entity->pos.x / BL_SCALE_FACTOR,
         .y = p_entity->pos.y / BL_SCALE_FACTOR,

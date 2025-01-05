@@ -76,11 +76,6 @@ static void _ball_frame_update_callback(bl_Entity* p_entity) {
         if(p_entity->pos.y > BL_SCREEN_HEIGHT / 2) {
             bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&level);
         } else {
-            bl_Event event = {
-                .param1.integer = 1,
-                .type = BL_EVENT_TYPE_INCREASE_SCORE,
-            };
-            bl_push_event(event);
             _ball_velocity.y = -_ball_velocity.y;
         }
     }
@@ -119,6 +114,12 @@ static void _ball_on_collision_callback(bl_Entity* p_entity_me, bl_Entity* p_ent
         } else {
             _ball_velocity.x -= BL_SCALE_FACTOR;
         }
+
+        bl_Event event = {
+            .param1.integer = 1,
+            .type = BL_EVENT_TYPE_INCREASE_SCORE,
+        };
+        bl_push_event(event);
     }
 }
 
