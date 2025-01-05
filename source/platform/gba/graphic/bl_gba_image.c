@@ -90,10 +90,7 @@ static void _gba_bg_image_load(bl_Image* p_image) {
     REG_BG0CNT = BG_CBB(0) | BG_SBB(31) | BG_4BPP | BG_REG_64x64 | BG_PRIO(3);
 }
 
+// No real way to unload it since it's all static. Instead just destroy it.
 static void _gba_bg_image_unload(bl_Image* p_image) {
-    for (int i = 0; i < MAX_IMAGES; i++) {
-        if (&_gba_image_pool[i].image == p_image) {
-            _gba_image_pool[i].in_use = bl_false;
-        }
-    }
+    bl_gba_image_destroy(p_image);
 }

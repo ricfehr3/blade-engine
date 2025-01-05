@@ -5,7 +5,7 @@
 #include "bl_gba.h"
 #include "tonc.h"
 
-#define MAX_IMAGES 16
+#define MAX_IMAGES 4
 
 typedef struct {
     u32 tile_index;

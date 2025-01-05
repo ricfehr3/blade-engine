@@ -99,6 +99,7 @@ static void _ball_frame_update_callback(bl_Entity* p_entity) {
 static void _ball_destroy_callback(bl_Entity* p_entity) {
     p_entity->pos.x = 0;
     p_entity->pos.y = 0;
+    bl_sprite_destroy(p_sprite_ball);
 }
 
 static void _ball_on_collision_callback(bl_Entity* p_entity_me, bl_Entity* p_entity_other) {

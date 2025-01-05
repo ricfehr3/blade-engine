@@ -49,7 +49,12 @@ bl_Sprite* bl_gba_sprite_create(bl_Vec2D pos, bl_ImageType image_type) {
 }
 
 void bl_gba_sprite_destroy(bl_Sprite* p_sprite) {
-
+    for (int i = 0; i < MAX_SPRITES; i++) {
+        if (_gba_sprite_pool[i].in_use && &_gba_sprite_pool[i].sprite == p_sprite) {
+            _gba_sprite_pool[i].in_use = false;
+            break;
+        }
+    }
 }
 
 static void _load_sprite(bl_SpritePtr p_sprite) {

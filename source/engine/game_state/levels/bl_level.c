@@ -25,9 +25,10 @@ void bl_level_set(bl_level level) {
         _callbacks[_current_level].on_exit_cb(BL_NULL);
     }
 
-    // reset entitie and sprites
+    // reset entities and sprites
     bl_unload_entities();
     bl_sprite_init();
+    bl_image_init();
 
     _current_level = level;
 

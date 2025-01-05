@@ -72,6 +72,6 @@ typedef void (*bl_GeneralCallback)(void* context);
 typedef struct bl_U8FatPtr {
     bl_u8* arr;
     bl_u32 len;
-}
+};
 
 #endif // _BL_COMMON_H_
