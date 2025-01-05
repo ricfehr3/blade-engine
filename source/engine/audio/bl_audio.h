@@ -13,6 +13,8 @@ typedef struct bl_AudioPlayer {
     void (*init)(bl_AudioPlayer* p_audio_player);
     void (*play)(bl_AudioPlayer* p_audio_player);
     void (*stop)(bl_AudioPlayer* p_audio_player);
+
+    void (*play_simple_noise)(bl_AudioPlayer* p_audio_player);
 } bl_AudioPlayer;
 
 bl_AudioPlayer* bl_audio_player_create(void);

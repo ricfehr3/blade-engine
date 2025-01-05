@@ -49,10 +49,12 @@ ENGINEDIRS  := source/engine/common                     \
                source
 
 TARGET		:= $(notdir $(CURDIR))
-GAMEDIRS    := games/breakout games/breakout/entity     \
+GAMEDIRS    := games/breakout                           \
+               games/breakout/audio                     \
+               games/breakout/entity                    \
+			   games/breakout/events                    \
                games/breakout/levels/0                  \
                games/breakout/levels/1                  \
-			   games/breakout/events
 
 BUILD		:= build
 SOURCES		:= $(ENGINEDIRS) $(GAMEDIRS)

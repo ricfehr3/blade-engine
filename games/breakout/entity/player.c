@@ -56,6 +56,8 @@ static void _player_frame_update_callback(bl_Entity* p_entity) {
 static void _player_destroy_callback(bl_Entity* p_entity) {
     p_entity->pos.x = 0;
     p_entity->pos.y = 0;
+
+    bl_sprite_destroy(p_sprite_player);
 }
 
 static void _player_on_collision_callback(bl_Entity* p_entity_me, bl_Entity* p_entity_other) {

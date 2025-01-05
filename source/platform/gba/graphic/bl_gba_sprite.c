@@ -61,8 +61,8 @@ static void _load_sprite(bl_SpritePtr p_sprite) {
     *(OBJ_ATTR**)p_sprite->p_platform_data = &_obj_buffer[_obj_offset++];
     bl_GBAImageData* p_data = p_sprite->p_image->p_platform_data;
 
-	memcpy32(&tile_mem[4][p_data->graphic_attr.tile_index], p_data->tiles, p_data->tiles_len >> 2);
-	memcpy32(&pal_obj_mem[p_data->graphic_attr.palette_bank_index << 4], p_data->palette, p_data->palette_len >> 2);
+	memcpy16(&pal_obj_bank[p_data->graphic_attr.palette_bank_index], p_data->palette, p_data->palette_len / sizeof(u16));
+	memcpy32(&tile_mem[4][p_data->graphic_attr.tile_index], p_data->tiles, p_data->tiles_len / sizeof(u32));
 
 	obj_set_attr(
         *(OBJ_ATTR**)p_sprite->p_platform_data = &_obj_buffer[_obj_offset++],
