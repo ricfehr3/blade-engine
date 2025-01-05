@@ -21,8 +21,8 @@
 
 #include "tonc.h"
 
-#define BL_MEMCPY memcpy32
-#define BL_MEMSET memset32
+#define BL_MEMCPY(dest, src, count) memcpy32(dest, src, count / sizeof(u32))
+#define BL_MEMSET(dest, value, count) memset32(dest, value, count / sizeof(u32))
 
 /**
  * @def BL_ALIGN
