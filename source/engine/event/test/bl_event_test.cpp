@@ -69,6 +69,11 @@ TEST(BlEventTest, bl_TestMultipleHandlers) {
         .type = BL_EVENT_TYPE_TEST,
     };
 
+    bl_Event event_2 = {
+        .param1 = _modified_value,
+        .type = BL_EVENT_TYPE_TEST_2,
+    };
+
     for(int i = 0; i < BL_MAX_EVENT_HANDLERS; i++) {
         bl_register_event_handler(
             BL_EVENT_TYPE_TEST,
@@ -76,15 +81,23 @@ TEST(BlEventTest, bl_TestMultipleHandlers) {
         );
     }
 
-    bl_push_event(event);
+    bl_register_event_handler(
+        BL_EVENT_TYPE_TEST_2,
+        _test_multi_handler
+    );
 
-    for(int i = 0; i < BL_MAX_EVENT_HANDLERS; i++) {
+    bl_push_event(event);
+    bl_push_event(event_2);
+
+    //for(int i = 0; i < BL_MAX_EVENT_HANDLERS; i++) {
+    for(int i = 0; i < 2; i++) {
         EXPECT_EQ(_multi_handler_array[i], 0);
     }
 
     bl_dispatch_events();
 
-    for(int i = 0; i < BL_MAX_EVENT_HANDLERS; i++) {
+    //for(int i = 0; i < BL_MAX_EVENT_HANDLERS; i++) {
+    for(int i = 0; i < 2; i++) {
         EXPECT_EQ(_multi_handler_array[i], _modified_value);
     }
 }

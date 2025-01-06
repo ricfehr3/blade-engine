@@ -76,6 +76,8 @@ CFLAGS	+=	$(INCLUDE)
 
 CFLAGS += -DBL_PLATFORM_HEADER_FILE='"bl_gba.h"'
 
+CFLAGS += -DBL_CUSTOM_EVENTS_INCLUDE_FILE="\"bl_custom_events.h\""
+
 CFLAGS += -DBL_PLATFORM_GBA
 
 CFLAGS += -DBL_ASSETS_FILE='"breakout.h"'

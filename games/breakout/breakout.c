@@ -1,5 +1,7 @@
 #include BL_PLATFORM_HEADER_FILE
 
+#include "bl_custom_events.h"
+
 #include "breakout.h"
 
 #include "blade.h"

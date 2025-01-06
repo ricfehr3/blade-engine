@@ -69,11 +69,6 @@ static void _player_destroy_callback(bl_Entity* p_entity) {
 }
 
 static void _player_on_collision_callback(bl_Entity* p_entity_me, bl_Entity* p_entity_other) {
-    if(p_entity_me->p_collision_info->type == COLLIDER_PLAYER &&
-        p_entity_other->p_collision_info->type == COLLIDER_ENEMY)  {
-        p_entity_me->pos.x = 0;
-        p_entity_me->pos.y = 0;
-    }
 }
 
 bl_EntityCallbackInfoPtr get_player_entity_callbacks(void) {

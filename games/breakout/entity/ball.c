@@ -89,6 +89,13 @@ static void _ball_frame_update_callback(bl_Entity* p_entity) {
     };
 
     p_sprite_ball->set_position(p_sprite_ball, screen_pos);
+
+    bl_Event event_move_enemy = {
+        .param1.vec2d = p_entity->pos,
+        .type = BL_EVENT_TYPE_MOVE_ENEMY,
+    };
+
+    bl_push_event(event_move_enemy);
 }
 
 static void _ball_destroy_callback(bl_Entity* p_entity) {
@@ -99,7 +106,8 @@ static void _ball_destroy_callback(bl_Entity* p_entity) {
 
 static void _ball_on_collision_callback(bl_Entity* p_entity_me, bl_Entity* p_entity_other) {
     if(p_entity_me->p_collision_info->type == COLLIDER_BALL &&
-        p_entity_other->p_collision_info->type == COLLIDER_PLAYER)  {
+        (p_entity_other->p_collision_info->type == COLLIDER_PLAYER ||
+        p_entity_other->p_collision_info->type == COLLIDER_ENEMY))  {
         _ball_velocity.y = -_ball_velocity.y - BL_SCALE_FACTOR / 10;
 
         bl_s32 other_half = p_entity_other->pos.x + ((p_entity_other->p_collision_info->collision_boundry_offset.x * BL_SCALE_FACTOR) / 2);
@@ -115,11 +123,11 @@ static void _ball_on_collision_callback(bl_Entity* p_entity_me, bl_Entity* p_ent
             _ball_velocity.x -= BL_SCALE_FACTOR;
         }
 
-        bl_Event event = {
+        bl_Event event_increase_score = {
             .param1.integer = 1,
             .type = BL_EVENT_TYPE_INCREASE_SCORE,
         };
-        bl_push_event(event);
+        bl_push_event(event_increase_score);
     }
 }
 

@@ -39,7 +39,6 @@ bl_Entity* bl_get_entity_array(bl_u32* p_len) {
 }
 
 static void _entity_set_all_values_zero(void) {
-    // FIXME bl memset should do the translations and we should always assume byte by byte
     BL_MEMSET(_entities, 0, sizeof(_entities));
     _active_entity_offset = 0;
 }
