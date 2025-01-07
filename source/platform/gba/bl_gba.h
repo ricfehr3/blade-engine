@@ -150,4 +150,9 @@
 #define BL_SCREEN_WIDTH GBA_SCREEN_WIDTH
 #define BL_SCREEN_HEIGHT GBA_SCREEN_HEIGHT
 
+#define bl_printf tte_printf
+#define bl_erase_screen tte_erase_screen
+
+void bl_gba_text_init(void);
+
 #endif // _BL_GBA_H_

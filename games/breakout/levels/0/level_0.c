@@ -9,6 +9,7 @@
 #include "bl_event.h"
 #include "bl_game_state.h"
 #include "bl_image.h"
+#include "bl_text.h"
 
 
 #include "entity/player.h"
@@ -23,12 +24,18 @@ static bl_Image* _p_image = BL_NULL;
 static bl_AudioPlayer* _p_audio = BL_NULL;
 
 static bl_bool _audio_init = bl_false;
+static bl_bool _text_init = bl_false;
 
 static void _play_noise_event_handler(const bl_Event* p_event);
 static void _game_over_event_handler(const bl_Event* p_event);
 
 static void _init(void* context) {
-    // TODO: graphical error if entities are loaded below this line
+    if(!_text_init) {
+        bl_text_init();
+        bl_printf("#{P:4,64}First to 5 wins!");
+        _text_init = bl_true;
+    }
+
     _p_image = bl_image_create(BL_IMAGE_AESTHETIC);
     _p_image->bg_load(_p_image);
 
@@ -70,6 +77,7 @@ static void _game_over_event_handler(const bl_Event* p_event) {
     if(p_event->param1.boolean) {
         get_breakout_game_state()->win = true;
     }
+    _text_init = bl_false;
     static bl_u32 level = 1;
     bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&level);
 }

@@ -23,11 +23,11 @@ static void _timer_callback(void* p_context) {
 static void _init(void* context) {
     _p_image = bl_image_create(BL_IMAGE_CHRIS);
     _p_image->bg_load(_p_image);
-    tte_erase_screen();
+    bl_erase_screen();
     if(get_breakout_game_state()->win) {
-        tte_printf("#{P:48,48}you win");
+        bl_printf("#{P:48,48}you win");
     } else {
-        tte_printf("#{P:48,48}YOU LOSE!!! FUCK YOU");
+        bl_printf("#{P:48,48}YOU LOSE!!! FUCK YOU");
     }
 
     _p_timer = bl_frame_timer_get(60*3, _timer_callback, BL_NULL);

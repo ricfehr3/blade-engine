@@ -15,3 +15,17 @@ void bl_platform_init() {
     REG_DISPCNT = DCNT_MODE0 | DCNT_BG0 | DCNT_OBJ | DCNT_OBJ_1D;
 }
 
+void bl_gba_text_init(void) {
+    REG_DISPCNT |= DCNT_BG1;
+
+	tte_init_chr4c(1, 			// BG 1
+		BG_CBB(1)|BG_SBB(30),	// Charblock 1; screenblock 30
+		0xF000,				// Screen-entry offset
+		bytes2word(1,2,0,0),	// Color attributes.
+		CLR_YELLOW,    	    // Yellow text
+		&verdana9Font,			// Verdana 9 font
+		NULL					// Use default chr4 renderer
+		);
+
+	tte_init_con();
+}
