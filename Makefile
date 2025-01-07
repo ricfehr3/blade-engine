@@ -42,6 +42,7 @@ ENGINEDIRS  := source/engine/common                     \
                source/engine/memory                     \
                source/engine/physics                    \
                source/engine/queue                      \
+               source/engine/timer                      \
                source/platform                          \
                source/platform/gba                      \
                source/platform/gba/audio                \

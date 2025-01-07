@@ -67,7 +67,7 @@ static void _play_noise_event_handler(const bl_Event* p_event) {
 }
 
 static void _game_over_event_handler(const bl_Event* p_event) {
-    if(p_event->param2.boolean) {
+    if(p_event->param1.boolean) {
         get_breakout_game_state()->win = true;
     }
     static bl_u32 level = 1;

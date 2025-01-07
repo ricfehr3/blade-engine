@@ -42,14 +42,17 @@ static void _score_increment_event_handler(const bl_Event* p_event) {
     }
 
     tte_erase_screen();
+    static const bl_u32 max_score = 1;
 
-    if(_score_player == 10 || _score_enemy == 10) {
+    if(_score_player == max_score || _score_enemy == max_score) {
         static bl_u32 level = 1;
         bl_Event event_game_over = {
             .param1.boolean = _score_player > _score_enemy,
             .type = BL_EVENT_TYPE_GAME_OVER,
         };
         bl_push_event(event_game_over);
+        _score_player = 0;
+        _score_enemy = 0;
     } else {
         tte_printf("#{P:4,48}Enemy: %02u", _score_enemy);
         tte_printf("#{P:4,80}Player: %02u", _score_player);
@@ -57,7 +60,6 @@ static void _score_increment_event_handler(const bl_Event* p_event) {
 }
 
 static void _hud_init_callback(bl_Entity* p_entity) {
-    //_score = 0;
     _init_text();
 	tte_init_con();
 	tte_printf("#{P:4,48}Enemy: %02u", _score_enemy);
