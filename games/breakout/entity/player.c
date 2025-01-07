@@ -7,8 +7,8 @@
 #include "bl_sin_cos_lookup.h"
 #include "bl_sprite.h"
 
-#define PLAYER_START_X BL_SCREEN_WIDTH / 2 * BL_SCALE_FACTOR
-#define PLAYER_START_Y 150 * BL_SCALE_FACTOR
+#define PLAYER_START_X BL_INT_TO_FIXED(BL_SCREEN_WIDTH / 2)
+#define PLAYER_START_Y BL_INT_TO_FIXED(150)
 
 static bl_Sprite* p_sprite_player;
 
@@ -43,9 +43,9 @@ static void _player_init_callback(bl_Entity* p_entity) {
 }
 
 static void _player_frame_update_callback(bl_Entity* p_entity) {
-    p_entity->pos.x += bl_key_tri_horz() * BL_SCALE_FACTOR * 2;
+    p_entity->pos.x += BL_INT_TO_FIXED(bl_key_tri_horz() * 2);
 
-    bl_s32 x_max = (BL_SCREEN_WIDTH - p_entity->p_collision_info->collision_boundry_offset.x) * BL_SCALE_FACTOR;
+    bl_s32 x_max = BL_INT_TO_FIXED(BL_SCREEN_WIDTH - p_entity->p_collision_info->collision_boundry_offset.x);
 
     if(p_entity->pos.x < 0) {
         p_entity->pos.x = 0;
@@ -54,8 +54,8 @@ static void _player_frame_update_callback(bl_Entity* p_entity) {
     }
 
     bl_Vec2D screen_pos = {
-        .x = p_entity->pos.x / BL_SCALE_FACTOR,
-        .y = p_entity->pos.y / BL_SCALE_FACTOR,
+        .x = BL_FIXED_TO_INT(p_entity->pos.x),
+        .y = BL_FIXED_TO_INT(p_entity->pos.y),
     };
 
     p_sprite_player->set_position(p_sprite_player, screen_pos);
