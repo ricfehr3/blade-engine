@@ -97,6 +97,8 @@ typedef enum {
  * in BL_CUSTOM_EVENT_PARAMETERS, see bl_EventType
  */
 typedef union {
+    /** bool argument. */
+    bl_bool boolean;
     /** Unsigned 32-bit integer argument. */
     bl_u32 integer;
     /** bl_Vec2D argument. */

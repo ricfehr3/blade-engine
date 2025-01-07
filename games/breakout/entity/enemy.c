@@ -1,7 +1,6 @@
 #include "breakout.h"
 #include "enemy.h"
 
-#include "bl_custom_events.h"
 #include "bl_event.h"
 
 #include "bl_sin_cos_lookup.h"
@@ -55,7 +54,11 @@ static void _enemy_init_callback(bl_Entity* p_entity) {
 }
 
 static void _enemy_frame_update_callback(bl_Entity* p_entity) {
-    p_entity->pos.x = _next_sprite_pos.x;
+    static const bl_s32 max_speed = 2 * BL_SCALE_FACTOR;
+    bl_s32 tmp = _next_sprite_pos.x - (8 * BL_SCALE_FACTOR) - p_entity->pos.x;
+    if(bl_abs(tmp) > max_speed) tmp = max_speed * bl_sign(tmp);
+
+    p_entity->pos.x += tmp;
 
     bl_Vec2D screen_pos = {
         .x = p_entity->pos.x / BL_SCALE_FACTOR,
@@ -66,10 +69,10 @@ static void _enemy_frame_update_callback(bl_Entity* p_entity) {
 }
 
 static void _enemy_destroy_callback(bl_Entity* p_entity) {
+    bl_sprite_destroy(p_sprite_demon);
 }
 
 static void _enemy_on_collision_callback(bl_Entity* p_entity_me, bl_Entity* p_entity_other) {
-    bl_sprite_destroy(p_sprite_demon);
 }
 
 bl_EntityCallbackInfoPtr get_enemy_entity_callbacks(void) {

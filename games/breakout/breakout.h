@@ -1,6 +1,8 @@
 #ifndef _BREAKOUT_H_
 #define _BREAKOUT_H_
 
+#include "bl_common.h"
+
 #include "aesthetic.h"
 #include "chris.h"
 #include "demon.h"
@@ -23,5 +25,12 @@ typedef enum {
 } EntityColliderType;
 
 // X(id, name)
+
+typedef struct {
+    bl_bool game_over;
+    bl_bool win;
+} BreakoutGameState;
+
+BreakoutGameState* get_breakout_game_state(void);
 
 #endif // _BREAKOUT_H_

@@ -1,8 +1,5 @@
 #include BL_PLATFORM_HEADER_FILE
 
-// MUST BE INCLUDED ABOVE bl_event.h
-#include "bl_custom_events.h"
-
 #include "breakout.h"
 
 #include "level_0.h"
@@ -10,6 +7,7 @@
 #include "bl_audio.h"
 #include "bl_entity.h"
 #include "bl_event.h"
+#include "bl_game_state.h"
 #include "bl_image.h"
 
 
@@ -27,13 +25,15 @@ static bl_AudioPlayer* _p_audio = BL_NULL;
 static bl_bool _audio_init = bl_false;
 
 static void _play_noise_event_handler(const bl_Event* p_event);
+static void _game_over_event_handler(const bl_Event* p_event);
 
 static void _init(void* context) {
     // TODO: graphical error if entities are loaded below this line
     _p_image = bl_image_create(BL_IMAGE_AESTHETIC);
     _p_image->bg_load(_p_image);
 
-    bl_register_event_handler(BL_EVENT_TYPE_INCREASE_SCORE, _play_noise_event_handler);
+    bl_register_event_handler(BL_EVENT_TYPE_PLAY_NOISE, _play_noise_event_handler);
+    bl_register_event_handler(BL_EVENT_TYPE_GAME_OVER, _game_over_event_handler);
 
     bl_load_entity(get_player_entity_callbacks());
     bl_load_entity(get_ball_entity_callbacks());
@@ -64,6 +64,14 @@ static void _exit(void* context) {
 static void _play_noise_event_handler(const bl_Event* p_event) {
     (void)p_event;
     _p_audio->play_simple_noise(_p_audio);
+}
+
+static void _game_over_event_handler(const bl_Event* p_event) {
+    if(p_event->param2.boolean) {
+        get_breakout_game_state()->win = true;
+    }
+    static bl_u32 level = 1;
+    bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&level);
 }
 
 const bl_LevelCallbacksInfo get_breakout_level_0_callbacks_info(void) {

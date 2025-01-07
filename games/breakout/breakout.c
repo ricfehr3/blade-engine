@@ -13,6 +13,12 @@
 #include "level_0.h"
 #include "level_1.h"
 
+static BreakoutGameState _game_state = {0};
+
+BreakoutGameState* get_breakout_game_state(void) {
+    return &_game_state;
+}
+
 int main() {
     bl_init();
 

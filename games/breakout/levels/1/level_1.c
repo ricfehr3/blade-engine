@@ -8,16 +8,23 @@
 
 #include "chris.h"
 
+static bl_Image* _p_image = BL_NULL;
+
 static void _init(void* context) {
-    bl_Image* p_image = bl_image_create(BL_IMAGE_CHRIS);
-    p_image->bg_load(p_image);
+    _p_image = bl_image_create(BL_IMAGE_CHRIS);
+    _p_image->bg_load(_p_image);
+    tte_erase_screen();
+    if(get_breakout_game_state()->win) {
+        tte_printf("#{P:48,48}you win");
+    } else {
+        tte_printf("#{P:48,48}YOU LOSE!!! FUCK YOU");
+    }
 }
 
 static void _update(void* context) {}
 
 static void _exit(void* context) {
-    //bl_Image* p_image = context;
-    //p_image->bg_unload(p_image);
+    _p_image->bg_unload(_p_image);
 }
 
 const bl_LevelCallbacksInfo get_breakout_level_1_callbacks_info(void) {
