@@ -3,14 +3,8 @@
 
 static bl_bool _pop_event(bl_Event* p_event);
 
-static bl_Event _event_queue_array[BL_MAX_QUEUE_EVENTS] = {0};
-static bl_Queue _event_queue = {
-    .p_entries = (void*)_event_queue_array,
-    .head = 0,
-    .tail = 0,
-    .size = sizeof(bl_Event),
-    .len = BL_MAX_QUEUE_EVENTS,
-};
+BL_DEFINE_TYPED_QUEUE(bl_Event);
+BL_MAKE_TYPED_QUEUE(_event_queue, BL_MAX_QUEUE_EVENTS, bl_Event);
 
 static bl_EventHandler _handlers[BL_EVENT_TYPE_MAX][BL_MAX_EVENT_HANDLERS] = {0};
 
@@ -47,8 +41,8 @@ void bl_dispatch_events(void) {
     }
 }
 
-void bl_push_event(bl_Event event) {
-    BL_ENQUEUE(&_event_queue, &event);
+bl_bool bl_push_event(bl_Event event) {
+    return BL_ENQUEUE(&_event_queue, event, bl_Event);
 }
 
 static bl_bool _pop_event(bl_Event* p_event) {

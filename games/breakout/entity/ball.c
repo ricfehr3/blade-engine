@@ -25,8 +25,12 @@ static void _ball_destroy_callback(bl_Entity* p_entity);
 
 static void _ball_on_collision_callback(bl_Entity* p_entity_me, bl_Entity* p_entity_other);
 
-static const bl_CollisionInfo _ball_collision_info = {
-    .collision_boundry_offset = {.x = BL_INT_TO_FIXED(8), .y = BL_INT_TO_FIXED(8)},
+static const bl_CollisionInfo _ball_collider = {
+    .info.box.offset = {
+        .x = BL_INT_TO_FIXED(8),
+        .y = BL_INT_TO_FIXED(8)
+    },
+    .shape = BL_COLLISION_SHAPE_BOX,
     .on_collision_callback = _ball_on_collision_callback,
     .type = COLLIDER_BALL,
 };
@@ -51,7 +55,7 @@ static void _ball_init_callback(bl_Entity* p_entity) {
     p_entity->pos.x = BL_INT_TO_FIXED(BALL_START_X);
     p_entity->pos.y = BL_INT_TO_FIXED(BALL_START_Y);
 
-    p_entity->p_collision_info = &_ball_collision_info;
+    p_entity->p_collider = &_ball_collider;
 
     p_sprite_ball = bl_sprite_create(p_entity->pos, BL_IMAGE_SMILE_BALL);
     p_sprite_ball->render(p_sprite_ball);
@@ -59,13 +63,13 @@ static void _ball_init_callback(bl_Entity* p_entity) {
 
 static bl_bool _ball_in_bounds_y(bl_Entity* p_entity, bl_fixed velocity_y) {
     return BL_FIXED_TO_INT(p_entity->pos.y) >= 0 &&
-        BL_FIXED_TO_INT(p_entity->pos.y + p_entity->p_collision_info->collision_boundry_offset.y + velocity_y) <=
+        BL_FIXED_TO_INT(p_entity->pos.y + p_entity->p_collider->info.box.offset.y + velocity_y) <=
         BL_SCREEN_HEIGHT;
 }
 
 static bl_bool _ball_in_bounds_x(bl_Entity* p_entity, bl_fixed velocity_x) {
     return BL_FIXED_TO_INT(p_entity->pos.x) >= 0 &&
-        BL_FIXED_TO_INT(p_entity->pos.x + p_entity->p_collision_info->collision_boundry_offset.x + velocity_x) <=
+        BL_FIXED_TO_INT(p_entity->pos.x + p_entity->p_collider->info.box.offset.x + velocity_x) <=
         BL_SCREEN_WIDTH;
 }
 
@@ -116,13 +120,13 @@ static void _ball_destroy_callback(bl_Entity* p_entity) {
 }
 
 static inline bl_fixed _get_paddle_halfway_point(bl_Entity* p_entity_me, bl_Entity* p_entity_other) {
-    return p_entity_other->pos.x + (p_entity_other->p_collision_info->collision_boundry_offset.x / 2);
+    return p_entity_other->pos.x + (p_entity_other->p_collider->info.box.offset.x / 2);
 }
 
 static void _ball_on_collision_callback(bl_Entity* p_entity_me, bl_Entity* p_entity_other) {
-    if(p_entity_me->p_collision_info->type == COLLIDER_BALL &&
-        (p_entity_other->p_collision_info->type == COLLIDER_PLAYER ||
-        p_entity_other->p_collision_info->type == COLLIDER_ENEMY))  {
+    if(p_entity_me->p_collider->type == COLLIDER_BALL &&
+        (p_entity_other->p_collider->type == COLLIDER_PLAYER ||
+        p_entity_other->p_collider->type == COLLIDER_ENEMY))  {
 
         static const bl_fixed y_speed_increase = BL_FIXED_SCALE_FACTOR / 4;
         _ball_velocity.y = -_ball_velocity.y - y_speed_increase;

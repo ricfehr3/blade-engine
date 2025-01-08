@@ -4,29 +4,34 @@
 #include "bl_common.h"
 #include "bl_math.h"
 
-typedef struct bl_CollisionInfo bl_CollisionInfo;
+typedef struct bl_Collider bl_Collider;
 typedef struct bl_Entity bl_Entity;
 
 typedef void (*bl_OnCollisionCallback)(bl_Entity* p_entity_me, bl_Entity* p_entity_other);
 
 typedef enum {
-    BL_COLLISION_TYPE_SQUARE,
-    BL_COLLISION_TYPE_CIRCLE,
-    BL_COLLISION_TYPE_MAX,
-} bl_CollisionType;
+    BL_COLLISION_SHAPE_BOX,
+    BL_COLLISION_SHAPE_CIRCLE,
+    BL_COLLISION_SHAPE_MAX,
+} bl_CollisionShape;
 
 BL_STRUCT {
-    bl_Vec2D origin;
     bl_Vec2D offset;
 } bl_CollisionBoxInfo;
 
 BL_STRUCT {
     bl_Vec2D origin;
-    bl_Vec2D offset;
+    bl_fixed radius;
 } bl_CollisionCircleInfo;
 
-BL_STRUCT bl_CollisionInfo {
-    bl_Vec2D collision_boundry_offset;
+BL_STRUCT bl_Collider {
+    union {
+        bl_CollisionBoxInfo box;
+        bl_CollisionCircleInfo circle;
+    } info;
+
+    bl_CollisionShape shape;
+
     bl_OnCollisionCallback on_collision_callback;
 
     // just an int here. The game should override this with it's own collision

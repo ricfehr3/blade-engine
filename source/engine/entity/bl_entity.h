@@ -79,7 +79,7 @@ BL_STRUCT bl_Entity {
 
     /** Optional collision information. See @ref bl_EntityCollision info.
      *  A value of BL_NULL indicates no collision. */
-    const bl_CollisionInfo* p_collision_info;
+    const bl_Collider* p_collider;
 
     /** Flag for if the entity will be rendered or not */
     bl_bool visible;

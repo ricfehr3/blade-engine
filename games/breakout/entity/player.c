@@ -18,8 +18,12 @@ static void _player_destroy_callback(bl_Entity* p_entity);
 
 static void _player_on_collision_callback(bl_Entity* p_entity_me, bl_Entity* p_entity_other);
 
-static const bl_CollisionInfo _player_collision_info = {
-    .collision_boundry_offset = {.x = BL_INT_TO_FIXED(32), .y = BL_INT_TO_FIXED(7)},
+static const bl_CollisionInfo _player_collider = {
+    .info.box.offset = {
+        .x = BL_INT_TO_FIXED(32),
+        .y = BL_INT_TO_FIXED(7)
+    },
+    .shape = BL_COLLISION_SHAPE_BOX,
     .on_collision_callback = _player_on_collision_callback,
     .type = COLLIDER_PLAYER,
 };
@@ -36,7 +40,7 @@ static void _player_init_callback(bl_Entity* p_entity) {
     p_entity->pos.x = PLAYER_START_X;
     p_entity->pos.y = PLAYER_START_Y;
 
-    p_entity->p_collision_info = &_player_collision_info;
+    p_entity->p_collider = &_player_collider;
 
     p_sprite_player = bl_sprite_create(p_entity->pos, BL_IMAGE_PLAYER_BLOCK);
     p_sprite_player->render(p_sprite_player);
@@ -45,7 +49,7 @@ static void _player_init_callback(bl_Entity* p_entity) {
 static void _player_frame_update_callback(bl_Entity* p_entity) {
     p_entity->pos.x += BL_INT_TO_FIXED(bl_key_tri_horz() * 2);
 
-    bl_s32 x_max = BL_INT_TO_FIXED(BL_SCREEN_WIDTH) - p_entity->p_collision_info->collision_boundry_offset.x;
+    bl_s32 x_max = BL_INT_TO_FIXED(BL_SCREEN_WIDTH) - p_entity->p_collider->info.box.offset.x;
 
     if(p_entity->pos.x < 0) {
         p_entity->pos.x = 0;

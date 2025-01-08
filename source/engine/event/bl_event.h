@@ -154,7 +154,8 @@ void bl_dispatch_events(void);
  * @param[in] event: bl_Event to be queued. Note that it is copied here
  * then memcpy'd in BL_ENQUEUE. I prefer the type safety, but copies can
  * be minimalized here if it becomes a problem.
+ * @returns bl_false if queue is full, bl_true otherwise
  */
-void bl_push_event(bl_Event event);
+bl_bool bl_push_event(bl_Event event);
 
 #endif // _BL_EVENT_H_

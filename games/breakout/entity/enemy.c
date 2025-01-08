@@ -26,8 +26,12 @@ static void _move_enemy_event_handler(const bl_Event* p_event) {
     _next_sprite_pos = p_event->param1.vec2d;
 }
 
-static const bl_CollisionInfo _enemy_collision_info = {
-    .collision_boundry_offset = {.x = BL_INT_TO_FIXED(32), .y = BL_INT_TO_FIXED(7)},
+static const bl_CollisionInfo _enemy_collider = {
+    .info.box.offset = {
+        .x = BL_INT_TO_FIXED(32),
+        .y = BL_INT_TO_FIXED(7)
+    },
+    .shape = BL_COLLISION_SHAPE_BOX,
     .on_collision_callback = _enemy_on_collision_callback,
     .type = COLLIDER_ENEMY,
 };
@@ -45,7 +49,7 @@ static void _enemy_init_callback(bl_Entity* p_entity) {
     p_entity->pos.y = ENEMY_START_Y;
     _next_sprite_pos = p_entity->pos;
 
-    p_entity->p_collision_info = &_enemy_collision_info;
+    p_entity->p_collider = &_enemy_collider;
 
     p_enemy_paddle = bl_sprite_create(p_entity->pos, BL_IMAGE_PLAYER_BLOCK);
     p_enemy_paddle->render(p_enemy_paddle);
