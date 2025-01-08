@@ -19,7 +19,7 @@ static void _player_destroy_callback(bl_Entity* p_entity);
 static void _player_on_collision_callback(bl_Entity* p_entity_me, bl_Entity* p_entity_other);
 
 static const bl_CollisionInfo _player_collision_info = {
-    .collision_boundry_offset = {.x = 32, .y = 7},
+    .collision_boundry_offset = {.x = BL_INT_TO_FIXED(32), .y = BL_INT_TO_FIXED(7)},
     .on_collision_callback = _player_on_collision_callback,
     .type = COLLIDER_PLAYER,
 };
@@ -45,7 +45,7 @@ static void _player_init_callback(bl_Entity* p_entity) {
 static void _player_frame_update_callback(bl_Entity* p_entity) {
     p_entity->pos.x += BL_INT_TO_FIXED(bl_key_tri_horz() * 2);
 
-    bl_s32 x_max = BL_INT_TO_FIXED(BL_SCREEN_WIDTH - p_entity->p_collision_info->collision_boundry_offset.x);
+    bl_s32 x_max = BL_INT_TO_FIXED(BL_SCREEN_WIDTH) - p_entity->p_collision_info->collision_boundry_offset.x;
 
     if(p_entity->pos.x < 0) {
         p_entity->pos.x = 0;

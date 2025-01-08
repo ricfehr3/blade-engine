@@ -27,7 +27,7 @@ static void _move_enemy_event_handler(const bl_Event* p_event) {
 }
 
 static const bl_CollisionInfo _enemy_collision_info = {
-    .collision_boundry_offset = {.x = 32, .y = 7},
+    .collision_boundry_offset = {.x = BL_INT_TO_FIXED(32), .y = BL_INT_TO_FIXED(7)},
     .on_collision_callback = _enemy_on_collision_callback,
     .type = COLLIDER_ENEMY,
 };
