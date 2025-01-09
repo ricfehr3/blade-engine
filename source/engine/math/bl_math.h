@@ -14,22 +14,22 @@ BL_STRUCT {
     bl_s32 x,y;
 } bl_Vec2D;
 
-inline bl_Vec2D bl_vec2d_zero(void) {
+static inline bl_Vec2D bl_vec2d_zero(void) {
     bl_Vec2D vec = { .x = 0, .y = 0 };
     return vec;
 }
 
-inline bl_Vec2D bl_vec2d_create(bl_s32 x, bl_s32 y) {
+static inline bl_Vec2D bl_vec2d_create(bl_s32 x, bl_s32 y) {
     bl_Vec2D vec = { .x = x, .y = y };
     return vec;
 }
 
-inline bl_s32 bl_abs(bl_s32 value) {
+static inline bl_s32 bl_abs(bl_s32 value) {
     bl_s32 mask = value >> (sizeof(bl_s32) * 8 - 1); // Shift sign bit to all bits
     return (value + mask) ^ mask;
 }
 
-inline bl_s32 bl_sign(bl_s32 x) {
+static inline bl_s32 bl_sign(bl_s32 x) {
     return (x >> (sizeof(bl_s32) * 8 - 1)) | !!x;
 }
 

@@ -1,5 +1,4 @@
-#include BL_PLATFORM_HEADER_FILE
-
+#include "blade.h"
 #include "breakout.h"
 #include "player.h"
 
@@ -46,6 +45,7 @@ static void _player_init_callback(bl_Entity* p_entity) {
 
     _player_rigidbody.pos.x = PLAYER_START_X;
     _player_rigidbody.pos.y = PLAYER_START_Y;
+    p_entity->pos = _player_rigidbody.pos;
     _player_rigidbody.mass = 100;
 
     p_sprite_player = bl_sprite_create(p_entity->pos, BL_IMAGE_PLAYER_BLOCK);
@@ -54,6 +54,11 @@ static void _player_init_callback(bl_Entity* p_entity) {
 
 static void _player_frame_update_callback(bl_Entity* p_entity) {
     bl_s32 move_x = BL_INT_TO_FIXED(bl_key_tri_horz()*50);
+
+    bl_s32 x_max = BL_INT_TO_FIXED(BL_SCREEN_WIDTH) -
+        //_player_rigidbody.p_collider->info.box.offset.x;
+        p_entity->p_rigidbody->p_collider->info.box.offset.x;
+
     bl_Vec2D force = { .x = 0, .y = 0};
     if(move_x) {
         force.x = move_x;
@@ -61,18 +66,17 @@ static void _player_frame_update_callback(bl_Entity* p_entity) {
         force.x = -bl_fixed_div(p_entity->p_rigidbody->vel.x, BL_INT_TO_FIXED(4));
     }
 
+    //p_entity->pos.x += move_x;
+
     bl_rigidbody_apply_force(p_entity->p_rigidbody, force);
-
-
-    bl_s32 x_max = BL_INT_TO_FIXED(BL_SCREEN_WIDTH) - p_entity->p_rigidbody->p_collider->info.box.offset.x;
 
     if(p_entity->pos.x < 0) {
         p_entity->p_rigidbody->pos.x = 0;
-        p_entity->p_rigidbody->vel.x = 0;
+        p_entity->p_rigidbody->vel.x = -p_entity->p_rigidbody->vel.x;
         p_entity->p_rigidbody->accel.x = 0;
     } else if(p_entity->pos.x > x_max) {
         p_entity->p_rigidbody->pos.x = x_max;
-        p_entity->p_rigidbody->vel.x = 0;
+        p_entity->p_rigidbody->vel.x = -p_entity->p_rigidbody->vel.x;
         p_entity->p_rigidbody->accel.x = 0;
     }
 

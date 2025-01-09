@@ -1,4 +1,5 @@
 #include "bl_rigidbody.h"
+#include "bl_math.h"
 
 void bl_rigidbody_apply_force(bl_RigidBody* p_body, bl_Vec2D force) {
     if (p_body->mass > 0) {

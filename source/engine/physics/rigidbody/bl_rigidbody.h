@@ -16,7 +16,7 @@ BL_STRUCT bl_RigidBody {
     const bl_Collider* p_collider;
 } bl_RigidBody;
 
-static bl_RigidBody bl_rigidbody_default(const bl_Collider* p_collider) {
+static inline bl_RigidBody bl_rigidbody_default(const bl_Collider* p_collider) {
     bl_RigidBody body = {
         .pos = bl_vec2d_zero(),
         .vel = bl_vec2d_zero(),

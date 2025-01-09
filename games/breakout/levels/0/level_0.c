@@ -60,7 +60,7 @@ static void _init(void* context) {
 
 static void _update(void* context) {}
 
-static void _exit(void* context) {
+static void _level_exit(void* context) {
     _p_image->bg_unload(_p_image);
 }
 
@@ -86,7 +86,7 @@ const bl_LevelCallbacksInfo get_breakout_level_0_callbacks_info(void) {
     static const bl_LevelCallbacksInfo _callbacks = {
         .on_enter_cb = _init,
         .on_update_cb = _update,
-        .on_exit_cb = _exit,
+        .on_exit_cb = _level_exit,
     };
 
     return _callbacks;

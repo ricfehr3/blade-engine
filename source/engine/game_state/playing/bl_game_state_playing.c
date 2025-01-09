@@ -38,7 +38,7 @@ void bl_game_state_playing_update_cb(void* context) {
         }
     }
 
-    bl_collider_update(valid_entities, entity_len);
+    bl_collider_update(valid_entities, valid_entity_num);
 }
 
 void bl_game_state_playing_exit_cb(void* context) {

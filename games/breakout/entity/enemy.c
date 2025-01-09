@@ -1,4 +1,4 @@
-#include BL_PLATFORM_HEADER_FILE
+#include "blade.h"
 
 #include "breakout.h"
 #include "enemy.h"
@@ -56,6 +56,8 @@ static void _enemy_init_callback(bl_Entity* p_entity) {
     _next_sprite_pos = p_entity->p_rigidbody->pos;
     p_entity->p_rigidbody = &_enemy_rigidbody;
 
+    p_entity->pos = _enemy_rigidbody.pos;
+
     p_enemy_paddle = bl_sprite_create(p_entity->pos, BL_IMAGE_PLAYER_BLOCK);
     p_enemy_paddle->render(p_enemy_paddle);
 
@@ -72,7 +74,7 @@ static void _enemy_frame_update_callback(bl_Entity* p_entity) {
     bl_s32 rand = bl_random_get();
     bl_s32 sign = rand > 128 ? -1 : 1;
     bl_fixed prop = _next_sprite_pos.x - p_entity->p_rigidbody->pos.x -
-        bl_fixed_div(p_entity->p_rigidbody->p_collider->info.box.offset.x, BL_INT_TO_FIXED(2));
+        bl_fixed_div(p_entity->p_rigidbody->p_collider->info.box.offset.x, BL_INT_TO_FIXED(4));
     bl_fixed tmp = bl_fixed_mul(prop, BL_INT_TO_FIXED(10)) - bl_fixed_mul(deriv, BL_INT_TO_FIXED(100));
     //if(bl_abs(tmp) > max_speed) tmp = max_speed * bl_sign(tmp);
 
