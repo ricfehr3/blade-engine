@@ -8,22 +8,17 @@ void bl_collision_init(void) {
 
 }
 
-void bl_collision_frame(bl_Entity* p_entities, bl_u32 len) {
+void bl_collider_update(bl_Entity* const * pp_entities, bl_u32 len) {
     for(int i = 0; i < len; i++) {
         for(int j = 0; j < len; j++) {
-            if(!p_entities[i].p_rigidbody ||
-               !p_entities[j].p_rigidbody ||
-               i == j) {
-                continue;
-            }
             // FIXME: this sucks!!!
             // first off it will detect the collision twice in this double loop
             // right now it will call it once per the i'th entity, passing itself
             // to the callback first. That's why I only call the first handler
             // since it will just run the second eventually. This could be way better.
-            if(_is_collision(&p_entities[i], &p_entities[j])) {
-                if(p_entities[i].p_rigidbody->p_collider->on_collision_callback) {
-                    p_entities[i].p_rigidbody->p_collider->on_collision_callback(&p_entities[i], &p_entities[j]);
+            if(_is_collision(pp_entities[i], pp_entities[j])) {
+                if(pp_entities[i]->p_rigidbody->p_collider->on_collision_callback) {
+                    pp_entities[i]->p_rigidbody->p_collider->on_collision_callback(pp_entities[i], pp_entities[j]);
                 }
             }
         }

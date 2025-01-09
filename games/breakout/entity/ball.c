@@ -54,11 +54,14 @@ static void _ball_init_callback(bl_Entity* p_entity) {
 
     p_entity->visible = bl_true;
 
-    p_entity->pos.x = BL_INT_TO_FIXED(BALL_START_X);
-    p_entity->pos.y = BL_INT_TO_FIXED(BALL_START_Y);
-
     _ball_rigidbody = bl_rigidbody_default(&_ball_collider);
     p_entity->p_rigidbody = &_ball_rigidbody;
+
+    _ball_rigidbody.pos.x = BL_INT_TO_FIXED(BALL_START_X);
+    _ball_rigidbody.pos.y = BL_INT_TO_FIXED(BALL_START_Y);
+
+    _ball_rigidbody.mass = 0; // no funny physics!
+
 
     p_sprite_ball = bl_sprite_create(p_entity->pos, BL_IMAGE_SMILE_BALL);
     p_sprite_ball->render(p_sprite_ball);
@@ -98,8 +101,8 @@ static void _ball_frame_update_callback(bl_Entity* p_entity) {
         _restart_level();
     }
 
-    p_entity->pos.x += _ball_velocity.x;
-    p_entity->pos.y += _ball_velocity.y;
+    p_entity->p_rigidbody->pos.x += _ball_velocity.x;
+    p_entity->p_rigidbody->pos.y += _ball_velocity.y;
 
     bl_Vec2D screen_pos = {
         .x = BL_FIXED_TO_INT(p_entity->pos.x),

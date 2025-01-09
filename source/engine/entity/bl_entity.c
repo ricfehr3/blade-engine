@@ -27,7 +27,7 @@ bl_bool bl_load_entity(bl_EntityCallbackInfoPtr p_entity_callback_info) {
     return bl_true;
 }
 
-void bl_entity_frame(void) {
+void bl_entity_update(void) {
     for(int entity_itr = 0; entity_itr < _active_entity_offset; entity_itr++) {
         _entities[entity_itr].p_callback_info->frame_update_cb(&_entities[entity_itr]);
     }

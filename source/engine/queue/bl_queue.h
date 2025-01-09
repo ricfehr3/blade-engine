@@ -128,4 +128,12 @@
       .len = length,                                                           \
   };
 
+/**
+ * @def BL_QUEUE_TYPE(type)
+ * @brief get's the macro type of the macro. Use for
+ * passing queues and whatnot.
+ * @param[in] type: type, int, float, my_struct, whatev
+ */
+#define BL_QUEUE_TYPE(type)                                \
+
 #endif // _BL_QUEUE_H_

@@ -69,9 +69,9 @@ typedef bl_s8 bl_bool;
 
 typedef void (*bl_GeneralCallback)(void* context);
 
-typedef bl_u32 bl_fixed;
+typedef bl_s32 bl_fixed;
 
-#define BL_FIXED_SCALE_FACTOR 10000
+#define BL_FIXED_SCALE_FACTOR 1024
 
 #define BL_INT_TO_FIXED(x) ((bl_fixed)((x) * BL_FIXED_SCALE_FACTOR))
 #define BL_FIXED_TO_INT(x) ((x) / BL_FIXED_SCALE_FACTOR)
@@ -80,7 +80,7 @@ inline bl_fixed bl_fixed_mul(bl_fixed a, bl_fixed b) {
     return (a * b) / BL_FIXED_SCALE_FACTOR;
 }
 
-inline bl_fixed fixed_div(bl_fixed a, bl_fixed b) {
+inline bl_fixed bl_fixed_div(bl_fixed a, bl_fixed b) {
     return (a * BL_FIXED_SCALE_FACTOR) / b;
 }
 

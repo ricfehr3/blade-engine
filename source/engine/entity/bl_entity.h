@@ -112,7 +112,7 @@ bl_bool bl_load_entity(bl_EntityCallbackInfoPtr p_entity_callback_info);
 /**
  * @brief Process update frame for loaded entities
  */
-void bl_entity_frame(void);
+void bl_entity_update(void);
 
 // TODO: have a smart array type that holds this info better, passing
 // a pointer is rather ugly. It will get the job done tho
@@ -123,5 +123,6 @@ void bl_entity_frame(void);
  */
 bl_Entity* bl_get_entity_array(bl_u32* p_len);
 
+BL_DEFINE_TYPED_QUEUE(bl_Entity)
 
 #endif /* _ENTITY_H_ */

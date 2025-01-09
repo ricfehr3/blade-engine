@@ -5,8 +5,9 @@
 
 #include "bl_collider.h"
 #include "bl_math.h"
+#include "bl_queue.h"
 
-BL_STRUCT {
+BL_STRUCT bl_RigidBody {
     bl_Vec2D pos;
     bl_Vec2D vel;
     bl_Vec2D accel;
@@ -26,7 +27,6 @@ static bl_RigidBody bl_rigidbody_default(const bl_Collider* p_collider) {
 
     return body;
 }
-
 
 void bl_rigidbody_apply_force(bl_RigidBody* p_body, bl_Vec2D force);
 
