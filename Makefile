@@ -50,6 +50,8 @@ ENGINEDIRS  := source/engine/common                     \
                source/platform/gba                      \
                source/platform/gba/audio                \
                source/platform/gba/graphic              \
+               source/platform/gba/graphic/image        \
+               source/platform/gba/graphic/sprite       \
                source
 
 TARGET		:= $(notdir $(CURDIR))

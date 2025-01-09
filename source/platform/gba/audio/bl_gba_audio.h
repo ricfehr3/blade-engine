@@ -7,7 +7,7 @@
 typedef struct {
     bl_AudioData data;
     bl_u32 offset;
-} bl_GBAAudioData;
+} bl_GbaAudioData;
 
 bl_AudioPlayer* bl_gba_audio_player_create(void);
 void bl_gba_audio_player_destroy(bl_AudioPlayer* p_audio_player);

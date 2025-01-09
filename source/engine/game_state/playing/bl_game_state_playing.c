@@ -34,7 +34,7 @@ void bl_game_state_playing_update_cb(void* context) {
             // TODO: I don't know if this should be what I want. The position shouldn't be
             // tied to the rigidbody, but the rigidbody shouldn't know about it's parent
             // entity. So... just doing this for now
-            p_entity_array[i].pos = p_entity_array[i].p_rigidbody->pos;
+            p_entity_array[i].pos = p_entity_array[i].p_rigidbody->p_entity->pos;
         }
     }
 

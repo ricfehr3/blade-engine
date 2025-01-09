@@ -7,22 +7,24 @@
 #include "bl_math.h"
 #include "bl_queue.h"
 
+typedef struct bl_Entity bl_Entity;
+
 BL_STRUCT bl_RigidBody {
-    bl_Vec2D pos;
     bl_Vec2D vel;
     bl_Vec2D accel;
     bl_fixed mass;
 
+    bl_Entity* p_entity;
     const bl_Collider* p_collider;
 } bl_RigidBody;
 
-static inline bl_RigidBody bl_rigidbody_default(const bl_Collider* p_collider) {
+static inline bl_RigidBody bl_rigidbody_default(bl_Entity* p_entity, const bl_Collider* p_collider) {
     bl_RigidBody body = {
-        .pos = bl_vec2d_zero(),
         .vel = bl_vec2d_zero(),
         .accel = bl_vec2d_zero(),
         .mass = BL_INT_TO_FIXED(1),
         .p_collider = p_collider,
+        .p_entity = p_entity,
     };
 
     return body;

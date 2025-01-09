@@ -54,16 +54,13 @@ static void _ball_init_callback(bl_Entity* p_entity) {
 
     p_entity->visible = bl_true;
 
-    _ball_rigidbody = bl_rigidbody_default(&_ball_collider);
+    _ball_rigidbody = bl_rigidbody_default(p_entity, &_ball_collider);
     p_entity->p_rigidbody = &_ball_rigidbody;
 
-    _ball_rigidbody.pos.x = BL_INT_TO_FIXED(BALL_START_X);
-    _ball_rigidbody.pos.y = BL_INT_TO_FIXED(BALL_START_Y);
-    //p_entity->pos.x = BL_INT_TO_FIXED(BALL_START_X);
-    //p_entity->pos.y = BL_INT_TO_FIXED(BALL_START_Y);
+    p_entity->pos.x = BL_INT_TO_FIXED(BALL_START_X);
+    p_entity->pos.y = BL_INT_TO_FIXED(BALL_START_Y);
 
     _ball_rigidbody.mass = 0; // no funny physics!
-
 
     p_sprite_ball = bl_sprite_create(p_entity->pos, BL_IMAGE_SMILE_BALL);
     p_sprite_ball->render(p_sprite_ball);
@@ -100,15 +97,15 @@ static void _ball_frame_update_callback(bl_Entity* p_entity) {
             event_increase_score.param2.boolean = true;
         }
 
-        _ball_velocity.y = -_ball_velocity.y;
+        //_ball_velocity.y = -_ball_velocity.y;
 
-        //bl_push_event(event_increase_score);
+        bl_push_event(event_increase_score);
 
-        //_restart_level();
+        _restart_level();
     }
 
-    p_entity->p_rigidbody->pos.x += _ball_velocity.x;
-    p_entity->p_rigidbody->pos.y += _ball_velocity.y;
+    p_entity->pos.x += _ball_velocity.x;
+    p_entity->pos.y += _ball_velocity.y;
 
     bl_Vec2D screen_pos = {
         .x = BL_FIXED_TO_INT(p_entity->pos.x),
@@ -140,11 +137,31 @@ static void _ball_on_collision_callback(bl_Entity* p_entity_me, bl_Entity* p_ent
         (p_entity_other->p_rigidbody->p_collider->type == COLLIDER_PLAYER ||
         p_entity_other->p_rigidbody->p_collider->type == COLLIDER_ENEMY))  {
 
-        static const bl_fixed y_speed_increase = BL_FIXED_SCALE_FACTOR / 4;
-        _ball_velocity.y = -_ball_velocity.y + y_speed_increase;
+        static const bl_fixed y_speed_increase = BL_FIXED_SCALE_FACTOR / 16;
 
-        if(bl_abs(_ball_velocity.y) > BL_INT_TO_FIXED(8)) {
+        if(p_entity_me->pos.y >
+           p_entity_other->pos.y -
+           p_entity_other->p_rigidbody->p_collider->info.box.offset.y &&
+           p_entity_other->p_rigidbody->p_collider->type == COLLIDER_PLAYER)  {
+            p_entity_me->pos.y =
+                p_entity_other->pos.y -
+                p_entity_other->p_rigidbody->p_collider->info.box.offset.y - BL_INT_TO_FIXED(1);
+        }
+
+        if(p_entity_me->pos.y <
+           p_entity_other->pos.y &&
+           p_entity_other->p_rigidbody->p_collider->type == COLLIDER_ENEMY)  {
+            p_entity_me->pos.y =
+                p_entity_other->pos.y +
+                p_entity_me->p_rigidbody->p_collider->info.box.offset.y + BL_INT_TO_FIXED(1);
+        }
+
+        _ball_velocity.y = -_ball_velocity.y;
+
+        if(bl_abs(_ball_velocity.y) + y_speed_increase > BL_INT_TO_FIXED(8)) {
             _ball_velocity.y = bl_sign(_ball_velocity.y) * BL_INT_TO_FIXED(8);
+        } else {
+            _ball_velocity.y += bl_sign(_ball_velocity.y) * y_speed_increase;
         }
 
         bl_s32 distance = p_entity_me->pos.x - _get_paddle_halfway_point(p_entity_me, p_entity_other);

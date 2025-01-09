@@ -22,11 +22,11 @@ static void _play_simple_noise(bl_AudioPlayer* p_audio_player);
 static void _song_tracker_isr(void);
 
 // just one, one song rn.
-bl_GBAAudioData _gba_audio_data = {0};
+bl_GbaAudioData _gba_audio_data = {0};
 bl_AudioPlayer _audio_player = {0};
 
 static void _set_song(bl_AudioPlayer* p_audio_player, bl_AudioData audio_data) {
-    bl_GBAAudioData* ptr = (bl_GBAAudioData*)p_audio_player->p_platform_data;
+    bl_GbaAudioData* ptr = (bl_GbaAudioData*)p_audio_player->p_platform_data;
     ptr->data = audio_data;
 }
 
@@ -61,7 +61,7 @@ static void _init_audio(bl_AudioPlayer* p_audio_player) {
 
 static void _play_audio(bl_AudioPlayer* p_audio_player) {
     // Set up DMA1 for Direct Sound A
-    REG_DMA1SAD = (u32)((bl_GBAAudioData*)(p_audio_player->p_platform_data))->data.arr;      // Source address
+    REG_DMA1SAD = (u32)((bl_GbaAudioData*)(p_audio_player->p_platform_data))->data.arr;      // Source address
     REG_DMA1DAD = (u32)&REG_FIFO_A;       // Destination address (FIFO A)
     REG_DMA1CNT =
         4              |

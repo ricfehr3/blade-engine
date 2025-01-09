@@ -40,12 +40,11 @@ static bl_EntityCallbackInfo _player_callback_info = {
 static void _player_init_callback(bl_Entity* p_entity) {
     p_entity->visible = bl_true;
 
-    _player_rigidbody = bl_rigidbody_default(&_player_collider);
+    _player_rigidbody = bl_rigidbody_default(p_entity, &_player_collider);
     p_entity->p_rigidbody = &_player_rigidbody;
 
-    _player_rigidbody.pos.x = PLAYER_START_X;
-    _player_rigidbody.pos.y = PLAYER_START_Y;
-    p_entity->pos = _player_rigidbody.pos;
+    p_entity->pos.x = PLAYER_START_X;
+    p_entity->pos.y = PLAYER_START_Y;
     _player_rigidbody.mass = 100;
 
     p_sprite_player = bl_sprite_create(p_entity->pos, BL_IMAGE_PLAYER_BLOCK);
@@ -55,29 +54,27 @@ static void _player_init_callback(bl_Entity* p_entity) {
 static void _player_frame_update_callback(bl_Entity* p_entity) {
     bl_s32 move_x = BL_INT_TO_FIXED(bl_key_tri_horz()*50);
 
-    bl_s32 x_max = BL_INT_TO_FIXED(BL_SCREEN_WIDTH) -
-        //_player_rigidbody.p_collider->info.box.offset.x;
-        p_entity->p_rigidbody->p_collider->info.box.offset.x;
-
-    bl_Vec2D force = { .x = 0, .y = 0};
-    if(move_x) {
-        force.x = move_x;
-    } else {
-        force.x = -bl_fixed_div(p_entity->p_rigidbody->vel.x, BL_INT_TO_FIXED(4));
-    }
-
-    //p_entity->pos.x += move_x;
-
-    bl_rigidbody_apply_force(p_entity->p_rigidbody, force);
+    bl_s32 x_max = BL_SCREEN_WIDTH + 1 - BL_FIXED_TO_INT(p_entity->p_rigidbody->p_collider->info.box.offset.x);
 
     if(p_entity->pos.x < 0) {
-        p_entity->p_rigidbody->pos.x = 0;
-        p_entity->p_rigidbody->vel.x = -p_entity->p_rigidbody->vel.x;
+        p_entity->pos.x = 0;
+        p_entity->p_rigidbody->vel.x = -bl_fixed_div(p_entity->p_rigidbody->vel.x, BL_INT_TO_FIXED(4));
         p_entity->p_rigidbody->accel.x = 0;
-    } else if(p_entity->pos.x > x_max) {
-        p_entity->p_rigidbody->pos.x = x_max;
-        p_entity->p_rigidbody->vel.x = -p_entity->p_rigidbody->vel.x;
+    } else if(BL_FIXED_TO_INT(p_entity->pos.x) >= x_max) {
+        p_entity->pos.x = BL_INT_TO_FIXED(x_max);
+        p_entity->p_rigidbody->vel.x = -bl_fixed_div(p_entity->p_rigidbody->vel.x, BL_INT_TO_FIXED(4));
         p_entity->p_rigidbody->accel.x = 0;
+    } else {
+        bl_Vec2D force = { .x = 0, .y = 0};
+        if(move_x) {
+            force.x = move_x;
+            if(bl_sign(move_x) != bl_sign(p_entity->p_rigidbody->vel.x)) {
+                force.x = bl_fixed_mul(force.x, BL_INT_TO_FIXED(2));
+            }
+        } else {
+            force.x = -p_entity->p_rigidbody->vel.x;
+        }
+        bl_rigidbody_apply_force(p_entity->p_rigidbody, force);
     }
 
     bl_Vec2D screen_pos = {
