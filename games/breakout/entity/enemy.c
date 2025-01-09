@@ -1,12 +1,13 @@
+#include BL_PLATFORM_HEADER_FILE
+
 #include "breakout.h"
 #include "enemy.h"
 
-#include "bl_event.h"
-
 #include "bl_sin_cos_lookup.h"
-#include "bl_collision.h"
+#include "bl_collider.h"
+#include "bl_event.h"
+#include "bl_random.h"
 #include "bl_sprite.h"
-#include "bl_gba.h"
 
 #include "player_block.h"
 
@@ -15,6 +16,8 @@
 
 static bl_Sprite* p_enemy_paddle;
 static bl_Vec2D _next_sprite_pos;
+
+static bl_RigidBody _enemy_rigidbody;
 
 static void _enemy_init_callback(bl_Entity* p_entity);
 static void _enemy_frame_update_callback(bl_Entity* p_entity);
@@ -49,7 +52,9 @@ static void _enemy_init_callback(bl_Entity* p_entity) {
     p_entity->pos.y = ENEMY_START_Y;
     _next_sprite_pos = p_entity->pos;
 
-    p_entity->p_collider = &_enemy_collider;
+    _enemy_rigidbody = bl_rigidbody_default(&_enemy_collider);
+
+    p_entity->p_rigidbody = &_enemy_rigidbody;
 
     p_enemy_paddle = bl_sprite_create(p_entity->pos, BL_IMAGE_PLAYER_BLOCK);
     p_enemy_paddle->render(p_enemy_paddle);
@@ -59,7 +64,10 @@ static void _enemy_init_callback(bl_Entity* p_entity) {
 
 static void _enemy_frame_update_callback(bl_Entity* p_entity) {
     static const bl_s32 max_speed = BL_INT_TO_FIXED(2);
-    bl_s32 tmp = _next_sprite_pos.x - BL_INT_TO_FIXED(8) - p_entity->pos.x;
+    //bl_s32 tmp = _next_sprite_pos.x - BL_INT_TO_FIXED(8) - p_entity->pos.x;
+    bl_s32 rand = bl_random_get()/16;
+    bl_s32 sign = rand > 128 ? -1 : 1;
+    bl_s32 tmp = _next_sprite_pos.x - (BL_INT_TO_FIXED(rand) * sign) - p_entity->pos.x;
     if(bl_abs(tmp) > max_speed) tmp = max_speed * bl_sign(tmp);
 
     p_entity->pos.x += tmp;

@@ -1,7 +1,7 @@
 #include "breakout.h"
 #include "player.h"
 
-#include "bl_collision.h"
+#include "bl_collider.h"
 #include "bl_input.h"
 #include "bl_gba.h"
 #include "bl_sin_cos_lookup.h"
@@ -11,6 +11,8 @@
 #define PLAYER_START_Y BL_INT_TO_FIXED(150)
 
 static bl_Sprite* p_sprite_player;
+
+static bl_RigidBody _player_rigidbody;
 
 static void _player_init_callback(bl_Entity* p_entity);
 static void _player_frame_update_callback(bl_Entity* p_entity);
@@ -40,7 +42,8 @@ static void _player_init_callback(bl_Entity* p_entity) {
     p_entity->pos.x = PLAYER_START_X;
     p_entity->pos.y = PLAYER_START_Y;
 
-    p_entity->p_collider = &_player_collider;
+    _player_rigidbody = bl_rigidbody_default(&_player_collider);
+    p_entity->p_rigidbody = &_player_rigidbody;
 
     p_sprite_player = bl_sprite_create(p_entity->pos, BL_IMAGE_PLAYER_BLOCK);
     p_sprite_player->render(p_sprite_player);
@@ -49,7 +52,7 @@ static void _player_init_callback(bl_Entity* p_entity) {
 static void _player_frame_update_callback(bl_Entity* p_entity) {
     p_entity->pos.x += BL_INT_TO_FIXED(bl_key_tri_horz() * 2);
 
-    bl_s32 x_max = BL_INT_TO_FIXED(BL_SCREEN_WIDTH) - p_entity->p_collider->info.box.offset.x;
+    bl_s32 x_max = BL_INT_TO_FIXED(BL_SCREEN_WIDTH) - p_entity->p_rigidbody->p_collider->info.box.offset.x;
 
     if(p_entity->pos.x < 0) {
         p_entity->pos.x = 0;

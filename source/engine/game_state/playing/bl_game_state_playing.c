@@ -1,6 +1,6 @@
 #include "bl_game_state_playing.h"
 
-#include "bl_collision.h"
+#include "bl_collider.h"
 #include "bl_entity.h"
 #include "bl_level.h"
 

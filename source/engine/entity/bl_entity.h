@@ -9,7 +9,8 @@
 #ifndef _BL_ENTITY_H_
 #define _BL_ENTITY_H_
 
-#include "bl_collision.h"
+#include "bl_collider.h"
+#include "bl_rigidbody.h"
 #include "bl_common.h"
 #include "bl_math.h"
 #include "bl_sprite.h"
@@ -77,9 +78,10 @@ BL_STRUCT bl_Entity {
     /** Entity position in world. Top left is 0,0 */
     bl_Vec2D pos;
 
-    /** Optional collision information. See @ref bl_EntityCollision info.
-     *  A value of BL_NULL indicates no collision. */
-    const bl_Collider* p_collider;
+    /** Optional rigidbody information. See @ref bl_RigidBody info.
+     *  A value of BL_NULL indicates no rigidbody. Rigidbody's are
+     *  required for collisions. Sorry for the tight couples */
+    bl_RigidBody* p_rigidbody;
 
     /** Flag for if the entity will be rendered or not */
     bl_bool visible;

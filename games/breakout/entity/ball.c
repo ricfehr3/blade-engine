@@ -1,7 +1,7 @@
 #include "breakout.h"
 #include "ball.h"
 
-#include "bl_collision.h"
+#include "bl_collider.h"
 #include "bl_event.h"
 #include "bl_game_state.h"
 #include "bl_input.h"
@@ -18,6 +18,8 @@
 static bl_Vec2D _ball_velocity;
 
 static bl_Sprite* p_sprite_ball;
+
+static bl_RigidBody _ball_rigidbody;
 
 static void _ball_init_callback(bl_Entity* p_entity);
 static void _ball_frame_update_callback(bl_Entity* p_entity);
@@ -55,7 +57,8 @@ static void _ball_init_callback(bl_Entity* p_entity) {
     p_entity->pos.x = BL_INT_TO_FIXED(BALL_START_X);
     p_entity->pos.y = BL_INT_TO_FIXED(BALL_START_Y);
 
-    p_entity->p_collider = &_ball_collider;
+    _ball_rigidbody = bl_rigidbody_default(&_ball_collider);
+    p_entity->p_rigidbody = &_ball_rigidbody;
 
     p_sprite_ball = bl_sprite_create(p_entity->pos, BL_IMAGE_SMILE_BALL);
     p_sprite_ball->render(p_sprite_ball);
@@ -63,13 +66,13 @@ static void _ball_init_callback(bl_Entity* p_entity) {
 
 static bl_bool _ball_in_bounds_y(bl_Entity* p_entity, bl_fixed velocity_y) {
     return BL_FIXED_TO_INT(p_entity->pos.y) >= 0 &&
-        BL_FIXED_TO_INT(p_entity->pos.y + p_entity->p_collider->info.box.offset.y + velocity_y) <=
+        BL_FIXED_TO_INT(p_entity->pos.y + p_entity->p_rigidbody->p_collider->info.box.offset.y + velocity_y) <=
         BL_SCREEN_HEIGHT;
 }
 
 static bl_bool _ball_in_bounds_x(bl_Entity* p_entity, bl_fixed velocity_x) {
     return BL_FIXED_TO_INT(p_entity->pos.x) >= 0 &&
-        BL_FIXED_TO_INT(p_entity->pos.x + p_entity->p_collider->info.box.offset.x + velocity_x) <=
+        BL_FIXED_TO_INT(p_entity->pos.x + p_entity->p_rigidbody->p_collider->info.box.offset.x + velocity_x) <=
         BL_SCREEN_WIDTH;
 }
 
@@ -120,13 +123,13 @@ static void _ball_destroy_callback(bl_Entity* p_entity) {
 }
 
 static inline bl_fixed _get_paddle_halfway_point(bl_Entity* p_entity_me, bl_Entity* p_entity_other) {
-    return p_entity_other->pos.x + (p_entity_other->p_collider->info.box.offset.x / 2);
+    return p_entity_other->pos.x + (p_entity_other->p_rigidbody->p_collider->info.box.offset.x / 2);
 }
 
 static void _ball_on_collision_callback(bl_Entity* p_entity_me, bl_Entity* p_entity_other) {
-    if(p_entity_me->p_collider->type == COLLIDER_BALL &&
-        (p_entity_other->p_collider->type == COLLIDER_PLAYER ||
-        p_entity_other->p_collider->type == COLLIDER_ENEMY))  {
+    if(p_entity_me->p_rigidbody->p_collider->type == COLLIDER_BALL &&
+        (p_entity_other->p_rigidbody->p_collider->type == COLLIDER_PLAYER ||
+        p_entity_other->p_rigidbody->p_collider->type == COLLIDER_ENEMY))  {
 
         static const bl_fixed y_speed_increase = BL_FIXED_SCALE_FACTOR / 4;
         _ball_velocity.y = -_ball_velocity.y - y_speed_increase;

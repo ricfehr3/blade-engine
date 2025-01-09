@@ -14,6 +14,11 @@ BL_STRUCT {
     bl_s32 x,y;
 } bl_Vec2D;
 
+inline bl_Vec2D bl_vec2d_zero(void) {
+    bl_Vec2D vec = { .x = 0, .y = 0 };
+    return vec;
+}
+
 inline bl_s32 bl_abs(bl_s32 value) {
     bl_s32 mask = value >> (sizeof(bl_s32) * 8 - 1); // Shift sign bit to all bits
     return (value + mask) ^ mask;

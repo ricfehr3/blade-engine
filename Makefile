@@ -40,8 +40,10 @@ ENGINEDIRS  := source/engine/common                     \
                source/engine/input                      \
                source/engine/math                       \
                source/engine/memory                     \
-               source/engine/physics                    \
+               source/engine/physics/collider           \
+               source/engine/physics/rigidbody          \
                source/engine/queue                      \
+               source/engine/random                     \
                source/engine/text                       \
                source/engine/timer                      \
                source/platform                          \
