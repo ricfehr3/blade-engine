@@ -30,15 +30,10 @@ void bl_game_state_playing_update_cb(void* context) {
         if(p_entity_array[i].p_rigidbody) {
             bl_rigidbody_update(p_entity_array[i].p_rigidbody, BL_FIXED_SCALE_FACTOR/60);
             valid_entities[valid_entity_num++] = &p_entity_array[i];
-
-            // TODO: I don't know if this should be what I want. The position shouldn't be
-            // tied to the rigidbody, but the rigidbody shouldn't know about it's parent
-            // entity. So... just doing this for now
-            p_entity_array[i].pos = p_entity_array[i].p_rigidbody->p_entity->pos;
         }
     }
 
-    bl_collider_update(valid_entities, valid_entity_num);
+    bl_collider_update(p_entity_array, entity_len);
 }
 
 void bl_game_state_playing_exit_cb(void* context) {

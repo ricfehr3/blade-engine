@@ -70,7 +70,6 @@ static void _ball_init_callback(bl_Entity* p_entity) {
 
 static bl_bool _ball_in_bounds_y(bl_Entity* p_entity, bl_fixed velocity_y) {
     return BL_FIXED_TO_INT(p_entity->pos.y) >= 0 &&
-        //BL_FIXED_TO_INT(p_entity->pos.y + p_entity->p_rigidbody->p_collider->info.box.offset.y + velocity_y) <=
         BL_FIXED_TO_INT(p_entity->pos.y + p_entity->p_collider->info.box.offset.y + velocity_y) <=
         BL_SCREEN_HEIGHT;
 }
@@ -78,7 +77,6 @@ static bl_bool _ball_in_bounds_y(bl_Entity* p_entity, bl_fixed velocity_y) {
 static bl_bool _ball_in_bounds_x(bl_Entity* p_entity, bl_fixed velocity_x) {
     return BL_FIXED_TO_INT(p_entity->pos.x) >= 0 &&
         BL_FIXED_TO_INT(p_entity->pos.x + p_entity->p_collider->info.box.offset.x + velocity_x) <=
-        //BL_FIXED_TO_INT(p_entity->pos.x + _ball_rigidbody.p_collider->info.box.offset.x + velocity_x) <=
         BL_SCREEN_WIDTH;
 }
 

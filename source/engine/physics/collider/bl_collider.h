@@ -40,7 +40,7 @@ BL_STRUCT bl_Collider {
 } bl_CollisionInfo;
 
 void bl_collision_init(void);
-void bl_collider_update(bl_Entity* const * p_entities, bl_u32 len);
+void bl_collider_update(bl_Entity* p_entities, bl_u32 len);
 
 
 #endif // _BL_COLLISION_H_
