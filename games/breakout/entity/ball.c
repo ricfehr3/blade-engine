@@ -12,14 +12,16 @@
 #define BALL_MAX_SPEED_X 4
 #define BALL_MAX_SPEED_Y 3
 
-#define BALL_START_X BL_SCREEN_WIDTH  / 2
-#define BALL_START_Y BL_SCREEN_HEIGHT / 2
+#define BALL_START_X BL_INT_TO_FIXED(BL_SCREEN_WIDTH  / 2)
+#define BALL_START_Y BL_INT_TO_FIXED(BL_SCREEN_HEIGHT / 2)
 
 static bl_Vec2D _ball_velocity;
 
 static bl_Sprite* p_sprite_ball;
 
-static bl_RigidBody _ball_rigidbody;
+static void _restart_level(void);
+static void _push_move_event(bl_Entity* p_entity);
+static void _push_noise_event(void);
 
 static void _ball_init_callback(bl_Entity* p_entity);
 static void _ball_frame_update_callback(bl_Entity* p_entity);
@@ -48,21 +50,31 @@ static void _restart_level(void) {
     bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&level);
 }
 
+static void _push_move_event(bl_Entity* p_entity) {
+    bl_Event event_move_enemy = {
+        .param1.vec2d = p_entity->pos,
+        .type = BL_EVENT_TYPE_MOVE_ENEMY,
+    };
+
+    bl_push_event(event_move_enemy);
+}
+
+static void _push_noise_event(void) {
+    bl_Event event = {
+        .type = BL_EVENT_TYPE_PLAY_NOISE,
+    };
+
+    bl_push_event(event);
+}
+
 static void _ball_init_callback(bl_Entity* p_entity) {
-    _ball_velocity.y = BL_INT_TO_FIXED(1);
-    _ball_velocity.x = 0;
+    _ball_velocity = bl_vec2d_create(0, BL_INT_TO_FIXED(1));
 
     p_entity->visible = bl_true;
 
-    _ball_rigidbody = bl_rigidbody_default(p_entity);
-    p_entity->p_rigidbody = &_ball_rigidbody;
-
-    p_entity->pos.x = BL_INT_TO_FIXED(BALL_START_X);
-    p_entity->pos.y = BL_INT_TO_FIXED(BALL_START_Y);
+    p_entity->pos = bl_vec2d_create(BALL_START_X, BALL_START_Y);
 
     p_entity->p_collider = &_ball_collider;
-
-    _ball_rigidbody.mass = 0; // no funny physics!
 
     p_sprite_ball = bl_sprite_create(p_entity->pos, BL_IMAGE_SMILE_BALL);
     p_sprite_ball->render(p_sprite_ball);
@@ -97,8 +109,6 @@ static void _ball_frame_update_callback(bl_Entity* p_entity) {
             event_increase_score.param2.boolean = true;
         }
 
-        //_ball_velocity.y = -_ball_velocity.y;
-
         bl_push_event(event_increase_score);
 
         _restart_level();
@@ -107,19 +117,9 @@ static void _ball_frame_update_callback(bl_Entity* p_entity) {
     p_entity->pos.x += _ball_velocity.x;
     p_entity->pos.y += _ball_velocity.y;
 
-    bl_Vec2D screen_pos = {
-        .x = BL_FIXED_TO_INT(p_entity->pos.x),
-        .y = BL_FIXED_TO_INT(p_entity->pos.y),
-    };
+    _push_move_event(p_entity);
 
-    p_sprite_ball->set_position(p_sprite_ball, screen_pos);
-
-    bl_Event event_move_enemy = {
-        .param1.vec2d = p_entity->pos,
-        .type = BL_EVENT_TYPE_MOVE_ENEMY,
-    };
-
-    bl_push_event(event_move_enemy);
+    p_sprite_ball->set_position(p_sprite_ball, bl_vec2d_fixed_to_int(p_entity->pos));
 }
 
 static void _ball_destroy_callback(bl_Entity* p_entity) {
@@ -171,11 +171,7 @@ static void _ball_on_collision_callback(bl_Entity* p_entity_me, bl_Entity* p_ent
             _ball_velocity.x = bl_sign(_ball_velocity.x) * BL_INT_TO_FIXED(BALL_MAX_SPEED_X);
         }
 
-        bl_Event event = {
-            .type = BL_EVENT_TYPE_PLAY_NOISE,
-        };
-
-        bl_push_event(event);
+        _push_noise_event();
     }
 }
 

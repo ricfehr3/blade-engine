@@ -19,6 +19,14 @@ static inline bl_Vec2D bl_vec2d_zero(void) {
     return vec;
 }
 
+static inline bl_Vec2D bl_vec2d_fixed_to_int(bl_Vec2D vec) {
+    bl_Vec2D int_vec = {
+        .x = BL_FIXED_TO_INT(vec.x),
+        .y = BL_FIXED_TO_INT(vec.y),
+    };
+    return int_vec;
+}
+
 static inline bl_Vec2D bl_vec2d_create(bl_s32 x, bl_s32 y) {
     bl_Vec2D vec = { .x = x, .y = y };
     return vec;

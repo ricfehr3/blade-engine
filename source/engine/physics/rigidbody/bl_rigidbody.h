@@ -30,6 +30,17 @@ static inline bl_RigidBody bl_rigidbody_default(bl_Entity* p_entity) {
     return body;
 }
 
+static inline bl_RigidBody bl_rigidbody_create(bl_Entity* p_entity, bl_fixed mass) {
+    bl_RigidBody body = {
+        .vel = bl_vec2d_zero(),
+        .accel = bl_vec2d_zero(),
+        .mass = mass,
+        .p_entity = p_entity,
+    };
+
+    return body;
+}
+
 void bl_rigidbody_apply_force(bl_RigidBody* p_body, bl_Vec2D force);
 
 void bl_rigidbody_update(bl_RigidBody* p_body, bl_fixed dt);
