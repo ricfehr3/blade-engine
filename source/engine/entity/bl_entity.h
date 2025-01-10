@@ -56,11 +56,6 @@ BL_STRUCT {
 } bl_EntityCallbackInfo;
 
 /**
- * @brief Convenient type for pointers to bl_EntityCallbackInfo
- */
-typedef bl_EntityCallbackInfo* bl_EntityCallbackInfoPtr;
-
-/**
  * @brief A struct holding information required for blade engine entities.
  *
  * The callback info is the registration point custom entities where the same
@@ -71,7 +66,7 @@ typedef bl_EntityCallbackInfo* bl_EntityCallbackInfoPtr;
  */
 BL_STRUCT bl_Entity {
     /** Pointer to init/update/destroy callbacks for entity */
-    bl_EntityCallbackInfo* p_callback_info;
+    bl_EntityCallbackInfo callback_info;
 
     // TODO: see other todo in bl_gba_sprite.c that's where screen pos is supposed
     // to be stored but ur using this for now cuz you a freq
@@ -113,7 +108,7 @@ void bl_unload_entities(void);
  * the entities callback.
  * @returns bl_true if successful, false otherwise
  */
-bl_bool bl_load_entity(bl_EntityCallbackInfoPtr p_entity_callback_info);
+bl_bool bl_load_entity(bl_EntityCallbackInfo entity_callback_info);
 
 /**
  * @brief Process update frame for loaded entities

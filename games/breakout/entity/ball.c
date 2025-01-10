@@ -179,6 +179,6 @@ static void _ball_on_collision_callback(bl_Entity* p_entity_me, bl_Entity* p_ent
     }
 }
 
-bl_EntityCallbackInfoPtr get_ball_entity_callbacks(void) {
-    return &_ball_callback_info;
+bl_EntityCallbackInfo get_ball_entity_callbacks(void) {
+    return _ball_callback_info;
 }

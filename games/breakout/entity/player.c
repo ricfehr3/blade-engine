@@ -97,6 +97,6 @@ static void _player_destroy_callback(bl_Entity* p_entity) {
 static void _player_on_collision_callback(bl_Entity* p_entity_me, bl_Entity* p_entity_other) {
 }
 
-bl_EntityCallbackInfoPtr get_player_entity_callbacks(void) {
-    return &_player_callback_info;
+bl_EntityCallbackInfo get_player_entity_callbacks(void) {
+    return _player_callback_info;
 }

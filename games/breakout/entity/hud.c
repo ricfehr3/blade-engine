@@ -56,6 +56,6 @@ static void _hud_destroy_callback(bl_Entity* p_entity) {
     bl_erase_screen();
 }
 
-bl_EntityCallbackInfoPtr get_hud_entity_callbacks(void) {
-    return &_hud_callback_info;
+bl_EntityCallbackInfo get_hud_entity_callbacks(void) {
+    return _hud_callback_info;
 }

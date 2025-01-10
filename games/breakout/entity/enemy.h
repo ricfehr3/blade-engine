@@ -3,6 +3,6 @@
 
 #include "bl_entity.h"
 
-bl_EntityCallbackInfoPtr get_enemy_entity_callbacks(void);
+bl_EntityCallbackInfo get_enemy_entity_callbacks(void);
 
 #endif // _ENEMY_H_
