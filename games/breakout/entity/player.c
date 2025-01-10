@@ -40,12 +40,14 @@ static bl_EntityCallbackInfo _player_callback_info = {
 static void _player_init_callback(bl_Entity* p_entity) {
     p_entity->visible = bl_true;
 
-    _player_rigidbody = bl_rigidbody_default(p_entity, &_player_collider);
+    _player_rigidbody = bl_rigidbody_default(p_entity);
     p_entity->p_rigidbody = &_player_rigidbody;
 
     p_entity->pos.x = PLAYER_START_X;
     p_entity->pos.y = PLAYER_START_Y;
     _player_rigidbody.mass = 100;
+
+    p_entity->p_collider = &_player_collider;
 
     p_sprite_player = bl_sprite_create(p_entity->pos, BL_IMAGE_PLAYER_BLOCK);
     p_sprite_player->render(p_sprite_player);
@@ -54,7 +56,7 @@ static void _player_init_callback(bl_Entity* p_entity) {
 static void _player_frame_update_callback(bl_Entity* p_entity) {
     bl_s32 move_x = BL_INT_TO_FIXED(bl_key_tri_horz()*50);
 
-    bl_s32 x_max = BL_SCREEN_WIDTH + 1 - BL_FIXED_TO_INT(p_entity->p_rigidbody->p_collider->info.box.offset.x);
+    bl_s32 x_max = BL_SCREEN_WIDTH + 1 - BL_FIXED_TO_INT(p_entity->p_collider->info.box.offset.x);
 
     if(p_entity->pos.x < 0) {
         p_entity->pos.x = 0;

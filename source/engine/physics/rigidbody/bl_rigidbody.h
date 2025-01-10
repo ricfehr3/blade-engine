@@ -15,15 +15,15 @@ BL_STRUCT bl_RigidBody {
     bl_fixed mass;
 
     bl_Entity* p_entity;
-    const bl_Collider* p_collider;
+
+    //const bl_Collider* p_collider;
 } bl_RigidBody;
 
-static inline bl_RigidBody bl_rigidbody_default(bl_Entity* p_entity, const bl_Collider* p_collider) {
+static inline bl_RigidBody bl_rigidbody_default(bl_Entity* p_entity) {
     bl_RigidBody body = {
         .vel = bl_vec2d_zero(),
         .accel = bl_vec2d_zero(),
         .mass = BL_INT_TO_FIXED(1),
-        .p_collider = p_collider,
         .p_entity = p_entity,
     };
 

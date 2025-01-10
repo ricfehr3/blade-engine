@@ -78,10 +78,16 @@ BL_STRUCT bl_Entity {
     /** Entity position in world. Top left is 0,0 */
     bl_Vec2D pos;
 
+    // TODO: fix docs here
     /** Optional rigidbody information. See @ref bl_RigidBody info.
      *  A value of BL_NULL indicates no rigidbody. Rigidbody's are
      *  required for collisions. Sorry for the tight couples */
     bl_RigidBody* p_rigidbody;
+
+    /** Optional rigidbody information. See @ref bl_RigidBody info.
+     *  A value of BL_NULL indicates no rigidbody. Rigidbody's are
+     *  required for collisions. Sorry for the tight couples */
+    const bl_Collider* p_collider;
 
     /** Flag for if the entity will be rendered or not */
     bl_bool visible;

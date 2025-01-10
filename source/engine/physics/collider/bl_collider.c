@@ -17,8 +17,8 @@ void bl_collider_update(bl_Entity* const * pp_entities, bl_u32 len) {
             // to the callback first. That's why I only call the first handler
             // since it will just run the second eventually. This could be way better.
             if(_is_collision(pp_entities[i], pp_entities[j])) {
-                if(pp_entities[i]->p_rigidbody->p_collider->on_collision_callback) {
-                    pp_entities[i]->p_rigidbody->p_collider->on_collision_callback(pp_entities[i], pp_entities[j]);
+                if(pp_entities[i]->p_collider->on_collision_callback) {
+                    pp_entities[i]->p_collider->on_collision_callback(pp_entities[i], pp_entities[j]);
                 }
             }
         }
@@ -27,8 +27,8 @@ void bl_collider_update(bl_Entity* const * pp_entities, bl_u32 len) {
 
 static bl_bool _is_collision(bl_Entity* A, bl_Entity* B) {
     return
-        A->pos.x + A->p_rigidbody->p_collider->info.box.offset.x >= B->pos.x &&
-        A->pos.x <= B->pos.x + B->p_rigidbody->p_collider->info.box.offset.x &&
-        A->pos.y + A->p_rigidbody->p_collider->info.box.offset.y >= B->pos.y &&
-        A->pos.y <= B->pos.y + B->p_rigidbody->p_collider->info.box.offset.y;
+        A->pos.x + A->p_collider->info.box.offset.x >= B->pos.x &&
+        A->pos.x <= B->pos.x + B->p_collider->info.box.offset.x &&
+        A->pos.y + A->p_collider->info.box.offset.y >= B->pos.y &&
+        A->pos.y <= B->pos.y + B->p_collider->info.box.offset.y;
 }
