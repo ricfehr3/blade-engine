@@ -1,6 +1,6 @@
 #include BL_PLATFORM_HEADER_FILE
 
-#include "breakout.h"
+#include "pong.h"
 
 #include "level_0.h"
 
@@ -71,9 +71,9 @@ static void _play_noise_event_handler(const bl_Event* p_event) {
 
 static void _game_over_event_handler(const bl_Event* p_event) {
     if(p_event->param1.boolean) {
-        get_breakout_game_state()->win = bl_true;
+        get_pong_game_state()->win = bl_true;
     } else {
-        get_breakout_game_state()->win = bl_false;
+        get_pong_game_state()->win = bl_false;
     }
 
     _init_once = bl_false;
@@ -82,7 +82,7 @@ static void _game_over_event_handler(const bl_Event* p_event) {
     bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&level);
 }
 
-const bl_LevelCallbacksInfo get_breakout_level_0_callbacks_info(void) {
+const bl_LevelCallbacksInfo get_pong_level_0_callbacks_info(void) {
     static const bl_LevelCallbacksInfo _callbacks = {
         .on_enter_cb = _init,
         .on_update_cb = _update,

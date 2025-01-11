@@ -55,12 +55,12 @@ ENGINEDIRS  := source/engine/common                     \
                source
 
 TARGET		:= $(notdir $(CURDIR))
-GAMEDIRS    := games/breakout                           \
-               games/breakout/audio                     \
-               games/breakout/entity                    \
-			   games/breakout/events                    \
-               games/breakout/levels/0                  \
-               games/breakout/levels/1                  \
+GAMEDIRS    := games/pong                           \
+               games/pong/audio                     \
+               games/pong/entity                    \
+			   games/pong/events                    \
+               games/pong/levels/0                  \
+               games/pong/levels/1                  \
 
 BUILD		:= build
 SOURCES		:= $(ENGINEDIRS) $(GAMEDIRS)
@@ -86,7 +86,7 @@ CFLAGS += -DBL_CUSTOM_EVENTS_INCLUDE_FILE="\"bl_custom_events.h\""
 
 CFLAGS += -DBL_PLATFORM_GBA
 
-CFLAGS += -DBL_ASSETS_FILE='"breakout.h"'
+CFLAGS += -DBL_ASSETS_FILE='"pong.h"'
 
 CXXFLAGS	:=	$(CFLAGS) -fno-rtti -fno-exceptions
 

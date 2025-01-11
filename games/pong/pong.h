@@ -1,5 +1,5 @@
-#ifndef _BREAKOUT_H_
-#define _BREAKOUT_H_
+#ifndef _PONG_H_
+#define _PONG_H_
 
 #include "bl_common.h"
 
@@ -29,8 +29,8 @@ typedef enum {
 typedef struct {
     bl_bool game_over;
     bl_bool win;
-} BreakoutGameState;
+} PongGameState;
 
-BreakoutGameState* get_breakout_game_state(void);
+PongGameState* get_pong_game_state(void);
 
-#endif // _BREAKOUT_H_
+#endif // _PONG_H_

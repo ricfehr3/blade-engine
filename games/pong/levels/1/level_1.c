@@ -1,6 +1,6 @@
 #include BL_PLATFORM_HEADER_FILE
 
-#include "breakout.h"
+#include "pong.h"
 
 #include "level_1.h"
 
@@ -24,7 +24,7 @@ static void _init(void* context) {
     _p_image = bl_image_create(BL_IMAGE_CHRIS);
     _p_image->bg_load(_p_image);
     bl_erase_screen();
-    if(get_breakout_game_state()->win) {
+    if(get_pong_game_state()->win) {
         bl_printf("#{P:48,48}you win");
     } else {
         bl_printf("#{P:48,48}YOU LOSE!!! FUCK YOU");
@@ -41,7 +41,7 @@ static void _level_exit(void* context) {
     tte_erase_screen();
 }
 
-const bl_LevelCallbacksInfo get_breakout_level_1_callbacks_info(void) {
+const bl_LevelCallbacksInfo get_pong_level_1_callbacks_info(void) {
     static const bl_LevelCallbacksInfo _callbacks = {
         .on_enter_cb = _init,
         .on_update_cb = _update,
