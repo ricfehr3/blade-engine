@@ -73,8 +73,10 @@
  * from game events.
  */
 typedef enum {
-    /** An event to request a game state change, see @ref bl_GameStateType */
+    /** An event to queue a game state change, see @ref bl_GameStateType */
     BL_EVENT_TYPE_CHANGE_GAME_STATE,
+    /** An event to queue a level change.  */
+    BL_EVENT_TYPE_CHANGE_LEVEL,
     /** An event to apply a force an entity with physics. */
     BL_EVENT_TYPE_APPLY_FORCE,
     #define BL_CUSTOM_EVENT_TYPE_START BL_EVENT_TYPE_APPLY_FORCE

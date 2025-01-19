@@ -57,7 +57,7 @@ static bl_GameStateType _current_state = BL_GAME_STATE_INIT;
 /////└─────────────────────────────────────────────────────┘/////
 
 static inline void _check_and_run_state_callback(bl_StateCallback cb, void* context);
-static void _change_state_event_handler(const bl_Event* event);
+static void _change_state_event_handler(const bl_Event* p_event);
 static void _change_state(bl_GameStateType new_state, void* context);
 
 
@@ -102,9 +102,9 @@ static inline void _check_and_run_state_callback(bl_StateCallback cb, void* cont
 }
 
 // Handler for EVENT_TYPE_CHANGE_GAME_STATE
-static void _change_state_event_handler(const bl_Event* event) {
-    bl_GameStateType new_state = event->param1.integer;
-    void* context = event->param2.pointer;
+static void _change_state_event_handler(const bl_Event* p_event) {
+    bl_GameStateType new_state = p_event->param1.integer;
+    void* context = p_event->param2.pointer;
     _change_state(new_state, context);
 }
 

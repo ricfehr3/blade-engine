@@ -11,7 +11,7 @@ void bl_game_state_playing_entry_cb(void* context) {
     bl_u32 level = context == BL_NULL ? 0 : *(bl_u32*)context;
 
     if(bl_level_num_registered() > 0) {
-        bl_level_set(level);
+        bl_register_level_change_event(level);
     }
 }
 

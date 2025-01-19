@@ -3,6 +3,7 @@
 #include "bl_entity.h"
 #include "bl_event.h"
 #include "bl_input.h"
+#include "bl_level.h"
 #include "bl_random.h"
 #include "bl_sprite.h"
 #include "bl_timer.h"
@@ -11,6 +12,7 @@
 void bl_init(void) {
     bl_init_entities();
     bl_init_events();
+    bl_level_init();
     bl_init_game_states();
     bl_sprite_init();
     bl_frame_timers_init();

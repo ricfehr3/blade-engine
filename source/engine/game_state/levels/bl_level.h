@@ -21,10 +21,11 @@ BL_STRUCT {
 // need to register in order of levels
 void bl_register_level_callback(const bl_LevelCallbacksInfo callbacks);
 bl_level bl_level_get(void);
-void bl_level_set(bl_level level);
+void bl_register_level_change_event(bl_level level);
 
 bl_u32 bl_level_num_registered(void);
 
+void bl_level_init(void);
 void bl_level_frame(void);
 
 #endif // _BL_LEVEL_H_
