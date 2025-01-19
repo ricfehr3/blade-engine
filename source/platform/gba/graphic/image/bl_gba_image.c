@@ -60,6 +60,12 @@ void bl_gba_init_images(void) {
 
 // associate these with the function pointers in bl_Image
 bl_Image* bl_gba_image_create(bl_ImageType type) {
+    for (int j = 0; j < MAX_IMAGES; j++) {
+        if (_gba_image_pool[j].in_use && _gba_image_pool[j].image.p_platform_data == &_gba_images[type]) {
+            return &_gba_image_pool[j].image;
+        }
+    }
+
     for (int i = 0; i < MAX_IMAGES; i++) {
         if (!_gba_image_pool[i].in_use) {
             _gba_image_pool[i].image.p_platform_data = &_gba_images[type];
