@@ -1,1 +1,0 @@
-BL_PLATFORM_HEADER_FILE="bl_gba.h"

@@ -1,5 +1,7 @@
 -include config.mk
 
+-include games/pong/game_config.mk
+
 #---------------------------------------------------------------------------------
 .SUFFIXES:
 #---------------------------------------------------------------------------------
@@ -55,19 +57,12 @@ ENGINEDIRS  := source/engine/common                     \
                source
 
 TARGET		:= $(notdir $(CURDIR))
-GAMEDIRS    := games/pong                           \
-               games/pong/audio                     \
-               games/pong/entity                    \
-			   games/pong/events                    \
-               games/pong/levels/0                  \
-               games/pong/levels/1                  \
 
 BUILD		:= build
 SOURCES		:= $(ENGINEDIRS) $(GAMEDIRS)
 INCLUDES	:= $(ENGINEDIRS) $(GAMEDIRS)
 DATA		:=
 MUSIC		:=
-GRAPHICS	:= graphics
 
 #---------------------------------------------------------------------------------
 # options for code generation
@@ -80,13 +75,14 @@ CFLAGS	:=	-g -Wall -O2\
 
 CFLAGS	+=	$(INCLUDE)
 
+# TODO: move this to the game config file somehow
+CFLAGS += -DBL_ASSETS_FILE='"pong.h"'
+
 CFLAGS += -DBL_PLATFORM_HEADER_FILE='"bl_gba.h"'
 
-CFLAGS += -DBL_CUSTOM_EVENTS_INCLUDE_FILE="\"bl_custom_events.h\""
+CFLAGS += -DBL_CUSTOM_EVENTS_INCLUDE_FILE='"bl_custom_events.h"'
 
 CFLAGS += -DBL_PLATFORM_GBA
-
-CFLAGS += -DBL_ASSETS_FILE='"pong.h"'
 
 CXXFLAGS	:=	$(CFLAGS) -fno-rtti -fno-exceptions
 
