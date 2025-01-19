@@ -6,6 +6,8 @@
 typedef bl_U8FatPtr bl_AudioData;
 typedef struct bl_AudioPlayer bl_AudioPlayer;
 typedef struct bl_AudioPlayer {
+    bl_u32 bitrate;
+
     void* p_platform_data;
 
     void (*set_song)(bl_AudioPlayer* p_audio_player, bl_AudioData audio_data);

@@ -7,7 +7,6 @@
 #include "tonc_memdef.h"
 #include "tonc_memmap.h"
 
-#define SAMPLE_RATE 16000
 #define CLOCK_RATE 16777216
 #define TIMER_MAX 65536 // max of u16
 
@@ -55,7 +54,7 @@ static void _init_audio(bl_AudioPlayer* p_audio_player) {
 	REG_SND1FREQ= 0;
 
     REG_TM0CNT = 0;  // Stop Tier 0
-    REG_TM0D = (TIMER_MAX - (CLOCK_RATE / SAMPLE_RATE));  // Timer reload value
+    REG_TM0D = (TIMER_MAX - (CLOCK_RATE / p_audio_player->bitrate));  // Timer reload value
     REG_TM0CNT = TM_FREQ_1 | TM_ENABLE;  // Set frequency and enable
 }
 
@@ -114,6 +113,8 @@ bl_AudioPlayer* bl_gba_audio_player_create(void) {
     _audio_player.stop = _stop_audio;
 
     _audio_player.play_simple_noise = _play_simple_noise;
+
+    _audio_player.bitrate = 16000;
 
     return &_audio_player;
 }
