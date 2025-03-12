@@ -39,7 +39,7 @@ typedef enum {
 } bl_GameStateType;
 
 /** @brief Callback function type for game states */
-typedef void (*bl_StateCallback)(void* context);
+typedef bl_GeneralCallback bl_StateCallback;
 
 /**
  * @brief Game state callbacks

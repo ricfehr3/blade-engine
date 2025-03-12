@@ -2,6 +2,7 @@
 #include "bl_game_state.h"
 
 #include "bl_game_state_still_image.h"
+#include "bl_game_state_playing.h"
 
 /////┌─────────────────────────────────────────────────────┐/////
 /////│                                                     │/////
@@ -41,9 +42,9 @@ static const bl_GameState _game_states[BL_GAME_STATE_MAX] = {
         .on_exit_cb = BL_NULL,
     },
     [BL_GAME_STATE_PLAYING] = {
-        .on_enter_cb = BL_NULL,
-        .on_update_cb = BL_NULL,
-        .on_exit_cb = BL_NULL,
+        .on_enter_cb = bl_game_state_playing_entry_cb,
+        .on_update_cb = bl_game_state_playing_update_cb,
+        .on_exit_cb = bl_game_state_playing_exit_cb,
     },
 };
 
@@ -56,7 +57,7 @@ static bl_GameStateType _current_state = BL_GAME_STATE_INIT;
 /////└─────────────────────────────────────────────────────┘/////
 
 static inline void _check_and_run_state_callback(bl_StateCallback cb, void* context);
-static void _change_state_event_handler(const bl_Event* event);
+static void _change_state_event_handler(const bl_Event* p_event);
 static void _change_state(bl_GameStateType new_state, void* context);
 
 
@@ -101,9 +102,9 @@ static inline void _check_and_run_state_callback(bl_StateCallback cb, void* cont
 }
 
 // Handler for EVENT_TYPE_CHANGE_GAME_STATE
-static void _change_state_event_handler(const bl_Event* event) {
-    bl_GameStateType new_state = event->param1.integer;
-    void* context = event->param2.pointer;
+static void _change_state_event_handler(const bl_Event* p_event) {
+    bl_GameStateType new_state = p_event->param1.integer;
+    void* context = p_event->param2.pointer;
     _change_state(new_state, context);
 }
 

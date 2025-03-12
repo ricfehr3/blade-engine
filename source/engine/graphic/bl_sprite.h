@@ -12,6 +12,7 @@
 #include "bl_image.h"
 
 // for just the sprite
+// TODO: document this
 typedef struct bl_SpriteInfoPlatform bl_SpriteInfoPlatform;
 typedef bl_SpriteInfoPlatform* bl_SpriteInfoPlatformPtr;
 

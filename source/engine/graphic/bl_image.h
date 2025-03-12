@@ -31,6 +31,11 @@ typedef struct bl_Image {
 } bl_Image;
 
 /**
+ * @brief Initialize blade images
+ */
+void bl_image_init(void);
+
+/**
  * @brief Create an image and get a pointer to the implementation
  * @param[in]: identifier of image in the game specific implementation of @ref bl_ImageType
  * @return: A valid pointer if memory is available. BL_NULL otherwise.

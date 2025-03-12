@@ -13,23 +13,29 @@ void bl_init_entities(void) {
 
 void bl_unload_entities(void) {
     for(int entity_itr = 0; entity_itr < _active_entity_offset; entity_itr++) {
-        _entities[entity_itr].p_callback_info->destroy_cb(&_entities[entity_itr]);
+        _entities[entity_itr].callback_info.destroy_cb(&_entities[entity_itr]);
     }
+    _active_entity_offset = 0;
 }
 
-bl_bool bl_load_entity(bl_EntityCallbackInfoPtr p_entity_callback_info) {
+bl_bool bl_load_entity(bl_EntityCallbackInfo entity_callback_info) {
     if(_active_entity_offset == BL_MAX_ACTIVE_ENTITIES) return bl_false;
     bl_Entity* p_entity = &_entities[_active_entity_offset];
-    p_entity->p_callback_info = p_entity_callback_info;
-    p_entity->p_callback_info->init_cb(p_entity);
+    p_entity->callback_info = entity_callback_info;
+    p_entity->callback_info.init_cb(p_entity);
     _active_entity_offset++;
     return bl_true;
 }
 
-void bl_entity_frame(void) {
+void bl_entity_update(void) {
     for(int entity_itr = 0; entity_itr < _active_entity_offset; entity_itr++) {
-        _entities[entity_itr].p_callback_info->frame_update_cb(&_entities[entity_itr]);
+        _entities[entity_itr].callback_info.frame_update_cb(&_entities[entity_itr]);
     }
+}
+
+bl_Entity* bl_get_entity_array(bl_u32* p_len) {
+    *p_len = _active_entity_offset;
+    return _entities;
 }
 
 static void _entity_set_all_values_zero(void) {

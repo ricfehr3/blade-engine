@@ -13,15 +13,16 @@
 #warning "BL_ASSETS_FILE is not defined!"
 #endif
 
-#include "bl_gba_sprite.h"
+#include "bl_gba_audio.h"
 #include "bl_gba_image.h"
+#include "bl_gba_sprite.h"
 
 #include "bl_common.h"
 
 #include "tonc.h"
 
-#define BL_MEMCPY memcpy32
-#define BL_MEMSET memset32
+#define BL_MEMCPY(dest, src, count) memcpy32(dest, src, count / (sizeof(u32)))
+#define BL_MEMSET(dest, value, count) memset32(dest, value, count / (sizeof(u32)))
 
 /**
  * @def BL_ALIGN
@@ -148,5 +149,10 @@
 
 #define BL_SCREEN_WIDTH GBA_SCREEN_WIDTH
 #define BL_SCREEN_HEIGHT GBA_SCREEN_HEIGHT
+
+#define bl_printf tte_printf
+#define bl_erase_screen tte_erase_screen
+
+void bl_gba_text_init(void);
 
 #endif // _BL_GBA_H_
