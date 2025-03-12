@@ -27,8 +27,10 @@
 #ifndef _BL_INPUT_H_
 #define _BL_INPUT_H_
 
-// TODO: this should be like ifndef'd or whatev, it's platform specific
-#include "bl_gba.h"
+#ifdef BL_PLATFORM_GBA
+    #include "bl_gba.h"
+#endif
+
 #include "bl_common.h"
 
 typedef bl_u32 key_type;

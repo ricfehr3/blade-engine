@@ -10,7 +10,9 @@
 
 #include "bl_common.h"
 // TODO: this should be like ifndef'd or whatev, it's platform specific
+#ifdef BL_PLATFORM_GBA
 #include "bl_gba.h"
+#endif
 
 /**
  * BL_MEMCPY ->
@@ -19,7 +21,7 @@
 #ifndef BL_MEMCPY
 #include <string.h>
 #warning "BL_MEMCPY is not defined! Using <string.h> memcpy"
-#define BL_MEMCPY memcpy
+#define BL_MEMCPY(dest, src, count) memcpy(dest, src, count)
 #endif
 
 /**
@@ -29,7 +31,7 @@
 #ifndef BL_MEMSET
 #include <string.h>
 #warning "BL_MEMSET is not defined! Using <string.h> memset"
-#define BL_MEMSET memset
+#define BL_MEMSET(dest, value, count) memset(dest, value, count)
 #endif
 
 #endif // _BL_MEMORY_H_

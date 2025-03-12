@@ -73,8 +73,10 @@
  * from game events.
  */
 typedef enum {
-    /** An event to request a game state change, see bl_GameStateType */
+    /** An event to queue a game state change, see @ref bl_GameStateType */
     BL_EVENT_TYPE_CHANGE_GAME_STATE,
+    /** An event to queue a level change.  */
+    BL_EVENT_TYPE_CHANGE_LEVEL,
     /** An event to apply a force an entity with physics. */
     BL_EVENT_TYPE_APPLY_FORCE,
     #define BL_CUSTOM_EVENT_TYPE_START BL_EVENT_TYPE_APPLY_FORCE
@@ -97,6 +99,8 @@ typedef enum {
  * in BL_CUSTOM_EVENT_PARAMETERS, see bl_EventType
  */
 typedef union {
+    /** bool argument. */
+    bl_bool boolean;
     /** Unsigned 32-bit integer argument. */
     bl_u32 integer;
     /** bl_Vec2D argument. */
@@ -152,7 +156,8 @@ void bl_dispatch_events(void);
  * @param[in] event: bl_Event to be queued. Note that it is copied here
  * then memcpy'd in BL_ENQUEUE. I prefer the type safety, but copies can
  * be minimalized here if it becomes a problem.
+ * @returns bl_false if queue is full, bl_true otherwise
  */
-void bl_push_event(bl_Event event);
+bl_bool bl_push_event(bl_Event event);
 
 #endif // _BL_EVENT_H_

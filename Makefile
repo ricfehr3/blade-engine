@@ -1,5 +1,7 @@
 -include config.mk
 
+-include games/pong/game_config.mk
+
 #---------------------------------------------------------------------------------
 .SUFFIXES:
 #---------------------------------------------------------------------------------
@@ -27,28 +29,40 @@ LIBTONC := $(DEVKITPRO)/libtonc
 # the makefile is found
 #
 #---------------------------------------------------------------------------------
-ENGINEDIRS  := source/engine/common          \
-               source/engine/entity          \
-               source/engine/event           \
-               source/engine/game_state      \
-               source/engine/graphic         \
-               source/engine/image           \
-               source/engine/input           \
-               source/engine/math            \
-               source/engine/memory          \
-               source/engine/queue           \
-               source/platform               \
-               source/platform/gba           \
-               source/platform/gba/graphic   \
+ENGINEDIRS  := source/engine/common                     \
+               source/engine/entity                     \
+               source/engine/event                      \
+               source/engine/game_state                 \
+               source/engine/game_state/levels          \
+               source/engine/game_state/playing         \
+               source/engine/game_state/still_image     \
+               source/engine/audio                      \
+               source/engine/graphic                    \
+               source/engine/image                      \
+               source/engine/input                      \
+               source/engine/math                       \
+               source/engine/memory                     \
+               source/engine/physics/collider           \
+               source/engine/physics/rigidbody          \
+               source/engine/queue                      \
+               source/engine/random                     \
+               source/engine/text                       \
+               source/engine/timer                      \
+               source/platform                          \
+               source/platform/gba                      \
+               source/platform/gba/audio                \
+               source/platform/gba/graphic              \
+               source/platform/gba/graphic/image        \
+               source/platform/gba/graphic/sprite       \
                source
+
 TARGET		:= $(notdir $(CURDIR))
-GAMEDIRS    := games/breakout games/breakout/entity
+
 BUILD		:= build
 SOURCES		:= $(ENGINEDIRS) $(GAMEDIRS)
 INCLUDES	:= $(ENGINEDIRS) $(GAMEDIRS)
 DATA		:=
 MUSIC		:=
-GRAPHICS	:= graphics
 
 #---------------------------------------------------------------------------------
 # options for code generation
@@ -60,9 +74,15 @@ CFLAGS	:=	-g -Wall -O2\
 		$(ARCH)
 
 CFLAGS	+=	$(INCLUDE)
-CFLAGS += -DBL_PLATFORM_GBA
 
-CFLAGS += -DBL_ASSETS_FILE='"breakout.h"'
+# TODO: move this to the game config file somehow
+CFLAGS += -DBL_ASSETS_FILE='"pong.h"'
+
+CFLAGS += -DBL_PLATFORM_HEADER_FILE='"bl_gba.h"'
+
+CFLAGS += -DBL_CUSTOM_EVENTS_INCLUDE_FILE='"bl_custom_events.h"'
+
+CFLAGS += -DBL_PLATFORM_GBA
 
 CXXFLAGS	:=	$(CFLAGS) -fno-rtti -fno-exceptions
 
@@ -152,8 +172,6 @@ clean:
 	@echo clean ...
 	@rm -fr $(BUILD) $(TARGET).elf $(TARGET).gba
 
-
-#---------------------------------------------------------------------------------
 else
 
 #---------------------------------------------------------------------------------
