@@ -167,8 +167,8 @@ typedef bl_s32 bl_fixed;
 /**
  * @brief Multiply two fixed point values
  *
- * @param a: first value to multiply
- * @param b: second value to multiply
+ * @param[in] a: first value to multiply
+ * @param[in] b: second value to multiply
  * @return a*b in fixed point
  */
 static inline bl_fixed bl_fixed_mul(bl_fixed a, bl_fixed b) {
@@ -178,8 +178,8 @@ static inline bl_fixed bl_fixed_mul(bl_fixed a, bl_fixed b) {
 /**
  * @brief Multiply two fixed point values
  *
- * @param a: numerator
- * @param b: denominator
+ * @param[in] a: numerator
+ * @param[in] b: denominator
  * @return a/b in fixed point
  */
 static inline bl_fixed bl_fixed_div(bl_fixed a, bl_fixed b) {
