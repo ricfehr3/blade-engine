@@ -13,6 +13,8 @@ Currently, there are _just enough_ features for me to consider this a true game 
 - [ ] Full documentation with doxygen. Currently there's no much substance to the generated docs.
 - [ ] Animation controller
 - [ ] World collision (side scroller stuff)
+- [ ] Combined sprites
+- [ ] Implementation of alternate graphics modes, currently only does mode 0 on GBA
 - [ ] more to add when I have time...
 
 ---
