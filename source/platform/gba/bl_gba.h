@@ -1,6 +1,6 @@
 /**
  * @file bl_gba.h
- * @bried This file contains the GBA platform layer definitions and wrappers
+ * @brief This file contains the GBA platform layer definitions and wrappers
  */
 
 #ifndef _BL_GBA_H_
