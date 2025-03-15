@@ -163,6 +163,9 @@ static inline bl_s32 bl_key_tri_fire(void) {
 #endif
 }
 
+/**
+ * @brief Poll input to get current input state
+ */
 void bl_poll_input(void);
 
 #endif // _BL_INPUT_H_

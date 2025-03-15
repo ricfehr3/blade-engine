@@ -12,7 +12,11 @@
 #include "bl_common.h"
 #include "bl_math.h"
 
-// forward declarations
+/**
+ * Enumeration of enums to image types. This enum is meant to be overrided per game.
+ * The offset of the enum determines the image and the platform layer will handle the
+ * actual data
+ */
 typedef enum bl_ImageType bl_ImageType;
 typedef struct bl_Image bl_Image;
 
@@ -37,14 +41,14 @@ void bl_image_init(void);
 
 /**
  * @brief Create an image and get a pointer to the implementation
- * @param[in]: identifier of image in the game specific implementation of @ref bl_ImageType
+ * @param[in] identifier: Identifier of image in the game specific implementation of @ref bl_ImageType
  * @return: A valid pointer if memory is available. BL_NULL otherwise.
  */
 bl_Image* bl_image_create(bl_ImageType identifier);
 
 /**
  * @brief Destroy an image, fucking demolish it.
- * @param[in]: Valid pointer to the image to be destroyed.
+ * @param[in] p_image: Valid pointer to the image to be destroyed.
  */
 void bl_image_destroy(bl_Image *p_image);
 

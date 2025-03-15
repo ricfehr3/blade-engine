@@ -16,7 +16,7 @@
 /**
  * @def BL_ENQUEUE(p_queue, entry, type)
  * @brief Convenience macro to enqueue an item into a queue. This internally
- * only calls bl_enqueue_##type(...) but I think it looks better
+ * only calls bl_enqueue_\#\#type(...) but I think it looks better
  * @param[in] p_queue: Pointer to a non-NULL bl_Queue.
  * @param[in] entry: The item to be queued
  * @param[in] type: type, int, float, my_struct, whatev

@@ -104,7 +104,7 @@ void bl_unload_entities(void);
 /**
  * @brief Load entity into current scene.
  *
- * @param[in] p_entity_callback_info: Pointer to struct with function pointers to
+ * @param[in] entity_callback_info: Pointer to struct with function pointers to
  * the entities callback.
  * @returns bl_true if successful, false otherwise
  */
@@ -119,8 +119,8 @@ void bl_entity_update(void);
 // a pointer is rather ugly. It will get the job done tho
 /**
  * @brief Get current array of loaded entities
- * @param[in]: p_len, a valid pointer to a bl_u32, will be overriden with correct
- * informatio
+ * @param[in] p_len: a valid pointer to a bl_u32, will be overriden with correct
+ * information
  */
 bl_Entity* bl_get_entity_array(bl_u32* p_len);
 

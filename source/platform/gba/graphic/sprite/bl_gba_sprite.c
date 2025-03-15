@@ -2,12 +2,12 @@
 #include "bl_gba.h"
 #include "bl_gba_image.h"
 
-static void _load_sprite(bl_SpritePtr p_sprite);
+static void _load_sprite(bl_Sprite* p_sprite);
 static void _register_object_graphic_attribute(bl_ObjectGraphicAttribute* p_attr);
 
-static void _gba_sprite_render(bl_SpritePtr p_sprite);
-static void _gba_sprite_update(bl_SpritePtr p_sprite);
-static void _gba_sprite_set_position(bl_SpritePtr p_sprite, bl_Vec2D position);
+static void _gba_sprite_render(bl_Sprite* p_sprite);
+static void _gba_sprite_update(bl_Sprite* p_sprite);
+static void _gba_sprite_set_position(bl_Sprite* p_sprite, bl_Vec2D position);
 
 typedef struct {
     bl_Sprite sprite;
@@ -61,7 +61,7 @@ void bl_gba_sprite_destroy(bl_Sprite* p_sprite) {
     }
 }
 
-static void _load_sprite(bl_SpritePtr p_sprite) {
+static void _load_sprite(bl_Sprite* p_sprite) {
     *(OBJ_ATTR**)p_sprite->p_platform_data = &_obj_buffer[_obj_offset];
     bl_GbaImageData* p_data = p_sprite->p_image->p_platform_data;
 
@@ -84,7 +84,7 @@ static void _register_object_graphic_attribute(bl_ObjectGraphicAttribute* p_attr
     p_attr->registered = true;
 }
 
-static void _gba_sprite_render(bl_SpritePtr p_sprite) {
+static void _gba_sprite_render(bl_Sprite* p_sprite) {
     bl_ObjectGraphicAttribute* p_graphic_attr = &(((bl_GbaImageData*)(p_sprite->p_image->p_platform_data))->graphic_attr);
     if(!p_graphic_attr->registered) {
         _register_object_graphic_attribute(p_graphic_attr);
@@ -92,9 +92,9 @@ static void _gba_sprite_render(bl_SpritePtr p_sprite) {
     _load_sprite(p_sprite);
 }
 
-static void _gba_sprite_update(bl_SpritePtr p_sprite) {}
+static void _gba_sprite_update(bl_Sprite* p_sprite) {}
 
-static void _gba_sprite_set_position(bl_SpritePtr p_sprite, bl_Vec2D position) {
+static void _gba_sprite_set_position(bl_Sprite* p_sprite, bl_Vec2D position) {
     obj_set_pos(*(OBJ_ATTR**)p_sprite->p_platform_data, position.x, position.y);
 }
 
