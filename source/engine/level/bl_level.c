@@ -19,7 +19,7 @@ void bl_register_level_callback(const bl_LevelCallbacksInfo callbacks) {
     _callbacks[_registered_levels++] = callbacks;
 }
 
-bl_level bl_level_get(void) {
+bl_level bl_current_level_get(void) {
     return _current_level;
 }
 

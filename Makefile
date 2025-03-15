@@ -29,25 +29,25 @@ LIBTONC := $(DEVKITPRO)/libtonc
 # the makefile is found
 #
 #---------------------------------------------------------------------------------
-ENGINEDIRS  := source/engine/common                     \
+ENGINEDIRS  := source/engine/audio                      \
                source/engine/entity                     \
                source/engine/event                      \
                source/engine/game_state                 \
-               source/engine/game_state/levels          \
                source/engine/game_state/playing         \
                source/engine/game_state/still_image     \
-               source/engine/audio                      \
-               source/engine/graphic                    \
-               source/engine/image                      \
+               source/engine/graphic/image              \
+               source/engine/graphic/sprite             \
                source/engine/input                      \
+               source/engine/level                      \
                source/engine/math                       \
                source/engine/memory                     \
                source/engine/physics/collider           \
                source/engine/physics/rigidbody          \
-               source/engine/queue                      \
-               source/engine/random                     \
+               source/engine/utility/common             \
+               source/engine/utility/queue              \
+               source/engine/utility/random             \
+               source/engine/utility/timer              \
                source/engine/text                       \
-               source/engine/timer                      \
                source/platform                          \
                source/platform/gba                      \
                source/platform/gba/audio                \

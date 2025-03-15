@@ -42,17 +42,36 @@ This will generate a couple files, `blade-engine.elf` and `blade-engine.gba` (if
 
 ## Subsystems
 
-todo
+The blade game engine is separated into multiple subsystems. Most of them are interfaces to implementations at the platform layer.
 
-### Audio
-### Entity
-### Event
-### Game States
-### Graphics
-### Input
-### Math
-### Memory
-### Physics
-### Random
-### Text
-### Timer
+### General 
+
+[Audio](@ref bl_audio.h): Audio player for songs and sound effects 
+
+[Entity](@ref bl_entity.h): Entity system, players, enemies, coins, or anything that interacts with other entities.
+
+[Event](@ref bl_event.h): Event system for "inter-subsystem" communication. 
+
+[Game State](@ref bl_game_state.h): Game State system to define behavior during states such as "paused", "playing", "loading", etc. 
+
+[Input](@ref bl_input.h): Input system for reading player input and storing an input state per frame.
+
+[Level](@ref bl_level.h): Level System, each level holds entities to interact with eachother per level.
+
+[Math](@ref bl_math.h): Math functions and constants.
+
+[Memory](@ref bl_memory.h): Memory interface. 
+
+[Text](@ref bl_text.h): On screen text interface.
+
+---
+
+### Additional Sub-Systems
+
+Additional Details for the following systems here:
+
+[__Graphics__](@ref Graphics.md)
+
+[__Physics__](@ref Physics.md)
+
+[__Utility__](@ref Utility.md)

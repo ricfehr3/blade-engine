@@ -10,15 +10,32 @@
 
 #include "bl_common.h"
 
+/**
+ * @brief  Basic vector type. Usable as integer or fixed point
+ *
+ * TODO: Maybe also provide and explicit typedef to "bl_Vec2DFixed" or something
+ * just so it's easier to know what format it should be in. Also, vector math functions
+ */
 BL_STRUCT {
     bl_s32 x,y;
 } bl_Vec2D;
 
+/**
+ * @brief Create a vector with x = 0, y = 0
+ *
+ * @return Newly constructed vector
+ */
 static inline bl_Vec2D bl_vec2d_zero(void) {
     bl_Vec2D vec = { .x = 0, .y = 0 };
     return vec;
 }
 
+/**
+ * @brief Convert an integer vector to a fixed point vector
+ *
+ * @param[in] vec: Integer vector
+ * @return Integer value vector from fixed point vector
+ */
 static inline bl_Vec2D bl_vec2d_fixed_to_int(bl_Vec2D vec) {
     bl_Vec2D int_vec = {
         .x = BL_FIXED_TO_INT(vec.x),
@@ -27,18 +44,37 @@ static inline bl_Vec2D bl_vec2d_fixed_to_int(bl_Vec2D vec) {
     return int_vec;
 }
 
+/**
+ * @brief Convert an integer vector to a fixed point vector
+ *
+ * @param[in] x: Integer/Fixed Point "x" value
+ * @param[in] y: Integer/Fixed Point "y" value
+ * @return Integer value vector from fixed point vector
+ */
 static inline bl_Vec2D bl_vec2d_create(bl_s32 x, bl_s32 y) {
     bl_Vec2D vec = { .x = x, .y = y };
     return vec;
 }
 
+/**
+ * @brief Get absolute value. Compatible with integer and fixed point
+ *
+ * @param[in] value: Value to get absolute value of
+ * @return Absolute value of input value
+ */
 static inline bl_s32 bl_abs(bl_s32 value) {
     bl_s32 mask = value >> (sizeof(bl_s32) * 8 - 1); // Shift sign bit to all bits
     return (value + mask) ^ mask;
 }
 
-static inline bl_s32 bl_sign(bl_s32 x) {
-    return (x >> (sizeof(bl_s32) * 8 - 1)) | !!x;
+/**
+ * @brief Get sign +/- of value
+ *
+ * @param[in] value: Value to get sign +/- of
+ * @return -1 or 1 depending on sign +/- of input value
+ */
+static inline bl_s32 bl_sign(bl_s32 value) {
+    return (value >> (sizeof(bl_s32) * 8 - 1)) | !!value;
 }
 
 // Platform specific functons here. Can't Sqrt without help.

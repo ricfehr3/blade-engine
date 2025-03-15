@@ -90,7 +90,7 @@ bl_AudioPlayer* bl_audio_player_create(void);
  * Destroy an audio player. Used to implement the first class ADT pattern. Implemented
  * in platform layer.
  *
- * @param Valid pointer to an audio player.
+ * @param p_audio_player: Valid pointer to an audio player.
  */
 void bl_audio_player_destroy(bl_AudioPlayer* p_audio_player);
 

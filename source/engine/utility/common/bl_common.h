@@ -38,8 +38,6 @@
  *
  * @ref BL_ALIGN \n
  * @ref BL_ALIGNMENT_SIZE \n
- *
- * @note Optional macros are described in @ref optional_macros.h
  */
 
 #ifndef _BL_COMMON_H_
