@@ -48,12 +48,14 @@ ENGINEDIRS  := source/engine/audio                      \
                source/engine/utility/random             \
                source/engine/utility/timer              \
                source/engine/text                       \
+               source/engine/video                      \
                source/platform                          \
                source/platform/gba                      \
                source/platform/gba/audio                \
                source/platform/gba/graphic              \
                source/platform/gba/graphic/image        \
                source/platform/gba/graphic/sprite       \
+               source/platform/gba/video                \
                source
 
 TARGET		:= $(notdir $(CURDIR))

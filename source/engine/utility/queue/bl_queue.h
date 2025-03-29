@@ -75,7 +75,7 @@
     type *p_entries; /** Allocated array of subtype, e.g. int myarr[32]. */    \
     bl_s32 head;     /** Index location of the queue's head */                 \
     bl_s32 tail;     /** Index location of the queue's tail */                 \
-    bl_u32 len;      /** @param[in] bl_s32 len: length of p_entries array */   \
+    bl_u32 len;      /** @param[in] bl_u32 len: length of p_entries array */   \
   } bl_Queue_##type;                                                           \
                                                                                \
   static inline bl_bool bl_queue_##type_is_full(bl_Queue_##type *p_queue) {    \
@@ -104,7 +104,7 @@
     return bl_true;                                                            \
   }                                                                            \
                                                                                \
-  static inline bl_bool bl_queue_##type_peek(bl_Queue_##type *p_queue,               \
+  static inline bl_bool bl_queue_##type_peek(bl_Queue_##type *p_queue,         \
                                        type *p_entry) {                        \
     if (bl_queue_##type_is_empty(p_queue)) {                                   \
       return bl_false;                                                         \
@@ -120,9 +120,9 @@
  * @param[in] type: type, int, float, my_struct, whatev
  */
 #define BL_MAKE_TYPED_QUEUE(name, length, type)                                \
-  static type _##name_array[length] = {0};                                     \
+  static type _##name##_array[length] = {0};                                   \
   static bl_Queue_##type name = {                                              \
-      .p_entries = _##name_array,                                              \
+      .p_entries = _##name##_array,                                            \
       .head = 0,                                                               \
       .tail = 0,                                                               \
       .len = length,                                                           \
@@ -135,5 +135,21 @@
  * @param[in] type: type, int, float, my_struct, whatev
  */
 #define BL_QUEUE_TYPE(type)                                \
+
+/**
+ * @def BL_QUEUE_HAS_DATA(queue)
+ * @brief Check if data is available for a queue
+ * @param[in] A bl_Queue to check if data is available
+ */
+#define BL_QUEUE_HAS_DATA(queue) queue.tail != queue.head
+
+/**
+ * @def BL_QUEUE_RESET(queue)
+ * @brief Reset the queue's head/tail to 0.
+ * @param[in] A bl_Queue to reset
+ */
+#define BL_QUEUE_RESET(queue) queue.tail = 0; queue.head = 0;
+
+#define BL_QUEUE_INCREMENT_TAIL(queue) queue.tail = queue.tail + 1 == queue.len ? 0 : queue.tail + 1;
 
 #endif // _BL_QUEUE_H_

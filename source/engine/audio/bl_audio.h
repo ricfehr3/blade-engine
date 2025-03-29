@@ -14,7 +14,7 @@
 /**
  * Audio data, a u8 fat pointer to have array + length
  */
-typedef bl_U8FatPtr bl_AudioData;
+typedef bl_u8FatPtr bl_AudioData;
 
 typedef struct bl_AudioPlayer bl_AudioPlayer;
 

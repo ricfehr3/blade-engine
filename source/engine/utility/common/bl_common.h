@@ -184,15 +184,27 @@ static inline bl_fixed bl_fixed_div(bl_fixed a, bl_fixed b) {
     return (a * BL_FIXED_SCALE_FACTOR) / b;
 }
 
-/**
- * @brief Pointer with an associated length, coupled in a struct since you need
- * too pass length with a pointer most of the time, anyway.
- */
 typedef struct {
-    /** Pointer to array, casted as bl_u8 */
-    bl_u8* arr;
     /** Length of array */
     bl_u32 len;
-} bl_U8FatPtr;
+    /** Current iterator */
+    bl_u32 itr;
+} bl_FatPtrInfo;
+
+#define BL_MAKE_TYPED_FAT_POINTER(type)                                        \
+    typedef struct {                                                           \
+        type * arr;                                                            \
+        bl_FatPtrInfo info;                                                    \
+    } type##FatPtr;
+
+BL_MAKE_TYPED_FAT_POINTER(bl_u8);
+BL_MAKE_TYPED_FAT_POINTER(bl_u16);
+BL_MAKE_TYPED_FAT_POINTER(bl_u32);
+
+#define BL_ARRAY_AT_ITR(array) array.arr[array.info.itr]
+#define BL_ARRAY_AT_INC_ITR(array) array.arr[array.info.itr++]
+#define BL_ARRAY_REMAINING(array) array.info.len - array.info.itr
+#define BL_ARRAY_INC_ITR(array) array.info.itr++
+#define BL_ARRAY_ADD_ITR(array, val) array.info.itr+=val
 
 #endif // _BL_COMMON_H_

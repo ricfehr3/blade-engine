@@ -16,6 +16,7 @@
 #include "bl_gba_audio.h"
 #include "bl_gba_image.h"
 #include "bl_gba_sprite.h"
+#include "bl_gba_video.h"
 
 #include "bl_common.h"
 
