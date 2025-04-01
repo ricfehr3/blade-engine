@@ -80,9 +80,6 @@ CFLAGS	+=	-g -Wall -O2\
 
 CFLAGS	+=	$(INCLUDE)
 
-# TODO: move this to the game config file somehow
-#CFLAGS += -DBL_ASSETS_FILE='"pong.h"'
-
 CFLAGS += -DBL_PLATFORM_HEADER_FILE='"bl_gba.h"'
 
 CFLAGS += -DBL_CUSTOM_EVENTS_INCLUDE_FILE='"bl_custom_events.h"'
