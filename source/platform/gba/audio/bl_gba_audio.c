@@ -32,7 +32,7 @@ static void _set_song(bl_AudioPlayer* p_audio_player, bl_AudioData audio_data) {
 static void _init_audio(bl_AudioPlayer* p_audio_player) {
     _gba_audio_data.offset = 0;
     _gba_audio_data.data.arr = BL_NULL;
-    _gba_audio_data.data.len = 0;
+    _gba_audio_data.data.info.len = 0;
 
     p_audio_player->p_platform_data = (void*)&_gba_audio_data;
 
@@ -81,7 +81,7 @@ static void _stop_audio(bl_AudioPlayer* p_audio_player) {
 
 static void _song_tracker_isr(void) {
     _gba_audio_data.offset++;
-    if(_gba_audio_data.offset >= _gba_audio_data.data.len) {
+    if(_gba_audio_data.offset >= _gba_audio_data.data.info.len) {
         _gba_audio_data.offset = 0;
         REG_DMA1CNT = 0;
         REG_DMA1CNT =
@@ -102,7 +102,7 @@ static void _play_simple_noise(bl_AudioPlayer* p_audio_player) {
 bl_AudioPlayer* bl_gba_audio_player_create(void) {
     _gba_audio_data.offset = 0;
     _gba_audio_data.data.arr = BL_NULL;
-    _gba_audio_data.data.len = 0;
+    _gba_audio_data.data.info.len = 0;
 
     _audio_player.p_platform_data = (void*)&_gba_audio_data;
 

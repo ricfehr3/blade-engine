@@ -1,6 +1,8 @@
--include config.mk
+BASEDIR := $(realpath $(dir $(lastword $(MAKEFILE_LIST))))
 
--include games/pong/game_config.mk
+-include $(BASEDIR)/config.mk
+
+-include $(BASEDIR)/games/pong/game_config.mk
 
 #---------------------------------------------------------------------------------
 .SUFFIXES:
@@ -71,14 +73,14 @@ MUSIC		:=
 #---------------------------------------------------------------------------------
 ARCH	:=	-mthumb -mthumb-interwork
 
-CFLAGS	:=	-g -Wall -O2\
+CFLAGS	+=	-g -Wall -O2\
 		-mcpu=arm7tdmi -mtune=arm7tdmi\
 		$(ARCH)
 
 CFLAGS	+=	$(INCLUDE)
 
 # TODO: move this to the game config file somehow
-CFLAGS += -DBL_ASSETS_FILE='"pong.h"'
+#CFLAGS += -DBL_ASSETS_FILE='"pong.h"'
 
 CFLAGS += -DBL_PLATFORM_HEADER_FILE='"bl_gba.h"'
 

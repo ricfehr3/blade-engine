@@ -38,7 +38,7 @@ static void _init(void* context) {
 
         bl_AudioData audio_data = {
             .arr = aesthetic_song,
-            .len = aesthetic_song_length,
+            .info.len = aesthetic_song_length,
         };
 
         _p_audio = bl_audio_player_create();
