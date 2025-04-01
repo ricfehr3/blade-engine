@@ -2,7 +2,8 @@ BASEDIR := $(realpath $(dir $(lastword $(MAKEFILE_LIST))))
 
 -include $(BASEDIR)/config.mk
 
--include $(BASEDIR)/games/pong/game_config.mk
+#-include $(BASEDIR)/games/pong/game_config.mk
+-include $(BASEDIR)/games/payton/game_config.mk
 
 #---------------------------------------------------------------------------------
 .SUFFIXES:
