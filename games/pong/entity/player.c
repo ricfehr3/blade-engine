@@ -46,7 +46,7 @@ static void _player_init_callback(bl_Entity* p_entity) {
 }
 
 static void _player_frame_update_callback(bl_Entity* p_entity) {
-    bl_u32 player_speed = 50;
+    bl_u32 player_speed = 5;
 
     bl_s32 move_x = BL_INT_TO_FIXED(bl_key_tri_horz()*player_speed);
 

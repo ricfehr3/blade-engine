@@ -9,6 +9,6 @@
 
 #include "bl_common.h"
 // Sine Lookup Table
-bl_s32 bl_sin_lut(bl_u32 degrees);
-bl_s32 bl_cos_lut(bl_u32 degrees);
+bl_fixed bl_sin_lut(bl_u32 degrees);
+bl_fixed bl_cos_lut(bl_u32 degrees);
 #endif // _BL_SIN_COS_LOOKUP_H_

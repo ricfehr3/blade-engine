@@ -1,6 +1,6 @@
 #include "bl_sin_cos_lookup.h"
 
-const bl_s32 _bl_sin_lut[BL_TABLE_SIZE] = {
+const bl_fixed _bl_sin_lut[BL_TABLE_SIZE] = {
     0, 174, 348, 523, 697, 871, 1045, 1218,
     1391, 1564, 1736, 1908, 2079, 2249, 2419, 2588,
     2756, 2923, 3090, 3255, 3420, 3583, 3746, 3907,
@@ -97,5 +97,5 @@ const bl_s32 _bl_cos_lut[BL_TABLE_SIZE] = {
     9902, 9925, 9945, 9961, 9975, 9986, 9993, 9998,
 };
 
-bl_s32 bl_sin_lut(bl_u32 degrees) { return _bl_sin_lut[degrees % BL_TABLE_SIZE]; }
-bl_s32 bl_cos_lut(bl_u32 degrees) { return _bl_cos_lut[degrees % BL_TABLE_SIZE]; }
+bl_fixed bl_sin_lut(bl_u32 degrees) { return _bl_sin_lut[degrees % BL_TABLE_SIZE]; }
+bl_fixed bl_cos_lut(bl_u32 degrees) { return _bl_cos_lut[degrees % BL_TABLE_SIZE]; }

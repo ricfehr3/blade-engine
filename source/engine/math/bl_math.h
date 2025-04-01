@@ -45,6 +45,20 @@ static inline bl_Vec2D bl_vec2d_fixed_to_int(bl_Vec2D vec) {
 }
 
 /**
+ * @brief Convert an fixed point vector to a integer vector
+ *
+ * @param[in] vec: Integer vector
+ * @return Fixed point vector from integer vector
+ */
+static inline bl_Vec2D bl_vec2d_int_to_fixed(bl_Vec2D vec) {
+    bl_Vec2D fixed_point_vec = {
+        .x = BL_INT_TO_FIXED(vec.x),
+        .y = BL_INT_TO_FIXED(vec.y),
+    };
+    return fixed_point_vec;
+}
+
+/**
  * @brief Convert an integer vector to a fixed point vector
  *
  * @param[in] x: Integer/Fixed Point "x" value

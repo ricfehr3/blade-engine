@@ -35,13 +35,14 @@ static void _move_enemy_event_handler(const bl_Event* p_event) {
     _next_sprite_pos = p_event->param1.vec2d;
 }
 
+// TODO Changing the fixed point resolution made this bad! Still works but isn't fun
 static bl_fixed _enemy_get_force(bl_Entity* p_entity) {
     static bl_s32 prev_pos = ENEMY_START_X;
 
-    static const bl_fixed max_speed = BL_INT_TO_FIXED(100);
+    static const bl_fixed max_speed = BL_INT_TO_FIXED(7);
 
-    static const bl_fixed kp = BL_INT_TO_FIXED(25);
-    static const bl_fixed kd = BL_INT_TO_FIXED(100);
+    static const bl_fixed kp = BL_INT_TO_FIXED(1);
+    static const bl_fixed kd = BL_INT_TO_FIXED(2);
 
     bl_fixed deriv = p_entity->pos.x - prev_pos;
     bl_fixed prop = _next_sprite_pos.x - p_entity->pos.x -
