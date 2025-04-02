@@ -14,8 +14,6 @@ static bl_Sprite* p_sprite_button;
 static void _button_init_callback(bl_Entity* p_entity);
 static void _button_frame_update_callback(bl_Entity* p_entity);
 
-static bl_u32 _angle = 0;
-
 static void _button_init_callback(bl_Entity* p_entity) {
     p_entity->visible = bl_true;
 
@@ -26,7 +24,15 @@ static void _button_init_callback(bl_Entity* p_entity) {
 }
 
 static void _button_frame_update_callback(bl_Entity* p_entity) {
-    p_entity->pos.y = bl_sin_lut(_angle++) >> 2;
+    static bl_fixed angle = 0;
+
+    const bl_u32 speed = BL_FIXED_SCALE_FACTOR * 2;
+    const bl_u32 distance_px = 10;
+
+    p_entity->pos.y = PLAY_BUTTON_Y + bl_sin_lut(BL_FIXED_TO_INT(speed * angle)) * distance_px;
+
+    angle++;
+
     p_sprite_button->set_position(p_sprite_button, bl_vec2d_fixed_to_int(p_entity->pos));
 }
 

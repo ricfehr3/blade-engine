@@ -3,9 +3,12 @@
 
 #include "play_button.h"
 
+#include "freak.h"
+
 #define BL_SPRITE_IMAGE_LIST     \
     X(PLAY_BUTTON, play_button)
 
-#define BL_MAPPED_IMAGE_LIST
+#define BL_MAPPED_IMAGE_LIST     \
+    X(FREAK, freak)              \
 
 #endif // _PAYTON_H_

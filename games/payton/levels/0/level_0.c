@@ -7,13 +7,22 @@
 #include "button.h"
 
 #include "bl_text.h"
+#include "bl_image.h"
 
-static bl_bool _init_once = bl_false;
+#include "freak.h"
 
 static void _init(void* context) {
-    if(!_init_once) {
-        bl_text_init();
-        bl_printf("#{P:4,64}Payton Talbot Is Stinky");
+    static bl_Image* p_bg_image = BL_NULL;
+    static bl_bool init_once = bl_false;
+
+    if(!init_once) {
+        //bl_text_init();
+        //bl_printf("#{P:4,64}Payton Talbot Is Stinky");
+
+        p_bg_image = bl_image_create(BL_IMAGE_FREAK);
+        p_bg_image->bg_load(p_bg_image);
+
+        init_once = bl_true;
     }
 
     bl_load_entity(get_button_entity_callbacks());

@@ -150,7 +150,6 @@ typedef bl_s32 bl_fixed;
 /**
  * Scaling factor for fixed point. Basically theres this many values between 0.0 and 1.0
  */
-//#define BL_FIXED_SCALE_FACTOR 1024
 #define BL_FIXED_SCALE_FACTOR 10000
 
 /**
