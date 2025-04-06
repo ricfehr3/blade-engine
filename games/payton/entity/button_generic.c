@@ -1,0 +1,45 @@
+#include "button_generic.h"
+#include "bl_image.h"
+#include "bl_sin_cos_lookup.h"
+
+static bl_fixed _calculate_y_offset(ButtonMovementInfo* p_move_info);
+
+GenericButtonInfo button_generic_init(bl_Entity* p_entity, bl_Vec2D origin, bl_ImageType image_type) {
+    GenericButtonInfo info;
+    ButtonMovementInfo move_info;
+
+    move_info.sine_angle = 0;
+    move_info.speed = BL_FIXED_SCALE_FACTOR * 2;
+    move_info.distance_px = 10;
+
+    info.p_entity = p_entity;
+    info.origin = origin;
+    info.image_type = image_type;
+    info.move_info = move_info;
+
+    info.p_entity->visible = bl_true;
+
+    info.p_entity->pos = info.origin;
+
+    info.p_sprite =
+        bl_sprite_create(
+            bl_vec2d_fixed_to_int(info.p_entity->pos),
+            info.image_type);
+
+    info.p_sprite->render(info.p_sprite);
+
+    return info;
+}
+
+void button_generic_frame_update(GenericButtonInfo* p_info) {
+    bl_fixed offset_y = _calculate_y_offset(&p_info->move_info);
+    p_info->p_entity->pos.y = p_info->origin.y + offset_y;
+
+    p_info->p_sprite->set_position(p_info->p_sprite, bl_vec2d_fixed_to_int(p_info->p_entity->pos));
+}
+
+static bl_fixed _calculate_y_offset(ButtonMovementInfo* p_move_info) {
+    return
+        bl_sin_lut(BL_FIXED_TO_INT(p_move_info->speed * p_move_info->sine_angle++))
+            * p_move_info->distance_px;
+}

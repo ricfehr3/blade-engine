@@ -4,7 +4,7 @@
 
 #include "level_0.h"
 
-#include "button.h"
+#include "play_button.h"
 
 #include "bl_text.h"
 #include "bl_image.h"
@@ -25,7 +25,7 @@ static void _init(void* context) {
         init_once = bl_true;
     }
 
-    bl_load_entity(get_button_entity_callbacks());
+    bl_load_entity(get_play_button_entity_callbacks());
 }
 
 const bl_LevelCallbacksInfo get_payton_level_0_callbacks_info(void) {
