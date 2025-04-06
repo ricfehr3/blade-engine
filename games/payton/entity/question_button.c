@@ -1,0 +1,32 @@
+#include "question_button.h"
+#include "bl_common.h"
+#include "button_generic.h"
+
+#define QUESTION_BUTTON_X BL_INT_TO_FIXED(5)
+#define QUESTION_BUTTON_Y BL_INT_TO_FIXED(100)
+
+static GenericButtonInfo _question_button_info;
+static const bl_fixed _question_button_speed = BL_FIXED_SCALE_FACTOR * 3;
+static const bl_u32 _question_button_distance_px = 10;
+
+static void _question_button_init_callback(bl_Entity* p_entity);
+static void _question_button_frame_update_callback(bl_Entity* p_entity);
+
+static void _question_button_init_callback(bl_Entity* p_entity) {
+    bl_Vec2D button_origin = bl_vec2d_create(QUESTION_BUTTON_X, QUESTION_BUTTON_Y);
+    _question_button_info = button_generic_init(p_entity, button_origin, BL_IMAGE_QUESTION_BUTTON, _question_button_speed, _question_button_distance_px);
+}
+
+static void _question_button_frame_update_callback(bl_Entity* p_entity) {
+    button_generic_frame_update(&_question_button_info);
+}
+
+static bl_EntityCallbackInfo _question_button_callback_info = {
+    .init_cb = _question_button_init_callback,
+    .frame_update_cb = _question_button_frame_update_callback,
+    .destroy_cb = BL_NULL,
+};
+
+bl_EntityCallbackInfo get_question_button_entity_callbacks(void) {
+    return _question_button_callback_info;
+}

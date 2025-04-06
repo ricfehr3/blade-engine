@@ -4,13 +4,13 @@
 
 static bl_fixed _calculate_y_offset(ButtonMovementInfo* p_move_info);
 
-GenericButtonInfo button_generic_init(bl_Entity* p_entity, bl_Vec2D origin, bl_ImageType image_type) {
+GenericButtonInfo button_generic_init(bl_Entity* p_entity, bl_Vec2D origin, bl_ImageType image_type, bl_fixed speed, bl_u32 distance_px) {
     GenericButtonInfo info;
     ButtonMovementInfo move_info;
 
     move_info.sine_angle = 0;
-    move_info.speed = BL_FIXED_SCALE_FACTOR * 2;
-    move_info.distance_px = 10;
+    move_info.speed = speed;
+    move_info.distance_px = distance_px;
 
     info.p_entity = p_entity;
     info.origin = origin;
