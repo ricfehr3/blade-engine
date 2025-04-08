@@ -22,7 +22,7 @@ static void _init(void* context) {
         //bl_printf("#{P:4,64}Payton Talbot Is Stinky");
 
         p_bg_image = bl_image_create(BL_IMAGE_FREAK);
-        p_bg_image->bg_load(p_bg_image);
+        p_bg_image->img_load(p_bg_image);
 
         init_once = bl_true;
     }

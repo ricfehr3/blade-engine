@@ -42,15 +42,19 @@ typedef struct {
     u32 bg_size;
 } bl_GbaBackgroundRenderData;
 
-typedef struct {
+BL_STRUCT bl_GbaPaletteData {
+    u32 palette_len;
+    const u16* palette;
+} bl_GbaPaletteData;
+
+BL_STRUCT bl_GbaImageData {
     const bl_ImageType type;
 
     u32 tiles_len;
     const u32* tiles;
     u32 map_len;
     const u16* map;
-    u32 palette_len;
-    const u16* palette;
+    bl_GbaPaletteData palette_data;
 
     bl_ObjectGraphicAttribute graphic_attr;
     //bl_GBABackgroundRenderData bg_data;

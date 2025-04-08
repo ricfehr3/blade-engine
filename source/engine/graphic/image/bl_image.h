@@ -24,14 +24,16 @@ typedef struct bl_Image bl_Image;
  * @brief Blade Image Type. Provides an interface for images with an opaque pointer
  * for platform specific data
  */
-typedef struct bl_Image {
+BL_STRUCT bl_Image {
     /** Pointer to platform specific data (opaque for developers) */
     void* p_platform_data;
 
+    /** Function pointer for swapping palettes. Overridden at platform level*/
+    void (*img_pal_load)(bl_Image *p_image, void* p_palette);
     /** Function pointer for loading an image. Overridden at platform level*/
-    void (*bg_load)(bl_Image *p_image);
+    void (*img_load)(bl_Image *p_image);
     /** Function pointer for unloading an image. Overridden at platform level*/
-    void (*bg_unload)(bl_Image *p_image);
+    void (*img_unload)(bl_Image *p_image);
 } bl_Image;
 
 /**

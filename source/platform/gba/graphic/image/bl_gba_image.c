@@ -1,8 +1,9 @@
 #include "bl_gba_image.h"
 #include "bl_gba.h"
 
-static void _gba_bg_image_load(bl_Image* p_image);
-static void _gba_bg_image_unload(bl_Image* p_image);
+static void _gba_palette_load(bl_Image* p_image, void* p_palette);
+static void _gba_image_load(bl_Image* p_image);
+static void _gba_image_unload(bl_Image* p_image);
 
 static bl_GbaImageData _gba_images[BL_IMAGE_TYPES_MAX] = {
     #ifdef BL_MAPPED_IMAGE_LIST
@@ -14,8 +15,10 @@ static bl_GbaImageData _gba_images[BL_IMAGE_TYPES_MAX] = {
                 },                                        \
                 .tiles_len = name##TilesLen,              \
                 .tiles = name##Tiles,                     \
-                .palette_len = name##PalLen,              \
-                .palette = name##Pal,                     \
+                .palette_data = {                         \
+                    .palette = name##Pal,                 \
+                    .palette_len = name##PalLen,          \
+                },                                        \
                 .map_len = name##MapLen,                  \
                 .map = name##Map,                         \
             },
@@ -33,8 +36,10 @@ static bl_GbaImageData _gba_images[BL_IMAGE_TYPES_MAX] = {
                 },                                        \
                 .tiles_len = name##TilesLen,              \
                 .tiles = name##Tiles,                     \
-                .palette_len = name##PalLen,              \
-                .palette = name##Pal,                     \
+                .palette_data = {                         \
+                    .palette = name##Pal,                 \
+                    .palette_len = name##PalLen,          \
+                },                                        \
                 .map_len = 0,                             \
                 .map = BL_NULL,                           \
             },
@@ -69,13 +74,15 @@ bl_Image* bl_gba_image_create(bl_ImageType type) {
     for (int i = 0; i < MAX_IMAGES; i++) {
         if (!_gba_image_pool[i].in_use) {
             _gba_image_pool[i].image.p_platform_data = &_gba_images[type];
-            _gba_image_pool[i].image.bg_load = _gba_bg_image_load;
-            _gba_image_pool[i].image.bg_unload = _gba_bg_image_unload;
+            _gba_image_pool[i].image.img_pal_load = _gba_palette_load;
+            _gba_image_pool[i].image.img_load = _gba_image_load;
+            _gba_image_pool[i].image.img_unload = _gba_image_unload;
             _gba_image_pool[i].in_use = bl_true;
 
             return &_gba_image_pool[i].image;
         }
     }
+
     return BL_NULL;
 }
 
@@ -88,15 +95,22 @@ void bl_gba_image_destroy(bl_Image* p_image) {
     }
 }
 
-static void _gba_bg_image_load(bl_Image* p_image) {
+static void _gba_palette_load(bl_Image* p_image, void* p_palette) {
+    bl_GbaImageData* p_image_data = p_image->p_platform_data;
+    bl_GbaPaletteData* p_pal_data = &p_image_data->palette_data;
+    p_image_data->palette_data = *p_pal_data;
+    memcpy16(pal_bg_bank, p_pal_data->palette, p_pal_data->palette_len / sizeof(u16));
+}
+
+static void _gba_image_load(bl_Image* p_image) {
     bl_GbaImageData* p_data = p_image->p_platform_data;
-    memcpy16(pal_bg_bank, p_data->palette, p_data->palette_len / sizeof(u16));
+    p_image->img_pal_load(p_image, &p_data->palette_data);
     memcpy32(&tile_mem[0][0], p_data->tiles, p_data->tiles_len / sizeof(u32));
     memcpy32(&se_mem[31][0], p_data->map, p_data->map_len / sizeof(u32));
     REG_BG0CNT = BG_CBB(0) | BG_SBB(31) | BG_4BPP | BG_REG_64x64 | BG_PRIO(3);
 }
 
 // No real way to unload it since it's all static. Instead just destroy it.
-static void _gba_bg_image_unload(bl_Image* p_image) {
+static void _gba_image_unload(bl_Image* p_image) {
     bl_gba_image_destroy(p_image);
 }
