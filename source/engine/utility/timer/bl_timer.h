@@ -29,6 +29,8 @@ typedef void (*bl_TimerCallback)(void* p_context);
 BL_STRUCT {
     /** Timer interval in frames 1/60s */
     bl_u32 interval_frames;
+    /** Initial timer interval in frames 1/60s */
+    bl_u32 init_interval_frames;
     /** Function to call when timer expires */
     bl_TimerCallback callback;
     /** Context to pass to the callback */
@@ -61,6 +63,12 @@ void bl_frame_timer_delete(bl_FrameTimer* p_timer);
  * @param[in] p_timer: Pointer to frame timer to start
  */
 void bl_frame_timer_start(bl_FrameTimer* p_timer);
+
+/**
+ * @brief Restart a frame timer.
+ * @param[in] p_timer: Pointer to frame timer to start
+ */
+void bl_frame_timer_restart(bl_FrameTimer* p_timer);
 
 /**
  * @brief Stop a frame timer.

@@ -16,10 +16,11 @@ void bl_platform_init() {
 }
 
 void bl_gba_text_init(void) {
-    REG_DISPCNT |= DCNT_BG1;
+    // TODO: make this work with new bg 0- 4 image thing youve got going on, maybe just reserve one bg for text or use obj?
+    REG_DISPCNT |= DCNT_BG2;
 
-	tte_init_chr4c(1, 			// BG 1
-		BG_CBB(1)|BG_SBB(30),	// Charblock 1; screenblock 30
+	tte_init_chr4c(2, 			// BG 1
+		BG_CBB(2)|BG_SBB(29),	// Charblock 1; screenblock 30
 		0xF000,				// Screen-entry offset
 		bytes2word(1,2,0,0),	// Color attributes.
 		CLR_YELLOW,    	    // Yellow text

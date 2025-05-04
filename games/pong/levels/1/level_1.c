@@ -22,7 +22,7 @@ static void _timer_callback(void* p_context) {
 
 static void _init(void* context) {
     _p_image = bl_image_create(BL_IMAGE_CHRIS);
-    _p_image->bg_load(_p_image);
+    _p_image->img_load(_p_image);
     bl_erase_screen();
     if(get_pong_game_state()->win) {
         bl_printf("#{P:48,48}you win");
@@ -37,7 +37,7 @@ static void _init(void* context) {
 static void _update(void* context) {}
 
 static void _level_exit(void* context) {
-    _p_image->bg_unload(_p_image);
+    _p_image->img_unload(_p_image);
     tte_erase_screen();
 }
 

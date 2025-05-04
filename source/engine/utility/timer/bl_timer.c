@@ -19,6 +19,7 @@ bl_FrameTimer* bl_frame_timer_get(
         if(!_frame_timers[i].in_use) {
             bl_FrameTimer* p_timer = &_frame_timers[i].timer;
             p_timer->interval_frames = interval_frames;
+            p_timer->init_interval_frames = interval_frames;
             p_timer->callback = callback;
             p_timer->p_context = p_context;
             p_timer->is_running = bl_false;
@@ -40,6 +41,11 @@ void bl_frame_timer_delete(bl_FrameTimer* p_timer) {
 
 void bl_frame_timer_start(bl_FrameTimer* p_timer) {
     p_timer->is_running = bl_true;
+}
+
+void bl_frame_timer_restart(bl_FrameTimer* p_timer) {
+    p_timer->is_running = bl_true;
+    p_timer->interval_frames = p_timer->init_interval_frames;
 }
 
 void bl_frame_timer_stop(bl_FrameTimer* p_timer) {
