@@ -77,6 +77,7 @@ static void _play_audio(bl_AudioPlayer* p_audio_player) {
 
 static void _stop_audio(bl_AudioPlayer* p_audio_player) {
     REG_DMA1CNT = 0;
+	irq_disable(II_TIMER0);
 }
 
 static void _song_tracker_isr(void) {

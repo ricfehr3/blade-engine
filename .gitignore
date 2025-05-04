@@ -13,3 +13,20 @@ docs/
 *.s
 
 *.gdb_history
+
+*.zip
+*.tar.gz
+*.eld
+*.mp3
+
+tools/scripts/gallery/extract/
+tools/scripts/gallery/output/
+
+*.png
+*.jpg
+*.JPG
+
+sound_*.h
+*.raw
+tools/text-to-image/__pycache__/
+image_assets.h

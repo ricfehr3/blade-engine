@@ -15,7 +15,7 @@ typedef struct {
 
 typedef enum bl_ImageType {
     #ifdef BL_MAPPED_IMAGE_LIST
-    #define X(id, name) BL_IMAGE_##id ,
+    #define X(id, name, bpp_res) BL_IMAGE_##id ,
     BL_MAPPED_IMAGE_LIST
     #undef X
     #else
@@ -47,14 +47,28 @@ BL_STRUCT bl_GbaPaletteData {
     const u16* palette;
 } bl_GbaPaletteData;
 
+typedef enum {
+    BL_GBA_IMAGE_4_BPP,
+    BL_GBA_IMAGE_8_BPP,
+} bl_GbaImageBPP;
+
+typedef enum {
+    BL_GBA_IMAGE_BG_0,
+    BL_GBA_IMAGE_BG_1,
+    BL_GBA_IMAGE_BG_2,
+    BL_GBA_IMAGE_BG_3,
+} bl_GbaImageBG;
+
 BL_STRUCT bl_GbaImageData {
     const bl_ImageType type;
 
     u32 tiles_len;
-    const u32* tiles;
+    const unsigned int* tiles;
     u32 map_len;
     const u16* map;
     bl_GbaPaletteData palette_data;
+    bl_GbaImageBPP bpp;
+    bl_GbaImageBG bg;
 
     bl_ObjectGraphicAttribute graphic_attr;
     //bl_GBABackgroundRenderData bg_data;

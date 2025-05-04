@@ -1,0 +1,35 @@
+#include BL_PLATFORM_HEADER_FILE
+
+#include "gallery.h"
+
+#include "blade.h"
+
+#include "bl_event.h"
+#include "bl_game_state.h"
+#include "bl_level.h"
+
+#include "level_intro.h"
+#include "level_menuscreen.h"
+#include "level_presenting.h"
+
+static galleryGamestate _gs;
+
+int main() {
+    bl_init();
+
+    _gs.pres = bl_register_level_callback(get_level_presenting_callbacks_info());
+    _gs.intro = bl_register_level_callback(get_level_intro_callbacks_info());
+    _gs.menu = bl_register_level_callback(get_level_menuscreen_callbacks_info());
+
+    bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&_gs.intro);
+    //bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&_gs.menu);
+    //bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&_gs.pres);
+
+    bl_run();
+
+    return 0;
+}
+
+galleryGamestate* getGameState(void) {
+    return &_gs;
+}

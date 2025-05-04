@@ -1,0 +1,6 @@
+[submodule "3rd_party/grit"]
+	path = 3rd_party/grit
+	url = https://github.com/devkitPro/grit.git
+[submodule "tools/video_converter/3rd_party/grit"]
+	path = tools/video_converter/3rd_party/grit
+	url = https://github.com/devkitPro/grit.git

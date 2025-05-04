@@ -34,7 +34,7 @@ static void _init(void* context) {
         bl_printf("#{P:4,64}First to 5 wins!");
 
         _p_image = bl_image_create(BL_IMAGE_AESTHETIC);
-        _p_image->bg_load(_p_image);
+        _p_image->img_load(_p_image);
 
         bl_AudioData audio_data = {
             .arr = aesthetic_song,
@@ -61,7 +61,7 @@ static void _init(void* context) {
 static void _update(void* context) {}
 
 static void _level_exit(void* context) {
-    _p_image->bg_unload(_p_image);
+    _p_image->img_unload(_p_image);
 }
 
 static void _play_noise_event_handler(const bl_Event* p_event) {

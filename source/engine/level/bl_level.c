@@ -15,8 +15,10 @@ static bl_LevelCallbacksInfo _callbacks[BL_MAX_LEVELS] = {0};
 
 static void _change_level_event_handler(const bl_Event* event);
 
-void bl_register_level_callback(const bl_LevelCallbacksInfo callbacks) {
+bl_level bl_register_level_callback(const bl_LevelCallbacksInfo callbacks) {
+    bl_level ret = _registered_levels;
     _callbacks[_registered_levels++] = callbacks;
+    return ret;
 }
 
 bl_level bl_current_level_get(void) {
@@ -40,7 +42,9 @@ void bl_level_init(void) {
 }
 
 void bl_level_frame(void) {
-    _callbacks[_current_level].on_update_cb(BL_NULL);
+    if(_callbacks[_current_level].on_update_cb) {
+        _callbacks[_current_level].on_update_cb(BL_NULL);
+    }
 }
 
 static void _change_level_event_handler(const bl_Event* p_event) {
@@ -49,7 +53,7 @@ static void _change_level_event_handler(const bl_Event* p_event) {
     }
 
     // reset entities and sprites
-    //bl_unload_entities();
+    bl_unload_entities();
     bl_init_entities();
     bl_sprite_init();
     bl_image_init();

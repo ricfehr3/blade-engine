@@ -42,8 +42,9 @@ BL_STRUCT {
  * TODO: Maybe add struct so you know what callbacks are mapped to what number, and have this return that number?
  *
  * @param[in] callbacks: Callbacks to register for level
+ * @returns The offset of the newly registered level
  */
-void bl_register_level_callback(const bl_LevelCallbacksInfo callbacks);
+bl_level bl_register_level_callback(const bl_LevelCallbacksInfo callbacks);
 
 /**
  * @brief Get current (active) level

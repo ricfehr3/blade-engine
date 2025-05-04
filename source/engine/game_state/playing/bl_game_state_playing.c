@@ -34,6 +34,7 @@ void bl_game_state_playing_update_cb(void* context) {
     }
 
     bl_collider_update(p_entity_array, entity_len);
+    bl_level_frame();
 }
 
 void bl_game_state_playing_exit_cb(void* context) {
