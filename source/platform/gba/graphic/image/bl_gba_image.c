@@ -1,8 +1,10 @@
 #include "bl_gba_image.h"
 #include "bl_gba.h"
+#include "tonc_math.h"
+#include "tonc_memdef.h"
 #include "tonc_memmap.h"
 
-static void _gba_palette_load(bl_Image* p_image, void* p_palette);
+static void _gba_palette_load(bl_Image* p_image, void* p_palette, bl_u32 offset);
 static void _gba_image_load(bl_Image* p_image);
 static void _gba_image_unload(bl_Image* p_image);
 
@@ -94,6 +96,28 @@ void bl_gba_image_destroy(bl_Image* p_image) {
     for (int i = 0; i < MAX_IMAGES; i++) {
         if (p_image == &_gba_image_pool[i].image) {
             _gba_image_pool[i].in_use = bl_false;
+            bl_GbaImageData* p_data = _gba_image_pool[i].image.p_platform_data;
+            switch(p_data->bg) {
+                case BL_GBA_IMAGE_BG_0: {
+                    REG_DISPCNT &= ~DCNT_BG0;
+                    break;
+                }
+
+                case BL_GBA_IMAGE_BG_1: {
+                    REG_DISPCNT &= ~DCNT_BG1;
+                    break;
+                }
+
+                case BL_GBA_IMAGE_BG_2: {
+                    REG_DISPCNT &= ~DCNT_BG2;
+                    break;
+                }
+
+                case BL_GBA_IMAGE_BG_3: {
+                    REG_DISPCNT &= ~DCNT_BG3;
+                    break;
+                }
+            }
             break;
         }
     }
@@ -102,53 +126,60 @@ void bl_gba_image_destroy(bl_Image* p_image) {
 // TODO: the entire palette is used for 8bpp, so you need a way to make sure you only have
 // primary one active... maybe you could have the 16 color version for transitions then the big one for
 // the final location
-static void _gba_palette_load(bl_Image* p_image, void* p_palette) {
+static void _gba_palette_load(bl_Image* p_image, void* p_palette, bl_u32 offset) {
     bl_GbaImageData* p_image_data = p_image->p_platform_data;
     bl_GbaPaletteData* p_pal_data = &p_image_data->palette_data;
     p_image_data->palette_data = *p_pal_data;
-    memcpy16(pal_bg_bank, p_pal_data->palette, p_pal_data->palette_len / sizeof(u16));
+    memcpy16(&pal_bg_mem[16 * offset], p_pal_data->palette, p_pal_data->palette_len / sizeof(u16));
 }
 
 static void _gba_image_load(bl_Image* p_image) {
     bl_GbaImageData* p_data = p_image->p_platform_data;
-    p_image->img_pal_load(p_image, &p_data->palette_data);
 
     // TODO: break this out to a struct to be more clear !!!! bl_GbaBackgroundRenderData already made
     vu16* bg = &REG_BG0CNT;
-    u32 scalar = p_data->bpp == BL_GBA_IMAGE_4_BPP ? 1 : 4;
+    u32 scalar = p_data->bpp == BL_GBA_IMAGE_4_BPP ? 1 : 0;
     u32 cbb = 0 + p_data->bg * scalar;
     u32 sbb = 31 - p_data->bg;
 
-    memcpy32(&tile_mem[cbb][0], p_data->tiles, p_data->tiles_len / sizeof(u32));
-    memcpy32(&se_mem[sbb][0], p_data->map, p_data->map_len / sizeof(u32));
-
     u32 bpp = p_data->bpp == BL_GBA_IMAGE_4_BPP ? BG_4BPP : BG_8BPP;
+
+    memcpy32(&tile_mem[cbb][0], p_data->tiles, p_data->tiles_len / sizeof(u32));
+    //memcpy32(&se_mem[sbb][0], p_data->map, p_data->map_len / sizeof(u32));
+
+    for(int i = 0; i < p_data->map_len / 2; i++) {
+        se_mem[sbb][i] = (p_data->map[i] & 0x0FFF) | SE_PALBANK(p_data->bg);
+        //se_mem[sbb][i] = p_data->map[i] | SE_PALBANK(p_data->bg);
+    }
+
+    if(bpp == BG_4BPP) {
+        p_image->img_pal_load(p_image, &p_data->palette_data, p_data->bg);
+    } else if(bpp == BG_8BPP) {
+        p_image->img_pal_load(p_image, &p_data->palette_data, 0);
+    }
+
 
     switch(p_data->bg) {
         case BL_GBA_IMAGE_BG_0: {
             bg = &REG_BG0CNT;
-            // TODO: remove on destroy?
             REG_DISPCNT |= DCNT_BG0;
             break;
         }
 
         case BL_GBA_IMAGE_BG_1: {
             bg = &REG_BG1CNT;
-            // TODO: remove on destroy?
             REG_DISPCNT |= DCNT_BG1;
             break;
         }
 
         case BL_GBA_IMAGE_BG_2: {
             bg = &REG_BG2CNT;
-            // TODO: remove on destroy?
             REG_DISPCNT |= DCNT_BG2;
             break;
         }
 
         case BL_GBA_IMAGE_BG_3: {
             bg = &REG_BG3CNT;
-            // TODO: remove on destroy?
             REG_DISPCNT |= DCNT_BG3;
             break;
         }

@@ -2,6 +2,7 @@
 #define _BL_CUSTOM_EVENTS_H_
 
 #define BL_CUSTOM_EVENTS \
-    X(NEXT_PICTURE)
+    X(NEXT_PICTURE) \
+    X(SET_GALLERY_STATE) \
 
 #endif // _BL_CUSTOM_EVENTS_H_

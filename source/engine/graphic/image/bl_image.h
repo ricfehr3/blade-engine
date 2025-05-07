@@ -29,7 +29,7 @@ BL_STRUCT bl_Image {
     void* p_platform_data;
 
     /** Function pointer for swapping palettes. Overridden at platform level*/
-    void (*img_pal_load)(bl_Image *p_image, void* p_palette);
+    void (*img_pal_load)(bl_Image *p_image, void* p_palette, bl_u32 offset);
     /** Function pointer for loading an image. Overridden at platform level*/
     void (*img_load)(bl_Image *p_image);
     /** Function pointer for unloading an image. Overridden at platform level*/
