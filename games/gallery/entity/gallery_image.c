@@ -9,15 +9,21 @@
 #include "gallery.h"
 #include "tonc_memmap.h"
 
+#include "image_pairs.h"
+
 static void _gallery_image_init_callback(bl_Entity* p_entity);
 static void _gallery_image_frame_update_callback(bl_Entity* p_entity);
 static void _general_image_frame_exit_callback(bl_Entity* p_entity);
 static void _presentation_timer_callback(void* p_context);
 static void _transition_timer_callback(void* p_context);
+static void _wait_timer_callback(void* p_context);
+static void _display_timer_callback(void* p_context);
 static void _display_next_picture(void);
 
 static bl_FrameTimer* _p_presentation_timer;
 static bl_FrameTimer* _p_transition_timer;
+static bl_FrameTimer* _p_wait_timer;
+static bl_FrameTimer* _p_display_timer;
 static bl_Image* _p_image_current;
 static bl_Image* _p_image_next;
 static bl_ImageType _current_image_pair = 0; // TODO: maybe make this it's own "first image" variable
@@ -42,55 +48,30 @@ BL_STRUCT StateMachineCallbacks {
     bl_GeneralCallback on_exit;
 } StateMachineCallbacks;
 
-#define IMAGE_PAIR_NUM 2
-static GalleryImagePair _image_pairs[IMAGE_PAIR_NUM] = { // TODO: get this number from somewhere sensible
-    {
-        .hi_res = BL_IMAGE_HOTDOG8BPP,
-        .low_res = BL_IMAGE_HOTDOG4BPP
-    },
-    {
-        .hi_res = BL_IMAGE_BIRD8BPP,
-        .low_res = BL_IMAGE_BIRD4BPP
-    },
-};
-
 static void _on_enter_presenting(void* context) {
     //bl_image_destroy(_p_image_current);
-    REG_BG0HOFS = 0;
+    //REG_BG0HOFS = 0;
 
     _p_image_current = bl_image_create(_image_pairs[_current_image_pair].hi_res);
     _p_image_current->img_load(_p_image_current);
 
-    bl_frame_timer_restart(_p_presentation_timer);
+    bl_frame_timer_restart(_p_wait_timer);
 }
 
 static void _on_exit_presenting(void* context) {
-    bl_image_destroy(_p_image_current);
+    //bl_image_destroy(_p_image_current);
     bl_frame_timer_stop(_p_presentation_timer);
 }
 
 static void _on_enter_transitioning(void* context) {
-    _p_image_current = bl_image_create(_image_pairs[_current_image_pair].low_res);
-    _p_image_current->img_load(_p_image_current);
-
-    _p_image_next = bl_image_create(_image_pairs[(_current_image_pair + 1) % IMAGE_PAIR_NUM].low_res);
-    _p_image_next->img_load(_p_image_next);
-
-
     bl_frame_timer_restart(_p_transition_timer);
-    // display 4bpp version of current one
-    // load 4bpp version of next one too but don't display it
-    // control moving screen to left
-    //     start a function that has a timer that moves the screen at iterated chunks
-    // load chunks in ahead of time
-    // unload the low resolution ones then enter presenting state to show high res
-    // update current picture num and shit
+
+    return;
 }
 
 static void _on_exit_transitioning(void* context) {
     bl_frame_timer_stop(_p_transition_timer);
-    bl_image_destroy(_p_image_current);
-    bl_image_destroy(_p_image_next);
+    //bl_image_destroy(_p_image_next);
 }
 
 static const StateMachineCallbacks GalleryPresentingCbs = {
@@ -100,7 +81,7 @@ static const StateMachineCallbacks GalleryPresentingCbs = {
 
 static const StateMachineCallbacks GalleryTransitioningCbs = {
     .on_entry = _on_enter_transitioning,
-    .on_exit =_on_exit_transitioning,
+    .on_exit = _on_exit_transitioning,
 };
 
 static const StateMachineCallbacks GalleryStateMachine[GALLERY_STATE_MAX] = {
@@ -119,8 +100,14 @@ static void _set_gallery_state_event_handler(const bl_Event* p_event) {
 }
 
 static void _gallery_image_init_callback(bl_Entity* p_entity) {
-    _p_presentation_timer = bl_frame_timer_get(180, _presentation_timer_callback, BL_NULL);
+
+    REG_BLDCNT= BLD_ALL | BLD_WHITE;
+    REG_BLDY = 0xF;
+
+    _p_presentation_timer = bl_frame_timer_get(1, _presentation_timer_callback, BL_NULL);
     _p_transition_timer = bl_frame_timer_get(1, _transition_timer_callback, BL_NULL);
+    _p_wait_timer = bl_frame_timer_get(10, _wait_timer_callback, BL_NULL);
+    _p_display_timer = bl_frame_timer_get(180, _display_timer_callback, BL_NULL);
 
     bl_register_event_handler(BL_EVENT_TYPE_SET_GALLERY_STATE, _set_gallery_state_event_handler);
 
@@ -129,24 +116,35 @@ static void _gallery_image_init_callback(bl_Entity* p_entity) {
 }
 
 static void _presentation_timer_callback(void* p_context) {
-    bl_Event change_state_event = {
-        .type = BL_EVENT_TYPE_SET_GALLERY_STATE,
-        .param1.integer = GALLERY_STATE_TRANSITIONING,
+    static u32 presentation_blend = 32;
+    presentation_blend--;
+
+    if(presentation_blend <= 0) {
+        presentation_blend = 32;
+
+        //_current_image_pair = (_current_image_pair + 1) % IMAGE_PAIR_NUM;
+
+        REG_BLDY = 0;
+
+        bl_frame_timer_restart(_p_display_timer);
+
+        return;
     };
-    bl_push_event(change_state_event);
-    //bl_frame_timer_restart(_p_transition_timer);
+
+    REG_BLDY = presentation_blend / (32 / 16);
+
+    bl_frame_timer_restart(_p_presentation_timer);
 }
 
 static void _transition_timer_callback(void* p_context) {
-    static u32 h_offset = 0;
-    //h_offset = (h_offset + 1) % BL_SCREEN_WIDTH;
-    h_offset++;
-    h_offset++;
-    h_offset++;
-    h_offset++;
+    static u32 transition_blend = 0;
+    transition_blend++;
 
-    if(h_offset > 260) {
-        h_offset = 0;
+    if(transition_blend > 32) {
+        REG_BLDY = 0xf;
+        bl_image_destroy(_p_image_current);
+
+        transition_blend = 0;
 
         _current_image_pair = (_current_image_pair + 1) % IMAGE_PAIR_NUM;
 
@@ -160,29 +158,26 @@ static void _transition_timer_callback(void* p_context) {
     };
 
     // TODO: MAKE THIS GENERIC NOT GBA SPECIFIC
-    REG_BG0HOFS = h_offset;
+    //REG_BG0HOFS = h_offset;
+
+    //REG_BLDY = h_offset % 10;
+    //REG_BLDY = BLDY_BUILD(h_offset % 10);
+    REG_BLDY = transition_blend / (32 / 16);
 
     bl_frame_timer_restart(_p_transition_timer);
 }
 
-static void _display_next_picture(void) {
-    static bl_u32 current_picture = 0;
-    const bl_u32 num_pictures = 4;
+static void _wait_timer_callback(void* p_context) {
+    bl_frame_timer_restart(_p_presentation_timer);
+}
 
-    static bl_u32 image_map[4] = {
-        BL_IMAGE_BIRD8BPP,
-        BL_IMAGE_BIRD4BPP,
-        BL_IMAGE_HOTDOG4BPP,
-        BL_IMAGE_HOTDOG8BPP,
+static void _display_timer_callback(void* p_context) {
+    bl_Event change_state_event = {
+        .type = BL_EVENT_TYPE_SET_GALLERY_STATE,
+        .param1.integer = GALLERY_STATE_TRANSITIONING,
     };
 
-    current_picture = (current_picture + 1) % num_pictures;
-
-    bl_image_destroy(_p_image_current);
-
-    _p_image_current = bl_image_create(image_map[current_picture]);
-
-    _p_image_current->img_load(_p_image_current);
+    bl_push_event(change_state_event);
 }
 
 static void _gallery_image_frame_update_callback(bl_Entity* p_entity) {
@@ -199,6 +194,8 @@ static void _gallery_image_frame_update_callback(bl_Entity* p_entity) {
 static void _gallery_image_frame_exit_callback(bl_Entity* p_entity) {
     bl_frame_timer_delete(_p_presentation_timer);
     bl_frame_timer_delete(_p_transition_timer);
+    bl_frame_timer_delete(_p_wait_timer);
+    bl_frame_timer_delete(_p_display_timer);
 }
 
 static bl_EntityCallbackInfo _gallery_image_callback_info = {

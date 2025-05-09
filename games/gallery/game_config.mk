@@ -5,5 +5,6 @@ GAMEDIRS    := $(GAME_RELATIVE_DIR)                           \
                $(GAME_RELATIVE_DIR)/levels/0                  \
                $(GAME_RELATIVE_DIR)/entity                    \
                $(GAME_RELATIVE_DIR)/events                    \
+               $(GAME_RELATIVE_DIR)/audio                     \
 
 CFLAGS += -DBL_ASSETS_FILE='"gallery.h"'

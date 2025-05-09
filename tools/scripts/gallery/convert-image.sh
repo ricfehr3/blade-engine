@@ -1,0 +1,18 @@
+#!/bin/bash
+
+set -eu
+
+input_image="${1}"
+name="${2:-output}"
+output_dir="${3:-output}"
+
+grit_4bpp="-gt -gB4 -mR4 -mLs -ftc -pn16 -pT15"
+grit_8bpp="-gt -gB8 -mR4 -mLs -ftc -pn256 -pT255"
+
+mkdir -p "${output_dir}"
+
+magick "${input_image}" -resize 240x160\! -colors 8 -type Palette "${output_dir}/${name}4bpp.png"
+magick "${input_image}" -resize 240x160\! -colors 255 -type Palette "${output_dir}/${name}8bpp.png"
+
+echo "${grit_4bpp}" > "${output_dir}/${name}4bpp.grit"
+echo "${grit_8bpp}" > "${output_dir}/${name}8bpp.grit"

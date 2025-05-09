@@ -4,10 +4,26 @@
 
 #include "level_0.h"
 
+#include "bl_audio.h"
+
+#include "sound_shit.h"
 #include "gallery_image.h"
+
+static bl_Image* _p_image = BL_NULL;
+static bl_AudioPlayer* _p_audio = BL_NULL;
 
 static void _init(void* context) {
     bl_load_entity(get_gallery_image_entity_callbacks());
+
+    bl_AudioData audio_data = {
+        .arr = audio_sound_shit_sample,
+        .info.len = audio_sound_shit_sample_length,
+    };
+
+    _p_audio = bl_audio_player_create();
+    _p_audio->init(_p_audio);
+    _p_audio->set_song(_p_audio, audio_data);
+    _p_audio->play(_p_audio);
 }
 
 const bl_LevelCallbacksInfo get_payton_level_0_callbacks_info(void) {
