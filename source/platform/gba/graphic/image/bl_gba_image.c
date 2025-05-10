@@ -1,5 +1,6 @@
 #include "bl_gba_image.h"
 #include "bl_gba.h"
+#include "tonc_bios.h"
 #include "tonc_math.h"
 #include "tonc_memdef.h"
 #include "tonc_memmap.h"
@@ -150,15 +151,9 @@ static void _gba_image_load(bl_Image* p_image) {
 
     u32 bpp = p_data->bpp == BL_GBA_IMAGE_4_BPP ? BG_4BPP : BG_8BPP;
 
-    memcpy32(&tile_mem[cbb][0], 0, 0x1000);
-    memcpy32(&tile_mem[cbb][0], p_data->tiles, p_data->tiles_len / sizeof(u32));
+    //memcpy32(&tile_mem[cbb][0], p_data->tiles, p_data->tiles_len / sizeof(u32));
+    LZ77UnCompVram(p_data->tiles, &tile_mem[cbb][0]);
 
-
-    // Compose screen entry
-
-    // Fill all 1024 entries in the screenblock
-    u16 tile_index = cbb * 512 + 511;
-    memset16(se_mem[sbb], tile_index, 1024);
 
     if(bpp == BG_8BPP) {
         memcpy32(&se_mem[sbb][0], p_data->map, p_data->map_len / sizeof(u32));

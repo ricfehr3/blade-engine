@@ -6,8 +6,10 @@ input_image="${1}"
 name="${2:-output}"
 output_dir="${3:-output}"
 
-grit_4bpp="-gt -gB4 -mR4 -mLs -ftc -pn16 -pT15"
-grit_8bpp="-gt -gB8 -mR4 -mLs -ftc -pn256 -pT255"
+grit_4bpp="-gt -gB4 -mRtp -mLs -gzl -ftc -pn16 -pT15"
+grit_8bpp="-gt -gB8 -mRtp -mLs -gzl -ftc -pn256 -pT255"
+#grit_4bpp="-gt -gB4 -mRtpf -mLs -ftc -pn16 -pT15"
+#grit_8bpp="-gt -gB8 -mRtpf -mLs -ftc -pn256 -pT255"
 
 mkdir -p "${output_dir}"
 
