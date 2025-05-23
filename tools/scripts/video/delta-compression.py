@@ -23,19 +23,20 @@ def load_indexed_image(path, use_libq=False):
         #method = Image.FASTOCTREE  # always available for RGBA
 
     #pal_img = img.quantize(256).convert("P")
-    pal_img = img.quantize(256).convert("P")
+    pal_img = img.quantize(254).convert("P")
 
     return pal_img
 
 
 def extract_gba_palette(pal_img):
     #raw_palette = pal_img.getpalette()[:256*3]  # R, G, B flat list
-    count = 255*3
+    count = 254*3
     raw_palette = pal_img.getpalette()[:count]  # R, G, B flat list
     gba_palette = []
-    #gba_palette.append(0)
 
-    for i in range(255):
+    gba_palette.append(0)
+
+    for i in range(254):
         print(f"count: {i}, {raw_palette[i*3:i*3+3]}")
         r, g, b = raw_palette[i*3:i*3+3]
         # Convert to GBA BGR555 format
@@ -49,13 +50,23 @@ def extract_8bpp_tiles(pal_img):
     width, height = pal_img.size
     assert width % 8 == 0 and height % 8 == 0
 
-    pixels = np.array(pal_img)
+    #pixels = np.array(pal_img)
+    pixels = np.array(pal_img, dtype=np.uint8)
+
+    assert np.max(pixels) < 255, "Image uses palette index 255!"
+
+    pixels = pixels + 1
+
     tiles = []
 
     for ty in range(0, height, 8):
         for tx in range(0, width, 8):
             tile = pixels[ty:ty+8, tx:tx+8].flatten()
             tiles.append(bytes(tile))  # 64 bytes per tile
+    #for ty in range(0, height, 8):
+        #for tx in range(0, width, 8):
+            #tile = pixels[ty:ty+8, tx:tx+8].flatten()
+            #tiles.append(bytes(tile))  # 64 bytes per tile
 
     return tiles
 
@@ -156,6 +167,7 @@ def write_gba_frame_bin(filename, palette_16bit, se_indices, lz77_tile_data):
 
         # Write tilemap / SE indices (2048 bytes)
         for entry in se_indices:
+            #f.write(pack("<H", entry + 1))  # little endian u16
             f.write(pack("<H", entry))  # little endian u16
 
         # Write LZ77 compressed tile data

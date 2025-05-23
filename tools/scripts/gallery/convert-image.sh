@@ -13,8 +13,8 @@ grit_8bpp="-gt -gB8 -mRtp -mLs -gzl -ftc -pn256 -pT255"
 
 mkdir -p "${output_dir}"
 
-magick "${input_image}" -resize 240x160\! -colors 8 -type Palette "${output_dir}/${name}4bpp.png"
-magick "${input_image}" -resize 240x160\! -colors 255 -type Palette "${output_dir}/${name}8bpp.png"
+convert "${input_image}" -resize 240x160\! -colors 8 -type Palette "${output_dir}/${name}4bpp.png"
+convert "${input_image}" -resize 240x160\! -colors 255 -type Palette "${output_dir}/${name}8bpp.png"
 
 echo "${grit_4bpp}" > "${output_dir}/${name}4bpp.grit"
 echo "${grit_8bpp}" > "${output_dir}/${name}8bpp.grit"
