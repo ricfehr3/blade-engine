@@ -7,13 +7,15 @@
 #include "bl_audio.h"
 
 #include "sound_bone.h"
-#include "gallery_image.h"
+//#include "gallery_image.h"
+#include "selectable_gallery.h"
 
 static bl_Image* _p_image = BL_NULL;
 static bl_AudioPlayer* _p_audio = BL_NULL;
 
 static void _init(void* context) {
-    bl_load_entity(get_gallery_image_entity_callbacks());
+    //bl_load_entity(get_gallery_image_entity_callbacks());
+    bl_load_entity(get_selectable_gallery_entity_callbacks());
 
     bl_AudioData audio_data = {
         .arr = audio_sound_bone_sample,
