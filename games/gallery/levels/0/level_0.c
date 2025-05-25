@@ -6,7 +6,7 @@
 
 #include "bl_audio.h"
 
-#include "sound_bone.h"
+#include "sound_shit.h"
 //#include "gallery_image.h"
 #include "selectable_gallery.h"
 
@@ -18,8 +18,8 @@ static void _init(void* context) {
     bl_load_entity(get_selectable_gallery_entity_callbacks());
 
     bl_AudioData audio_data = {
-        .arr = audio_sound_bone_sample,
-        .info.len = audio_sound_bone_sample_length,
+        .arr = audio_sound_shit_sample,
+        .info.len = audio_sound_shit_sample_length,
     };
 
     _p_audio = bl_audio_player_create();

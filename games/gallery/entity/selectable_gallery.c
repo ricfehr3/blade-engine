@@ -29,10 +29,22 @@ typedef enum {
 
 static TransitionState _current_transition_state = TRANSITION_STATE_FADE_IN;
 
+BL_STRUCT {
+    enum {
+        GALLERY_FORWARD,
+        GALLERY_BACKWARD,
+    } direction;
+} GalleryState;
+
+static GalleryState _g_state;
+
 static void _gallery_image_init_callback(bl_Entity* p_entity) {
     REG_BLDCNT= BLD_ALL | BLD_WHITE;
 
-    _p_transition_timer = bl_frame_timer_get(1, _transition_timer_callback, BL_NULL);
+    _g_state.direction = GALLERY_BACKWARD;
+
+    // passing as a context for fun, idk I could just use the static state but eh, lets try it
+    _p_transition_timer = bl_frame_timer_get(1, _transition_timer_callback, &_g_state);
 
     _p_image_current = bl_image_create(_image_pairs[_current_image_pair].hi_res);
     _p_image_current->img_load(_p_image_current);
@@ -43,6 +55,8 @@ static void _transition_timer_callback(void* p_context) {
     static u32 transition_blend = 0;
     static u32 scalar = 32; // gotta be bigger than 16, 0xf
 
+    GalleryState* p_state = (GalleryState*)p_context;
+
     switch(_current_transition_state) {
         case TRANSITION_STATE_FADE_IN:
             transition_blend++;
@@ -52,7 +66,18 @@ static void _transition_timer_callback(void* p_context) {
 
                 _p_image_current->img_unload(_p_image_current);
 
-                _current_image_pair = (_current_image_pair + 1) % IMAGE_PAIR_NUM;
+                // IDEA: maybe make an iterator that includes a range and it does
+                // these checks for > 0 and stuff in it. need it a lot
+
+                bl_ImageType _next_image_pair;
+
+                if(p_state->direction == GALLERY_FORWARD) {
+                    _next_image_pair = (_current_image_pair + 1) % IMAGE_PAIR_NUM;
+                } else {
+                    _next_image_pair = _current_image_pair == 0 ? IMAGE_PAIR_NUM - 1 : (_current_image_pair - 1);
+                }
+
+                _current_image_pair = _next_image_pair;
 
                 _p_image_current = bl_image_create(_image_pairs[_current_image_pair].hi_res);
                 _p_image_current->img_load(_p_image_current);
@@ -83,6 +108,10 @@ static void _transition_timer_callback(void* p_context) {
 static void _gallery_image_frame_update_callback(bl_Entity* p_entity) {
     //if(bl_key_hit(0)) { // key A
     if(bl_key_tri_horz() == 1) {
+        ((GalleryState*)_p_transition_timer->p_context)->direction = GALLERY_FORWARD;
+        bl_frame_timer_restart(_p_transition_timer);
+    } else if(bl_key_tri_horz() == -1) {
+        ((GalleryState*)_p_transition_timer->p_context)->direction = GALLERY_BACKWARD;
         bl_frame_timer_restart(_p_transition_timer);
     }
 }

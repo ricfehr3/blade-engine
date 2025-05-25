@@ -228,4 +228,5 @@ endif
 #---------------------------------------------------------------------------------------
 
 debug:
-	@echo "CFLAGS: $(CFLAGS)"
+	@echo "CFLAGS: $(CFLAGS), CC: $(CC)"
+	@echo "CC: `which $(CC)`"
