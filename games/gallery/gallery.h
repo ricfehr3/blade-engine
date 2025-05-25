@@ -60,5 +60,6 @@ BL_STRUCT galleryGamestate {
     bl_level intro;
 } galleryGamestate;
 
+galleryGamestate* getGameState(void);
 
 #endif // _GALLERY_H_

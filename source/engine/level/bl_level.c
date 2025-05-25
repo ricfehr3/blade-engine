@@ -42,7 +42,9 @@ void bl_level_init(void) {
 }
 
 void bl_level_frame(void) {
-    _callbacks[_current_level].on_update_cb(BL_NULL);
+    if(_callbacks[_current_level].on_update_cb) {
+        _callbacks[_current_level].on_update_cb(BL_NULL);
+    }
 }
 
 static void _change_level_event_handler(const bl_Event* p_event) {

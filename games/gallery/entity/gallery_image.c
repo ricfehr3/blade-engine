@@ -8,6 +8,8 @@
 #include "bl_timer.h"
 #include "gallery.h"
 #include "tonc_memmap.h"
+#include "gallery.h"
+#include "bl_game_state.h"
 
 #include "image_pairs.h"
 
@@ -129,10 +131,6 @@ static void _presentation_timer_callback(void* p_context) {
     REG_BLDY = presentation_blend / (128 / 16);
 
     bl_frame_timer_restart(_p_presentation_timer);
-
-    if(_dirty_image_count++ == 2) {
-
-    }
 }
 
 static void _transition_timer_callback(void* p_context) {
@@ -152,6 +150,12 @@ static void _transition_timer_callback(void* p_context) {
             .param1.integer = GALLERY_STATE_PRESENTING,
         };
         bl_push_event(change_state_event);
+
+        if(++_dirty_image_count == 1) {
+            galleryGamestate* p_gs = getGameState();
+            bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&p_gs->pres);
+        }
+
 
         return;
     };
@@ -191,10 +195,17 @@ static void _gallery_image_frame_update_callback(bl_Entity* p_entity) {
 }
 
 static void _gallery_image_frame_exit_callback(bl_Entity* p_entity) {
+    bl_frame_timer_stop(_p_presentation_timer);
+    bl_frame_timer_stop(_p_transition_timer);
+    bl_frame_timer_stop(_p_wait_timer);
+    bl_frame_timer_stop(_p_display_timer);
+
     bl_frame_timer_delete(_p_presentation_timer);
     bl_frame_timer_delete(_p_transition_timer);
     bl_frame_timer_delete(_p_wait_timer);
     bl_frame_timer_delete(_p_display_timer);
+
+    _p_image_current->img_unload(_p_image_current);
 }
 
 static bl_EntityCallbackInfo _gallery_image_callback_info = {
