@@ -4,6 +4,8 @@
 #include "bl_common.h"
 #include "image_assets.h"
 
+#include "bl_level.h"
+
 //#include "play_button_image.h"
 //#include "options_button_image.h"
 //#include "question_button_image.h"
@@ -52,5 +54,11 @@ BL_STRUCT GalleryImagePair {
     X(GMCONSTRUCT4BPP, gmconstruct4bpp, 4)     \
     X(GMCONSTRUCT8BPP, gmconstruct8bpp, 8)     \
 */
+
+BL_STRUCT galleryGamestate {
+    bl_level pres;
+    bl_level intro;
+} galleryGamestate;
+
 
 #endif // _GALLERY_H_

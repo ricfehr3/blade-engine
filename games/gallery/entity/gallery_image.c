@@ -26,14 +26,9 @@ static bl_FrameTimer* _p_wait_timer;
 static bl_FrameTimer* _p_display_timer;
 static bl_Image* _p_image_current;
 static bl_Image* _p_image_next;
-static bl_ImageType _current_image_pair = 0; // TODO: maybe make this it's own "first image" variable
+static bl_ImageType _current_image_pair = BL_IMAGE_INTRO; // TODO: maybe make this it's own "first image" variable
 
-// make a generic state machine
-// have X macro of states passed into macro that makes this with
-// the functions to handle the stuff too. Then register callbacks of
-// the state transition. I guess you could choose to register multiple
-// or just one per? Also have it make events to trigger transitions
-
+static bl_u32 _dirty_image_count = 0;
 
 typedef enum {
     GALLERY_STATE_PRESENTING,
@@ -52,7 +47,7 @@ static void _on_enter_presenting(void* context) {
     //bl_image_destroy(_p_image_current);
     //REG_BG0HOFS = 0;
 
-    _p_image_current = bl_image_create(_image_pairs[_current_image_pair].hi_res);
+    _p_image_current = bl_image_create(_current_image_pair);
     _p_image_current->img_load(_p_image_current);
 
     bl_frame_timer_restart(_p_wait_timer);
@@ -107,7 +102,7 @@ static void _gallery_image_init_callback(bl_Entity* p_entity) {
     _p_presentation_timer = bl_frame_timer_get(1, _presentation_timer_callback, BL_NULL);
     _p_transition_timer = bl_frame_timer_get(1, _transition_timer_callback, BL_NULL);
     _p_wait_timer = bl_frame_timer_get(1, _wait_timer_callback, BL_NULL);
-    _p_display_timer = bl_frame_timer_get(240, _display_timer_callback, BL_NULL);
+    _p_display_timer = bl_frame_timer_get(190, _display_timer_callback, BL_NULL);
 
     bl_register_event_handler(BL_EVENT_TYPE_SET_GALLERY_STATE, _set_gallery_state_event_handler);
 
@@ -122,7 +117,7 @@ static void _presentation_timer_callback(void* p_context) {
     if(presentation_blend <= 0) {
         presentation_blend = 128;
 
-        //_current_image_pair = (_current_image_pair + 1) % IMAGE_PAIR_NUM;
+        _current_image_pair = _current_image_pair + 1;
 
         REG_BLDY = 0;
 
@@ -134,6 +129,10 @@ static void _presentation_timer_callback(void* p_context) {
     REG_BLDY = presentation_blend / (128 / 16);
 
     bl_frame_timer_restart(_p_presentation_timer);
+
+    if(_dirty_image_count++ == 2) {
+
+    }
 }
 
 static void _transition_timer_callback(void* p_context) {
@@ -146,7 +145,7 @@ static void _transition_timer_callback(void* p_context) {
 
         transition_blend = 0;
 
-        _current_image_pair = (_current_image_pair + 1) % IMAGE_PAIR_NUM;
+        //_current_image_pair = (_current_image_pair + 1) % IMAGE_PAIR_NUM;
 
         bl_Event change_state_event = {
             .type = BL_EVENT_TYPE_SET_GALLERY_STATE,

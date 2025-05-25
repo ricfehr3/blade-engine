@@ -30,7 +30,7 @@ static void _init(void* context) {
     _p_audio->play(_p_audio);
 }
 
-const bl_LevelCallbacksInfo get_payton_level_0_callbacks_info(void) {
+const bl_LevelCallbacksInfo get_level_presenting_callbacks_info(void) {
     static const bl_LevelCallbacksInfo _callbacks = {
         .on_enter_cb = _init,
         .on_update_cb = BL_NULL,

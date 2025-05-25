@@ -2,6 +2,7 @@ GAME_RELATIVE_DIR := games/gallery
 GRAPHICS := $(GAME_RELATIVE_DIR)/graphics
 
 GAMEDIRS    := $(GAME_RELATIVE_DIR)                           \
+               $(GAME_RELATIVE_DIR)/levels/intro              \
                $(GAME_RELATIVE_DIR)/levels/presenting         \
                $(GAME_RELATIVE_DIR)/levels/callbacks          \
                $(GAME_RELATIVE_DIR)/entity                    \

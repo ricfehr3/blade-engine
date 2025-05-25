@@ -9,12 +9,17 @@
 #include "bl_level.h"
 
 #include "level_presenting.h"
+#include "level_intro.h"
+
+static galleryGamestate _gs;
 
 int main() {
     bl_init();
 
-    bl_level level_pres = bl_register_level_callback(get_payton_level_0_callbacks_info());
-    bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&level_pres);
+    _gs.pres = bl_register_level_callback(get_level_presenting_callbacks_info());
+    _gs.intro = bl_register_level_callback(get_level_intro_callbacks_info());
+
+    bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&_gs.intro);
 
     bl_run();
 

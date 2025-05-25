@@ -1,8 +1,8 @@
-#ifndef _PAYTON_LEVEL_0_H_
-#define _PAYTON_LEVEL_0_H_
+#ifndef _LEVEL_PRESENTING_H_
+#define _LEVEL_PRESENTING_H_
 
 #include "bl_level.h"
 
-const bl_LevelCallbacksInfo get_payton_level_0_callbacks_info(void);
+const bl_LevelCallbacksInfo get_level_presenting_callbacks_info(void);
 
-#endif // _PAYTON_LEVEL_0_H_
+#endif // _LEVEL_PRESENTING_H_

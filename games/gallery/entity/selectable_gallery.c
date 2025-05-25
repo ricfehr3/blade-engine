@@ -62,7 +62,7 @@ static void _transition_timer_callback(void* p_context) {
             transition_blend++;
 
             if(transition_blend >= scalar) {
-                REG_BLDY = 0x0f;
+                REG_BLDY = 0xf;
 
                 _p_image_current->img_unload(_p_image_current);
 
