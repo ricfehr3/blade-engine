@@ -19,7 +19,7 @@ static bl_Image* p_bg_image = BL_NULL;
 static void _init(void* p_context) {
     static bl_bool init_once = bl_false;
 
-    p_bg_image = bl_image_create(BL_IMAGE_INTRO);
+    p_bg_image = bl_image_create(BL_IMAGE_MENU);
     p_bg_image->img_load(p_bg_image);
 
     init_once = bl_true;
