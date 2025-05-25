@@ -75,7 +75,8 @@ MUSIC		:=
 #---------------------------------------------------------------------------------
 ARCH	:=	-mthumb -mthumb-interwork
 
-CFLAGS	+=	--std=c99 -g -Wall -O2\
+#CFLAGS	+=	--std=c99 -g -Wall -O2\
+CFLAGS	+=	--std=c99 -g -O2\
 		-mcpu=arm7tdmi -mtune=arm7tdmi\
 		$(ARCH)
 

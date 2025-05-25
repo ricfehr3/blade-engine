@@ -15,8 +15,10 @@ static bl_LevelCallbacksInfo _callbacks[BL_MAX_LEVELS] = {0};
 
 static void _change_level_event_handler(const bl_Event* event);
 
-void bl_register_level_callback(const bl_LevelCallbacksInfo callbacks) {
+bl_level bl_register_level_callback(const bl_LevelCallbacksInfo callbacks) {
+    bl_level ret = _registered_levels;
     _callbacks[_registered_levels++] = callbacks;
+    return ret;
 }
 
 bl_level bl_current_level_get(void) {
