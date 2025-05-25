@@ -19,15 +19,10 @@ static bl_Image* p_bg_image = BL_NULL;
 static void _init(void* p_context) {
     static bl_bool init_once = bl_false;
 
-    if(!init_once) {
-        //bl_text_init();
-        //bl_printf("#{P:4,64}Payton Talbot Is Stinky");
+    p_bg_image = bl_image_create(BL_IMAGE_INTRO);
+    p_bg_image->img_load(p_bg_image);
 
-        p_bg_image = bl_image_create(BL_IMAGE_INTRO);
-        p_bg_image->img_load(p_bg_image);
-
-        init_once = bl_true;
-    }
+    init_once = bl_true;
 
     bl_load_entity(get_play_button_entity_callbacks());
     bl_load_entity(get_options_button_entity_callbacks());

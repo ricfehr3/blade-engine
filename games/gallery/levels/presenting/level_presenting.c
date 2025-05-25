@@ -6,16 +6,19 @@
 
 #include "bl_audio.h"
 
+#include "bl_game_state.h"
+
 #include "sound_shit.h"
 //#include "gallery_image.h"
 #include "selectable_gallery.h"
 
 #include "presenting_cbs.h"
 
-static bl_Image* _p_image = BL_NULL;
+#include "bl_input.h"
+
 static bl_AudioPlayer* _p_audio = BL_NULL;
 
-static void _init(void* context) {
+static void _init(void* p_context) {
     //bl_load_entity(get_gallery_image_entity_callbacks());
     bl_load_entity(get_selectable_gallery_entity_callbacks());
 
@@ -30,11 +33,22 @@ static void _init(void* context) {
     _p_audio->play(_p_audio);
 }
 
+static void _update(void* p_context) {
+    if(bl_key_hit(KEY_B)) {
+        galleryGamestate* p_gs = getGameState();
+        bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&p_gs->menu);
+    }
+}
+
+static void _level_exit(void* p_context) {
+    bl_audio_player_destroy(_p_audio);
+}
+
 const bl_LevelCallbacksInfo get_level_presenting_callbacks_info(void) {
     static const bl_LevelCallbacksInfo _callbacks = {
         .on_enter_cb = _init,
-        .on_update_cb = BL_NULL,
-        .on_exit_cb = BL_NULL,
+        .on_update_cb = _update,
+        .on_exit_cb = _level_exit,
     };
 
     return _callbacks;

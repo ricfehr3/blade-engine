@@ -19,7 +19,7 @@ static bl_AudioPlayer* _p_audio = BL_NULL;
 static bl_u32 _counter = 0;
 static const bl_u32 _scale = 8;
 
-static void _init(void* context) {
+static void _init(void* p_context) {
     //REG_BLDCNT= BLD_BG0 | BLD_WHITE;
     //REG_BLDY = 0x1f;
 
@@ -41,23 +41,22 @@ static void _init(void* context) {
     //_counter = 0;
 }
 
-static void _update(void* context) {
+static void _update(void* p_context) {
     //bl_u32 fade =  0xf - (_counter / _scale);
     //if(fade > 0) _counter++;
 
     //REG_BLDY = fade;
 }
 
-static void _exit(void* context) {
+static void _level_exit(void* p_context) {
     bl_audio_player_destroy(_p_audio);
-    bl_unload_entities();
 }
 
 const bl_LevelCallbacksInfo get_level_intro_callbacks_info(void) {
     static const bl_LevelCallbacksInfo _callbacks = {
         .on_enter_cb = _init,
         .on_update_cb = _update,
-        .on_exit_cb = _exit,
+        .on_exit_cb = _level_exit,
     };
 
     return _callbacks;
