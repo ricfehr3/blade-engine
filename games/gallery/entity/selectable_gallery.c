@@ -120,6 +120,7 @@ static void _gallery_image_frame_exit_callback(bl_Entity* p_entity) {
     bl_frame_timer_delete(_p_transition_timer);
     _p_image_current->img_unload(_p_image_current);
     REG_BLDY = 0;
+    _current_image_pair = 0;
 }
 
 static bl_EntityCallbackInfo _gallery_image_callback_info = {

@@ -8,6 +8,9 @@ output_dir="output"
 file_pfx="file"
 file_num=0
 
+grit_4bpp="-gt -gB4 -mRtp -mLs -gzl -ftc -pn16 -pT15"
+grit_8bpp="-gt -gB8 -mRtp -mLs -gzl -ftc -pn256 -pT255"
+
 function usage() {
     echo "Usage: "
     echo "    ./$(basename $0) <images.zip>"
@@ -22,12 +25,8 @@ function convert-image() {
     local name="${2:-output}"
     local output_dir="${3:-output}"
 
-    local grit_4bpp="-gt -gB4 -mRtp -mLs -gzl -ftc -pn16 -pT15"
-    local grit_8bpp="-gt -gB8 -mRtp -mLs -gzl -ftc -pn256 -pT255"
     #grit_4bpp="-gt -gB4 -mRtpf -mLs -ftc -pn16 -pT15"
     #grit_8bpp="-gt -gB8 -mRtpf -mLs -ftc -pn256 -pT255"
-
-    mkdir -p "${output_dir}"
 
     convert "${input_image}" -resize 240x160\! -colors 8 -type Palette "${output_dir}/${name}4bpp.png"
     convert "${input_image}" -resize 240x160\! -colors 255 -type Palette "${output_dir}/${name}8bpp.png"
@@ -50,8 +49,15 @@ echo "Output file prefix: ${file_pfx}"
 echo "Removing existing extract/output dirs"
 rm -rf "${output_dir}" "${input_dir}"
 
+mkdir -p "${output_dir}"
+
 echo "Extracting input zip file"
 unzip -j "${input_zip}" -d "${input_dir}"
+
+# TODO: stinky! buttons needs to be in a variable if anything but theres a lot of stink with this hyper specific stuff.
+# FIND A GENERIC WAY. I guess that means using my own image asset generation stuff only, and thats okay if its easy.
+ln -sr buttons/* "${output_dir}"
+ln -sr intro/* "${output_dir}"
 
 for file in ${input_dir}/*; do
     file_path="$(readlink -f ${file})"
@@ -92,6 +98,12 @@ echo "} GalleryImagePair;" >> "${impl_file}"
 echo "" >> "${impl_file}"
 echo "#define IMAGE_PAIR_NUM ${file_num}" >> "${impl_file}"
 echo "static GalleryImagePair _image_pairs[IMAGE_PAIR_NUM] = {" >> "${impl_file}"
+
+# custom intro shit
+echo "#include \"intro.h\"" >> "${header_file}"
+echo "#include \"intro_second.h\"" >> "${header_file}"
+echo "    X(INTRO, intro, 8) \\" >> "${mapped_file}"
+echo "    X(INTRO_SECOND, intro_second, 8) \\" >> "${mapped_file}"
 
 for ((i = 0; i < file_num; i++)); do
     file_4bpp_pfx="${file_pfx}${i}_4bpp"
