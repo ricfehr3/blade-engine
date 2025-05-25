@@ -113,11 +113,11 @@ static void _gallery_image_init_callback(bl_Entity* p_entity) {
 }
 
 static void _presentation_timer_callback(void* p_context) {
-    static u32 presentation_blend = 128;
+    static u32 presentation_blend = 64;
     presentation_blend--;
 
     if(presentation_blend <= 0) {
-        presentation_blend = 128;
+        presentation_blend = 64;
 
         _current_image_pair = _current_image_pair + 1;
 
@@ -128,7 +128,7 @@ static void _presentation_timer_callback(void* p_context) {
         return;
     };
 
-    REG_BLDY = presentation_blend / (128 / 16);
+    REG_BLDY = presentation_blend / (64 / 16);
 
     bl_frame_timer_restart(_p_presentation_timer);
 }
@@ -151,9 +151,9 @@ static void _transition_timer_callback(void* p_context) {
         };
         bl_push_event(change_state_event);
 
-        if(++_dirty_image_count == 1) {
+        if(++_dirty_image_count == 2) {
             galleryGamestate* p_gs = getGameState();
-            bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&p_gs->pres);
+            bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&p_gs->menu);
             REG_BLDY = 0x0;
         }
 
