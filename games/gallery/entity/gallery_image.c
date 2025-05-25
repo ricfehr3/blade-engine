@@ -154,6 +154,7 @@ static void _transition_timer_callback(void* p_context) {
         if(++_dirty_image_count == 1) {
             galleryGamestate* p_gs = getGameState();
             bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&p_gs->pres);
+            REG_BLDY = 0x0;
         }
 
 

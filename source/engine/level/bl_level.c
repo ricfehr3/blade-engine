@@ -53,7 +53,7 @@ static void _change_level_event_handler(const bl_Event* p_event) {
     }
 
     // reset entities and sprites
-    //bl_unload_entities();
+    bl_unload_entities();
     bl_init_entities();
     bl_sprite_init();
     bl_image_init();
