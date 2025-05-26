@@ -10,6 +10,7 @@ from prompt_toolkit.validation import Validator, ValidationError
 from prompt_toolkit.shortcuts import clear
 
 import tti
+import overlay
 
 # Handle platform-specific key reading
 if os.name == 'nt':
@@ -135,6 +136,8 @@ for line in process.stdout:
 
 process.wait()
 
+overlay.combine_pics()
+
 clear()
 center_screen_print([f"Generating GBA Images"])
 
@@ -149,26 +152,8 @@ time.sleep(1)
 run_script_in_dir("build-game.sh", "", ".")
 
 clear()
-center_screen_print([f"Formatting Floppy Disk"])
-time.sleep(1)
-
-run_script_in_dir("reformat-floppy.sh", "", ".")
-
-process = subprocess.Popen(
-    ["./reformat-floppy.sh"],
-    text=True,
-    stdout=subprocess.PIPE,
-    stderr=subprocess.STDOUT,
-    bufsize=1
-)
-
-for line in process.stdout:
-    print(line, end='')  # already includes newline
-
-process.wait()
-
-clear()
 center_screen_print([f"Done :)"])
+
 time.sleep(3)
 
 clear()

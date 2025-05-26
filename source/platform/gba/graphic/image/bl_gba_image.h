@@ -63,7 +63,7 @@ BL_STRUCT bl_GbaImageData {
     const bl_ImageType type;
 
     u32 tiles_len;
-    const u32* tiles;
+    const unsigned int* tiles;
     u32 map_len;
     const u16* map;
     bl_GbaPaletteData palette_data;

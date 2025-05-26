@@ -14,15 +14,24 @@
 #include "freak.h"
 #include "tonc_memdef.h"
 
+#include "sound_congrat.h"
+
 static bl_Image* p_bg_image = BL_NULL;
+static bl_AudioPlayer* _p_audio = BL_NULL;
 
 static void _init(void* p_context) {
-    static bl_bool init_once = bl_false;
+    bl_AudioData audio_data = {
+        .arr = audio_sound_congrat_sample,
+        .info.len = audio_sound_congrat_sample_length,
+    };
+
+    _p_audio = bl_audio_player_create();
+    _p_audio->init(_p_audio);
+    _p_audio->set_song(_p_audio, audio_data);
+    _p_audio->play(_p_audio);
 
     p_bg_image = bl_image_create(BL_IMAGE_MENU);
     p_bg_image->img_load(p_bg_image);
-
-    init_once = bl_true;
 
     bl_load_entity(get_play_button_entity_callbacks());
     bl_load_entity(get_options_button_entity_callbacks());
@@ -37,6 +46,7 @@ static void _update(void* p_context) {
 }
 
 static void _menu_exit(void* p_context) {
+    bl_audio_player_destroy(_p_audio);
     p_bg_image->img_unload(p_bg_image);
 }
 
