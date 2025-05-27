@@ -58,8 +58,8 @@ unzip -j "${input_zip}" -d "${input_dir}"
 # FIND A GENERIC WAY. I guess that means using my own image asset generation stuff only, and thats okay if its easy.
 ln -sr buttons/* "${output_dir}"
 ln -sr intro/* "${output_dir}"
-ln -sr ../text-to-image/menu.png "${output_dir}"
-ln -sr ../text-to-image/menu.grit "${output_dir}"
+ln -sr "${MENU_FINAL_IMG}" "${output_dir}"
+ln -sr "${MENU_GRIT}" "${output_dir}"
 
 for file in ${input_dir}/*; do
     file_path="$(readlink -f ${file})"
