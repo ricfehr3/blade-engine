@@ -107,6 +107,11 @@ def run_script_in_dir(script_path, arg, work_dir):
             stderr=DEVNULL
         )
 
+try:
+    os.mkdir(os.environ.get("STAGING_DIR"))
+except:
+    print("Directoy already exists")
+
 name = ask_centered("Please Enter your Name [16 letters]", max_length=16)
 title = ask_centered("Please Enter Photo Album Title [16 letters]", max_length=16)
 
@@ -123,8 +128,10 @@ tti.make_menu_image(title, name)
 clear()
 center_screen_print([f"Extracting Images From Floppy"])
 
+zip_script = os.environ.get("TTI_SHELL_SCRIPT_DIR") + "/zip-floppy.sh"
+
 process = subprocess.Popen(
-    ["./zip-floppy.sh"],
+    [zip_script, "RUN_FOR_REAL"],
     text=True,
     stdout=subprocess.PIPE,
     stderr=subprocess.STDOUT,
@@ -138,18 +145,22 @@ process.wait()
 
 overlay.combine_pics()
 
+time.sleep(1)
+
 clear()
 center_screen_print([f"Generating GBA Images"])
 
 time.sleep(1)
 
-run_script_in_dir("image-gallery-asset-generator.sh", "cam-pics.zip", "../gallery")
+gen_script_dir = os.environ.get("BL_BASE_DIR") + "/tools/scripts/gallery"
+
+run_script_in_dir("image-gallery-asset-generator.sh", "cam-pics.zip", gen_script_dir)
 
 clear()
 center_screen_print([f"Building Cart"])
 time.sleep(1)
 
-run_script_in_dir("build-game.sh", "", ".")
+run_script_in_dir("build-game.sh", "", os.environ.get("TTI_SHELL_SCRIPT_DIR"))
 
 clear()
 center_screen_print([f"Done :)"])

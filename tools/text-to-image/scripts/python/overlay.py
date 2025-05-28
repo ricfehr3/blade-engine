@@ -12,7 +12,18 @@ def combine_pics():
     base = Image.open(base_img_file).convert("RGBA")
     text = Image.open(text_img_file).convert("RGBA")
     #overlay = Image.open("logo.png").convert("RGBA")
-    overlay = Image.open("output/MVC-001F.JPG").convert("RGBA")
+    # TODO: make this not specific
+    output_dir = os.environ.get("OUTPUT_DIR")
+    file_list = sorted(f for f in os.listdir(output_dir) if os.path.isfile(os.path.join(output_dir, f)))
+
+    if len(file_list) == 0:
+        raise ValueError("No files in output directory")
+
+    # TODO use the os stuff for this
+    first_file = output_dir + '/' + file_list[0]
+
+    #overlay = Image.open(os.environ.get("LOGO_IMG")).convert("RGBA")
+    overlay = Image.open(first_file).convert("RGBA")
 
     overlay_resized = overlay.resize((100, 80))
 

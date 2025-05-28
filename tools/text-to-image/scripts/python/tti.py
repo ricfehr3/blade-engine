@@ -30,6 +30,8 @@ def make_menu_image(title, name):
         img = Image.new('RGBA', (image_width, image_height), color='#00000000')
         draw = ImageDraw.Draw(img)
 
+        print(font_path)
+
         write_text(title, 0, draw)
         write_text(name, 1, draw)
 
