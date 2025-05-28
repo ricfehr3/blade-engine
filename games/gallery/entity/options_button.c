@@ -1,7 +1,7 @@
 #include "options_button.h"
 #include "button_generic.h"
 
-#define OPTIONS_BUTTON_X BL_INT_TO_FIXED(15)
+#define OPTIONS_BUTTON_X BL_INT_TO_FIXED(80)
 #define OPTIONS_BUTTON_Y BL_INT_TO_FIXED(55)
 
 static GenericButtonInfo _options_button_info;
