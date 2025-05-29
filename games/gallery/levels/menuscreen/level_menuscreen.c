@@ -5,6 +5,7 @@
 #include "play_button.h"
 #include "options_button.h"
 #include "question_button.h"
+#include "select_cursor.h"
 
 #include "bl_text.h"
 #include "bl_image.h"
@@ -36,6 +37,7 @@ static void _init(void* p_context) {
     bl_load_entity(get_play_button_entity_callbacks());
     bl_load_entity(get_options_button_entity_callbacks());
     bl_load_entity(get_question_button_entity_callbacks());
+    bl_load_entity(get_select_cursor_entity_callbacks());
 }
 
 static void _update(void* p_context) {

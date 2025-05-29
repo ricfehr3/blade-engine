@@ -34,3 +34,7 @@ static bl_EntityCallbackInfo _play_button_callback_info = {
 bl_EntityCallbackInfo get_play_button_entity_callbacks(void) {
     return _play_button_callback_info;
 }
+
+bl_Vec2D get_play_button_position(void) {
+    return _play_button_info.p_sprite->pos;
+}

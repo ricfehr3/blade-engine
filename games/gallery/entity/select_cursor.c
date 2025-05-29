@@ -1,0 +1,41 @@
+#include "select_cursor.h"
+#include "bl_common.h"
+#include "button_generic.h"
+
+#define SELECT_CURSOR_X BL_INT_TO_FIXED(45)
+#define SELECT_CURSOR_Y BL_INT_TO_FIXED(15)
+
+static GenericButtonInfo _select_cursor_info;
+static const bl_fixed _select_cursor_speed = BL_FIXED_SCALE_FACTOR * 2;
+static const bl_u32 _select_cursor_distance_px = 5;
+
+static void _select_cursor_init_callback(bl_Entity* p_entity);
+static void _select_cursor_frame_update_callback(bl_Entity* p_entity);
+static void _select_cursor_destroy_callback(bl_Entity* p_entity);
+
+static void _select_cursor_init_callback(bl_Entity* p_entity) {
+    bl_Vec2D button_origin = bl_vec2d_create(SELECT_CURSOR_X, SELECT_CURSOR_Y);
+    _select_cursor_info = button_generic_init(p_entity, button_origin, BL_IMAGE_SELECT_CURSOR, _select_cursor_speed, _select_cursor_distance_px);
+}
+
+static void _select_cursor_frame_update_callback(bl_Entity* p_entity) {
+    button_generic_frame_update(&_select_cursor_info);
+}
+
+static void _select_cursor_destroy_callback(bl_Entity* p_entity) {
+    button_generic_destroy(_select_cursor_info);
+}
+
+static bl_EntityCallbackInfo _select_cursor_callback_info = {
+    .init_cb = _select_cursor_init_callback,
+    .frame_update_cb = _select_cursor_frame_update_callback,
+    .destroy_cb = _select_cursor_destroy_callback,
+};
+
+bl_EntityCallbackInfo get_select_cursor_entity_callbacks(void) {
+    return _select_cursor_callback_info;
+}
+
+bl_Vec2D get_select_cursor_position(void) {
+    return _select_cursor_info.p_sprite->pos;
+}

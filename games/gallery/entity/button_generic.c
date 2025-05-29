@@ -5,6 +5,8 @@
 
 static bl_fixed _calculate_y_offset(ButtonMovementInfo* p_move_info);
 
+static int fart = 0;
+
 GenericButtonInfo button_generic_init(bl_Entity* p_entity, bl_Vec2D origin, bl_ImageType image_type, bl_fixed speed, bl_u32 distance_px) {
     GenericButtonInfo info;
     ButtonMovementInfo move_info;
@@ -27,7 +29,11 @@ GenericButtonInfo button_generic_init(bl_Entity* p_entity, bl_Vec2D origin, bl_I
             bl_vec2d_fixed_to_int(info.p_entity->pos),
             info.image_type);
 
+    if(fart != 0) {
     info.p_sprite->render(info.p_sprite);
+    }
+
+    fart++;
 
     return info;
 }
