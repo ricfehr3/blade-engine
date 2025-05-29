@@ -15,6 +15,11 @@
 #include "bl_math.h"
 #include "bl_sprite.h"
 
+#define BL_ENTITY_CALL(entity, fn_id, ctx)    \
+    do {                                      \
+        (entity).p_functions[(fn_id)]((ctx)); \
+    } while (0)
+
 /**
  * @brief Max number of active/tracked entities
  */
@@ -53,7 +58,9 @@ BL_STRUCT {
     bl_FrameEntityCallback frame_update_cb;
     /** Entity Destroy Callback */
     bl_DestroyEntityCallback destroy_cb;
-} bl_EntityCallbackInfo;
+    /** Entity Unique Fucntions */
+    bl_FunctionPointer* p_functions;
+} bl_EntityInfo;
 
 /**
  * @brief A struct holding information required for blade engine entities.
@@ -66,7 +73,7 @@ BL_STRUCT {
  */
 BL_STRUCT bl_Entity {
     /** Pointer to init/update/destroy callbacks for entity */
-    bl_EntityCallbackInfo callback_info;
+    bl_EntityInfo info;
 
     // TODO: see other todo in bl_gba_sprite.c that's where screen pos is supposed
     // to be stored but ur using this for now cuz you a freq
@@ -86,6 +93,12 @@ BL_STRUCT bl_Entity {
 
     /** Flag for if the entity will be rendered or not */
     bl_bool visible;
+
+    // An array of function pointers to run.
+    // You put an enum in the header of your entity
+    // and use those offsets to call functions unique
+    // to that entity
+    bl_FunctionPointer* p_functions;
 } bl_Entity;
 
 /**
@@ -108,7 +121,7 @@ void bl_unload_entities(void);
  * the entities callback.
  * @returns bl_true if successful, false otherwise
  */
-bl_bool bl_load_entity(bl_EntityCallbackInfo entity_callback_info);
+bl_bool bl_load_entity(bl_EntityInfo entity_callback_info);
 
 /**
  * @brief Process update frame for loaded entities

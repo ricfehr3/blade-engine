@@ -5,7 +5,8 @@
 #include "bl_gba.h"
 #include "tonc.h"
 
-#define MAX_IMAGES 4
+// THIS IS LIKE SPRITES AND OTHER IMAGES BRO
+#define MAX_IMAGES 64
 
 typedef struct {
     u32 tile_index;
