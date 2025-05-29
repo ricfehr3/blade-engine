@@ -140,7 +140,8 @@ typedef bl_s8 bl_bool;
 /**
  * General callback type. No return, void* pointer for generic argument passing
  */
-typedef void (*bl_GeneralCallback)(void* context);
+typedef void (*bl_FunctionPointer)(void* context);
+typedef bl_FunctionPointer bl_GeneralCallback;
 
 /**
  * Basic fixed point type, same as signed 32-bit integer

@@ -10,6 +10,7 @@ static const bl_u32 _options_button_distance_px = 3;
 
 static void _options_button_init_callback(bl_Entity* p_entity);
 static void _options_button_frame_update_callback(bl_Entity* p_entity);
+static void _options_button_destroy_callback(bl_Entity* p_entity);
 
 static void _options_button_init_callback(bl_Entity* p_entity) {
     bl_Vec2D button_origin = bl_vec2d_create(OPTIONS_BUTTON_X, OPTIONS_BUTTON_Y);
@@ -20,10 +21,27 @@ static void _options_button_frame_update_callback(bl_Entity* p_entity) {
     button_generic_frame_update(&_options_button_info);
 }
 
+static void _options_button_destroy_callback(bl_Entity* p_entity) {
+    button_generic_destroy(_options_button_info);
+}
+
+static void _option_button_get_info(void* p_context) {
+    BL_MEMCPY(p_context, &_option_button_info, sizeof(GenericButtonInfo));
+    //p_context = &_play_button_get_info;
+}
+
+static void _option_button_select(void* p_context) {
+}
+
+static bl_FunctionPointer _p_fncts[PLAY_BUTTON_FPTR_MAX] = {
+    _option_button_get_info,
+    _option_button_select,
+};
+
 static bl_EntityCallbackInfo _options_button_callback_info = {
     .init_cb = _options_button_init_callback,
     .frame_update_cb = _options_button_frame_update_callback,
-    .destroy_cb = BL_NULL,
+    .destroy_cb = _options_button_frame_update_callback,
 };
 
 bl_EntityCallbackInfo get_options_button_entity_callbacks(void) {

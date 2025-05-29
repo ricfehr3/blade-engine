@@ -20,9 +20,6 @@ static bl_u32 _counter = 0;
 static const bl_u32 _scale = 8;
 
 static void _init(void* p_context) {
-    //REG_BLDCNT= BLD_BG0 | BLD_WHITE;
-    //REG_BLDY = 0x1f;
-
     bl_AudioData audio_data = {
         .arr = audio_sound_trance_sample,
         .info.len = audio_sound_trance_sample_length,
