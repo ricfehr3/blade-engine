@@ -29,10 +29,23 @@ static void _question_button_destroy_callback(bl_Entity* p_entity) {
     button_generic_destroy(_question_button_info);
 }
 
+static void _question_button_get_info(void* p_context) {
+    BL_MEMCPY(p_context, &_question_button_info, sizeof(GenericButtonInfo));
+    //p_context = &_play_button_get_info;
+}
+
+static void _question_button_select(void* p_context) {
+}
+
+static bl_FunctionPointer _p_fncts[QUESTION_BUTTON_FPTR_MAX] = {
+    _question_button_get_info,
+    _question_button_select,
+};
 static bl_EntityInfo _question_button_callback_info = {
     .init_cb = _question_button_init_callback,
     .frame_update_cb = _question_button_frame_update_callback,
     .destroy_cb = _question_button_destroy_callback,
+    .p_functions = _p_fncts,
 };
 
 bl_EntityInfo get_question_button_entity(void) {

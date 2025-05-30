@@ -19,7 +19,8 @@ BL_STRUCT GenericButtonInfo {
     bl_Vec2D origin;
     bl_ImageType image_type;
     ButtonMovementInfo move_info;
-} GenericButtonInfo;
+}
+GenericButtonInfo;
 
 // returns the sprite pointer from the image
 GenericButtonInfo button_generic_init(bl_Entity* p_entity,

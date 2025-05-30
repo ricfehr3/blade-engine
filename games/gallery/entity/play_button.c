@@ -31,7 +31,8 @@ static void _play_button_destroy_callback(bl_Entity* p_entity) {
 }
 
 static void _play_button_get_info(void* p_context) {
-    p_context = &_play_button_get_info;
+    BL_MEMCPY(p_context, &_play_button_info, sizeof(GenericButtonInfo));
+    //p_context = &_play_button_get_info;
 }
 
 static void _play_button_select(void* p_context) {
@@ -51,6 +52,6 @@ static bl_EntityInfo _play_button_callback_info = {
     .p_functions = _p_fncts,
 };
 
-bl_EntityInfo get_play_button_entity_info(void) {
+bl_EntityInfo get_play_button_entity(void) {
     return _play_button_callback_info;
 }

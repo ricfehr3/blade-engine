@@ -28,10 +28,24 @@ static void _options_button_destroy_callback(bl_Entity* p_entity) {
     button_generic_destroy(_options_button_info);
 }
 
+static void _options_button_get_info(void* p_context) {
+    BL_MEMCPY(p_context, &_options_button_info, sizeof(GenericButtonInfo));
+    //p_context = &_play_button_get_info;
+}
+
+static void _options_button_select(void* p_context) {
+}
+
+static bl_FunctionPointer _p_fncts[OPTIONS_BUTTON_FPTR_MAX] = {
+    _options_button_get_info,
+    _options_button_select,
+};
+
 static bl_EntityInfo _options_button_callback_info = {
     .init_cb = _options_button_init_callback,
     .frame_update_cb = _options_button_frame_update_callback,
     .destroy_cb = _options_button_destroy_callback,
+    .p_functions = _p_fncts,
 };
 
 bl_EntityInfo get_options_button_entity(void) {

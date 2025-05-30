@@ -19,7 +19,10 @@ file blade-engine.elf
 #break bl_dispatch_events
 #break bl_collision_frame
 
-break bl_gba_sprite_create
+#break bl_gba_sprite_create
+
+b main
+#break level_menuscreen.c:55
 
 target remote localhost:2345
 

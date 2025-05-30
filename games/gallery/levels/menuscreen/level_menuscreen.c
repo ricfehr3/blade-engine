@@ -1,5 +1,7 @@
 #include "level_menuscreen.h"
 
+#include "bl_common.h"
+#include "button_generic.h"
 #include "gallery.h"
 
 #include "play_button.h"
@@ -43,16 +45,47 @@ static void _init(void* p_context) {
     p_bg_image = bl_image_create(BL_IMAGE_MENU);
     p_bg_image->img_load(p_bg_image);
 
-    bl_load_entity(get_play_button_entity_info());
+    bl_load_entity(get_play_button_entity());
     bl_load_entity(get_options_button_entity());
     bl_load_entity(get_question_button_entity());
     bl_load_entity(get_select_cursor_entity());
 }
 
+static void move_cursor(void) {
+    GenericButtonInfo info;
+
+    switch(_menu_selection) {
+        case MENUS_SELECTION_PLAY:
+            get_play_button_entity().p_functions[PLAY_BUTTON_FPTR_BUTTON_INFO](&info);
+            info.origin.x += BL_INT_TO_FIXED(35);
+            get_select_cursor_entity().p_functions[0](&info);
+            break;
+        case MENUS_SELECTION_OPTS:
+            get_options_button_entity().p_functions[OPTIONS_BUTTON_FPTR_BUTTON_INFO](&info);
+            info.origin.x -= BL_INT_TO_FIXED(35);
+            get_select_cursor_entity().p_functions[0](&info);
+            break;
+        case MENUS_SELECTION_QUESTION:
+            get_question_button_entity().p_functions[QUESTION_BUTTON_FPTR_BUTTON_INFO](&info);
+            info.origin.x += BL_INT_TO_FIXED(35);
+            get_select_cursor_entity().p_functions[0](&info);
+            break;
+        default:
+            break;
+    }
+}
+
 static void _update(void* p_context) {
-    if(bl_key_hit(KEY_B)) {
+    if(bl_key_hit(KEY_DOWN)) {
+        _menu_selection = (_menu_selection + 1) % (MENUS_SELECTION_MAX - 1);
+        move_cursor();
+    } else if(bl_key_hit(KEY_UP)) {
+        _menu_selection = (_menu_selection - 1) % (MENUS_SELECTION_MAX - 1);
+        move_cursor();
+    } else if(bl_key_hit(KEY_B)) {
         _menu_selection = (_menu_selection + 1) % MENUS_SELECTION_MAX;
-        get_play_button_entity_info().p_functions[PLAY_BUTTON_FPTR_SELECT](BL_NULL);
+        get_play_button_entity().p_functions[PLAY_BUTTON_FPTR_SELECT](BL_NULL);
+
     } else if(bl_key_hit(KEY_A)) {
         galleryGamestate* p_gs = getGameState();
         bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&p_gs->pres);
@@ -68,7 +101,6 @@ const bl_LevelCallbacksInfo get_level_menuscreen_callbacks_info(void) {
     static const bl_LevelCallbacksInfo _callbacks = {
         .on_enter_cb = _init,
         .on_update_cb = _update,
-        //.on_exit_cb = BL_NULL,
         .on_exit_cb = _menu_exit, // TODO: this also makes the screen blank from the image unload, need to add defferred "safe" or whatever loading and unloading
     };
 

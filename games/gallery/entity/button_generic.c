@@ -44,6 +44,7 @@ GenericButtonInfo button_generic_destroy(GenericButtonInfo info) {
 
 void button_generic_frame_update(GenericButtonInfo* p_info) {
     bl_fixed offset_y = _calculate_y_offset(&p_info->move_info);
+    p_info->p_entity->pos.x = p_info->origin.x;
     p_info->p_entity->pos.y = p_info->origin.y + offset_y;
 
     p_info->p_sprite->set_position(p_info->p_sprite, bl_vec2d_fixed_to_int(p_info->p_entity->pos));

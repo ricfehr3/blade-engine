@@ -10,6 +10,6 @@ typedef enum {
     PLAY_BUTTON_FPTR_MAX,
 } PLAY_BUTTON_FPTR;
 
-bl_EntityInfo get_play_button_entity_info(void);
+bl_EntityInfo get_play_button_entity(void);
 
 #endif // _PLAY_BUTTON_H_
