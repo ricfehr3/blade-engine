@@ -13,7 +13,11 @@ static void _options_button_frame_update_callback(bl_Entity* p_entity);
 
 static void _options_button_init_callback(bl_Entity* p_entity) {
     bl_Vec2D button_origin = bl_vec2d_create(OPTIONS_BUTTON_X, OPTIONS_BUTTON_Y);
-    _options_button_info = button_generic_init(p_entity, button_origin, BL_IMAGE_OPTIONS_BUTTON, _options_button_speed, _options_button_distance_px);
+    _options_button_info = button_generic_init(p_entity,
+                                               button_origin,
+                                               BL_IMAGE_OPTIONS_BUTTON,
+                                               _options_button_speed,
+                                               _options_button_distance_px);
 }
 
 static void _options_button_frame_update_callback(bl_Entity* p_entity) {
@@ -24,12 +28,12 @@ static void _options_button_destroy_callback(bl_Entity* p_entity) {
     button_generic_destroy(_options_button_info);
 }
 
-static bl_EntityCallbackInfo _options_button_callback_info = {
+static bl_EntityInfo _options_button_callback_info = {
     .init_cb = _options_button_init_callback,
     .frame_update_cb = _options_button_frame_update_callback,
     .destroy_cb = _options_button_destroy_callback,
 };
 
-bl_EntityCallbackInfo get_options_button_entity_callbacks(void) {
+bl_EntityInfo get_options_button_entity(void) {
     return _options_button_callback_info;
 }

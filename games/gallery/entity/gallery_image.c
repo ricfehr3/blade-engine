@@ -101,6 +101,8 @@ static void _gallery_image_init_callback(bl_Entity* p_entity) {
     REG_BLDCNT= BLD_ALL | BLD_WHITE;
     REG_BLDY = 0xF;
 
+    _current_image_pair = BL_IMAGE_INTRO;
+
     _p_presentation_timer = bl_frame_timer_get(1, _presentation_timer_callback, BL_NULL);
     _p_transition_timer = bl_frame_timer_get(1, _transition_timer_callback, BL_NULL);
     _p_wait_timer = bl_frame_timer_get(1, _wait_timer_callback, BL_NULL);
@@ -155,6 +157,7 @@ static void _transition_timer_callback(void* p_context) {
             galleryGamestate* p_gs = getGameState();
             bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&p_gs->menu);
             REG_BLDY = 0x0;
+            _dirty_image_count = 0;
         }
 
 
@@ -209,12 +212,12 @@ static void _gallery_image_frame_exit_callback(bl_Entity* p_entity) {
     _p_image_current->img_unload(_p_image_current);
 }
 
-static bl_EntityCallbackInfo _gallery_image_callback_info = {
+static bl_EntityInfo _gallery_image_callback_info = {
     .init_cb = _gallery_image_init_callback,
     .frame_update_cb = _gallery_image_frame_update_callback,
     .destroy_cb = _gallery_image_frame_exit_callback,
 };
 
-bl_EntityCallbackInfo get_gallery_image_entity_callbacks(void) {
+bl_EntityInfo get_gallery_image_entity_callbacks(void) {
     return _gallery_image_callback_info;
 }

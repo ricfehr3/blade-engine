@@ -3,6 +3,6 @@
 
 #include "bl_entity.h"
 
-bl_EntityCallbackInfo get_options_button_entity_callbacks(void);
+bl_EntityInfo get_options_button_entity(void);
 
 #endif // _OPTIONS_BUTTON_H_

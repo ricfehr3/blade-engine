@@ -17,6 +17,15 @@
 
 #include "sound_congrat.h"
 
+typedef enum {
+    MENUS_SELECTION_PLAY,
+    MENUS_SELECTION_OPTS,
+    MENUS_SELECTION_QUESTION,
+    MENUS_SELECTION_MAX,
+} MENU_SELECTION;
+
+static MENU_SELECTION _menu_selection = MENUS_SELECTION_PLAY;
+
 static bl_Image* p_bg_image = BL_NULL;
 static bl_AudioPlayer* _p_audio = BL_NULL;
 
@@ -34,14 +43,17 @@ static void _init(void* p_context) {
     p_bg_image = bl_image_create(BL_IMAGE_MENU);
     p_bg_image->img_load(p_bg_image);
 
-    bl_load_entity(get_play_button_entity_callbacks());
-    bl_load_entity(get_options_button_entity_callbacks());
-    bl_load_entity(get_question_button_entity_callbacks());
-    bl_load_entity(get_select_cursor_entity_callbacks());
+    bl_load_entity(get_play_button_entity_info());
+    bl_load_entity(get_options_button_entity());
+    bl_load_entity(get_question_button_entity());
+    bl_load_entity(get_select_cursor_entity());
 }
 
 static void _update(void* p_context) {
-    if(bl_key_hit(KEY_A)) {
+    if(bl_key_hit(KEY_B)) {
+        _menu_selection = (_menu_selection + 1) % MENUS_SELECTION_MAX;
+        get_play_button_entity_info().p_functions[PLAY_BUTTON_FPTR_SELECT](BL_NULL);
+    } else if(bl_key_hit(KEY_A)) {
         galleryGamestate* p_gs = getGameState();
         bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&p_gs->pres);
     }

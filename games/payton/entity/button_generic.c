@@ -4,7 +4,11 @@
 
 static bl_fixed _calculate_y_offset(ButtonMovementInfo* p_move_info);
 
-GenericButtonInfo button_generic_init(bl_Entity* p_entity, bl_Vec2D origin, bl_ImageType image_type, bl_fixed speed, bl_u32 distance_px) {
+GenericButtonInfo button_generic_init(bl_Entity* p_entity,
+                                      bl_Vec2D origin,
+                                      bl_ImageType image_type,
+                                      bl_fixed speed,
+                                      bl_u32 distance_px) {
     GenericButtonInfo info;
     ButtonMovementInfo move_info;
 
@@ -28,6 +32,8 @@ GenericButtonInfo button_generic_init(bl_Entity* p_entity, bl_Vec2D origin, bl_I
 
     info.p_sprite->render(info.p_sprite);
 
+    info.
+
     return info;
 }
 
@@ -36,6 +42,10 @@ void button_generic_frame_update(GenericButtonInfo* p_info) {
     p_info->p_entity->pos.y = p_info->origin.y + offset_y;
 
     p_info->p_sprite->set_position(p_info->p_sprite, bl_vec2d_fixed_to_int(p_info->p_entity->pos));
+}
+
+bl_FunctionPointer* button_generic_get_function_pointers(GenericButtonInfo* p_info) {
+    return
 }
 
 static bl_fixed _calculate_y_offset(ButtonMovementInfo* p_move_info) {

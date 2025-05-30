@@ -14,7 +14,11 @@ static void _question_button_frame_update_callback(bl_Entity* p_entity);
 
 static void _question_button_init_callback(bl_Entity* p_entity) {
     bl_Vec2D button_origin = bl_vec2d_create(QUESTION_BUTTON_X, QUESTION_BUTTON_Y);
-    _question_button_info = button_generic_init(p_entity, button_origin, BL_IMAGE_QUESTION_BUTTON, _question_button_speed, _question_button_distance_px);
+    _question_button_info = button_generic_init(p_entity,
+                                                button_origin,
+                                                BL_IMAGE_QUESTION_BUTTON,
+                                                _question_button_speed,
+                                                _question_button_distance_px);
 }
 
 static void _question_button_frame_update_callback(bl_Entity* p_entity) {
@@ -25,12 +29,12 @@ static void _question_button_destroy_callback(bl_Entity* p_entity) {
     button_generic_destroy(_question_button_info);
 }
 
-static bl_EntityCallbackInfo _question_button_callback_info = {
+static bl_EntityInfo _question_button_callback_info = {
     .init_cb = _question_button_init_callback,
     .frame_update_cb = _question_button_frame_update_callback,
     .destroy_cb = _question_button_destroy_callback,
 };
 
-bl_EntityCallbackInfo get_question_button_entity_callbacks(void) {
+bl_EntityInfo get_question_button_entity(void) {
     return _question_button_callback_info;
 }

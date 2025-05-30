@@ -3,6 +3,6 @@
 
 #include "bl_entity.h"
 
-bl_EntityCallbackInfo get_question_button_entity_callbacks(void);
+bl_EntityInfo get_question_button_entity(void);
 
 #endif // _QUESTION_BUTTON_H_
