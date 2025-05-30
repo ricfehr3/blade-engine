@@ -1,6 +1,7 @@
 #include "select_cursor.h"
 #include "bl_common.h"
 #include "bl_math.h"
+#include "bl_sprite.h"
 #include "button_generic.h"
 
 #define SELECT_CURSOR_X BL_INT_TO_FIXED(45)
@@ -37,7 +38,17 @@ static void _select_cursor_copy_info(void* p_context) {
     _select_cursor_info.move_info = p_info->move_info;
 }
 
-bl_FunctionPointer p_fnct[1] = {_select_cursor_copy_info};
+static void _select_cursor_flip_sprite(void* p_context) {
+    bl_bool flip = *(bl_bool*)p_context;
+    if(flip ^ _select_cursor_info.p_sprite->h_flip) {
+        bl_sprite_flip(_select_cursor_info.p_sprite);
+    }
+}
+
+bl_FunctionPointer p_fnct[SELECT_CURSOR_FPTR_MAX] = {
+    _select_cursor_copy_info,
+    _select_cursor_flip_sprite,
+};
 
 static bl_EntityInfo _select_cursor_callback_info = {
     .init_cb = _select_cursor_init_callback,

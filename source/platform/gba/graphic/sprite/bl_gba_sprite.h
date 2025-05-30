@@ -9,5 +9,6 @@
 void bl_gba_sprite_init(void);
 bl_Sprite* bl_gba_sprite_create(bl_Vec2D pos, bl_ImageType image_type);
 void bl_gba_sprite_destroy(bl_Sprite* p_sprite);
+void bl_gba_sprite_flip(bl_Sprite* p_sprite);
 
 #endif // _BL_GBA_SPRITE_H_

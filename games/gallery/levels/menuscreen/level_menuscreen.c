@@ -54,36 +54,40 @@ static void _init(void* p_context) {
 static void move_cursor(void) {
     GenericButtonInfo info;
 
+    bl_bool flipped = false;
+
     switch(_menu_selection) {
         case MENUS_SELECTION_PLAY:
             get_play_button_entity().p_functions[PLAY_BUTTON_FPTR_BUTTON_INFO](&info);
             info.origin.x += BL_INT_TO_FIXED(35);
-            get_select_cursor_entity().p_functions[0](&info);
+            get_select_cursor_entity().p_functions[SELECT_CURSOR_FPTR_COPY_INFO](&info);
             break;
         case MENUS_SELECTION_OPTS:
             get_options_button_entity().p_functions[OPTIONS_BUTTON_FPTR_BUTTON_INFO](&info);
             info.origin.x -= BL_INT_TO_FIXED(35);
-            get_select_cursor_entity().p_functions[0](&info);
+            get_select_cursor_entity().p_functions[SELECT_CURSOR_FPTR_COPY_INFO](&info);
+            flipped = true;
             break;
         case MENUS_SELECTION_QUESTION:
             get_question_button_entity().p_functions[QUESTION_BUTTON_FPTR_BUTTON_INFO](&info);
             info.origin.x += BL_INT_TO_FIXED(35);
-            get_select_cursor_entity().p_functions[0](&info);
+            get_select_cursor_entity().p_functions[SELECT_CURSOR_FPTR_COPY_INFO](&info);
             break;
         default:
             break;
     }
+
+    get_select_cursor_entity().p_functions[SELECT_CURSOR_FPTR_FLIP_SPRITE](&flipped);
 }
 
 static void _update(void* p_context) {
     if(bl_key_hit(KEY_DOWN)) {
-        _menu_selection = (_menu_selection + 1) % (MENUS_SELECTION_MAX - 1);
+        _menu_selection = (_menu_selection + 1) % (MENUS_SELECTION_MAX);
         move_cursor();
     } else if(bl_key_hit(KEY_UP)) {
-        _menu_selection = (_menu_selection - 1) % (MENUS_SELECTION_MAX - 1);
+        _menu_selection = _menu_selection - 1 < 0 ? MENUS_SELECTION_MAX - 1 : _menu_selection - 1;
         move_cursor();
     } else if(bl_key_hit(KEY_B)) {
-        _menu_selection = (_menu_selection + 1) % MENUS_SELECTION_MAX;
         get_play_button_entity().p_functions[PLAY_BUTTON_FPTR_SELECT](BL_NULL);
 
     } else if(bl_key_hit(KEY_A)) {

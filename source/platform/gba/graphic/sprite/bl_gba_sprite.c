@@ -1,6 +1,8 @@
 #include "bl_gba_sprite.h"
 #include "bl_gba.h"
 #include "bl_gba_image.h"
+#include "tonc_memdef.h"
+#include "tonc_types.h"
 
 static void _load_sprite(bl_Sprite* p_sprite);
 static void _register_object_graphic_attribute(bl_ObjectGraphicAttribute* p_attr);
@@ -42,6 +44,7 @@ bl_Sprite* bl_gba_sprite_create(bl_Vec2D pos, bl_ImageType image_type) {
             p_gba_sprite->sprite.render = _gba_sprite_render;
             p_gba_sprite->sprite.update = _gba_sprite_update;
             p_gba_sprite->sprite.set_position = _gba_sprite_set_position;
+            p_gba_sprite->sprite.h_flip = bl_false;
 
 
             p_gba_sprite->in_use = bl_true;
@@ -61,6 +64,16 @@ void bl_gba_sprite_destroy(bl_Sprite* p_sprite) {
         }
     }
 }
+
+void bl_gba_sprite_flip(bl_Sprite* p_sprite) {
+    if(p_sprite->h_flip) {
+        (*(OBJ_ATTR**)p_sprite->p_platform_data)->attr1 &= ~ATTR1_HFLIP;
+    } else {
+        (*(OBJ_ATTR**)p_sprite->p_platform_data)->attr1 |= ATTR1_HFLIP;
+    }
+    p_sprite->h_flip = !p_sprite->h_flip;
+}
+
 
 static void _load_sprite(bl_Sprite* p_sprite) {
     *(OBJ_ATTR**)p_sprite->p_platform_data = &_obj_buffer[_obj_offset];
@@ -93,8 +106,6 @@ static void _gba_sprite_render(bl_Sprite* p_sprite) {
     _load_sprite(p_sprite);
 }
 
-static void _gba_sprite_update(bl_Sprite* p_sprite) {}
-
 static void _gba_sprite_set_position(bl_Sprite* p_sprite, bl_Vec2D position) {
     obj_set_pos(*(OBJ_ATTR**)p_sprite->p_platform_data, position.x, position.y);
 }
@@ -102,3 +113,5 @@ static void _gba_sprite_set_position(bl_Sprite* p_sprite, bl_Vec2D position) {
 // TODO, there's like 3 positions lol. this one wont even work bcuz it's going
 // to be a different sprite every time even if it's the same on cuz like, you
 // can't set the position like that. THIS should be screen pos tho
+
+static void _gba_sprite_update(bl_Sprite* p_sprite) {}
