@@ -5,8 +5,6 @@
 
 static bl_fixed _calculate_y_offset(ButtonMovementInfo* p_move_info);
 
-static int fart = 0;
-
 GenericButtonInfo button_generic_init(bl_Entity* p_entity,
                                       bl_Vec2D origin,
                                       bl_ImageType image_type,

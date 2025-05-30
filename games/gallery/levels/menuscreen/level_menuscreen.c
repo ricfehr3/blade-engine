@@ -1,6 +1,7 @@
 #include "level_menuscreen.h"
 
 #include "bl_common.h"
+#include "bl_entity.h"
 #include "button_generic.h"
 #include "gallery.h"
 
@@ -54,30 +55,35 @@ static void _init(void* p_context) {
 static void move_cursor(void) {
     GenericButtonInfo info;
 
-    bl_bool flipped = false;
+    bl_bool flipped = bl_false;
+    static bl_bool flipped_prev = bl_false;
 
     switch(_menu_selection) {
         case MENUS_SELECTION_PLAY:
-            get_play_button_entity().p_functions[PLAY_BUTTON_FPTR_BUTTON_INFO](&info);
+            BL_ENTITY_CALL(get_play_button_entity(), PLAY_BUTTON_FPTR_BUTTON_INFO, &info);
             info.origin.x += BL_INT_TO_FIXED(35);
-            get_select_cursor_entity().p_functions[SELECT_CURSOR_FPTR_COPY_INFO](&info);
+            BL_ENTITY_CALL(get_select_cursor_entity(), SELECT_CURSOR_FPTR_COPY_INFO, &info);
             break;
         case MENUS_SELECTION_OPTS:
-            get_options_button_entity().p_functions[OPTIONS_BUTTON_FPTR_BUTTON_INFO](&info);
+            BL_ENTITY_CALL(get_options_button_entity(), OPTIONS_BUTTON_FPTR_BUTTON_INFO, &info);
             info.origin.x -= BL_INT_TO_FIXED(35);
-            get_select_cursor_entity().p_functions[SELECT_CURSOR_FPTR_COPY_INFO](&info);
+            BL_ENTITY_CALL(get_select_cursor_entity(), SELECT_CURSOR_FPTR_COPY_INFO, &info);
             flipped = true;
             break;
         case MENUS_SELECTION_QUESTION:
-            get_question_button_entity().p_functions[QUESTION_BUTTON_FPTR_BUTTON_INFO](&info);
+            BL_ENTITY_CALL(get_question_button_entity(), QUESTION_BUTTON_FPTR_BUTTON_INFO, &info);
             info.origin.x += BL_INT_TO_FIXED(35);
-            get_select_cursor_entity().p_functions[SELECT_CURSOR_FPTR_COPY_INFO](&info);
+            BL_ENTITY_CALL(get_select_cursor_entity(), SELECT_CURSOR_FPTR_COPY_INFO, &info);
             break;
         default:
             break;
     }
 
-    get_select_cursor_entity().p_functions[SELECT_CURSOR_FPTR_FLIP_SPRITE](&flipped);
+    if(flipped != flipped_prev) {
+        BL_ENTITY_CALL(get_select_cursor_entity(), SELECT_CURSOR_FPTR_FLIP_SPRITE, &flipped);
+    }
+
+    flipped_prev = flipped;
 }
 
 static void _update(void* p_context) {

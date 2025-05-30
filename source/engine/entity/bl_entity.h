@@ -15,6 +15,11 @@
 #include "bl_math.h"
 #include "bl_sprite.h"
 
+#define BL_ENTITY_CALL(entity, fn_id, ctx)    \
+    do {                                      \
+        (entity).p_functions[(fn_id)]((ctx)); \
+    } while (0)
+
 /**
  * @brief Max number of active/tracked entities
  */
