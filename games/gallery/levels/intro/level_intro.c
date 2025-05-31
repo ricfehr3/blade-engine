@@ -9,7 +9,8 @@
 
 #include "bl_audio.h"
 
-#include "gallery_image.h"
+#include "gallery_intro.h"
+#include "selectable_gallery.h"
 
 #include "sound_trance.h"
 
@@ -30,20 +31,10 @@ static void _init(void* p_context) {
     _p_audio->set_song(_p_audio, audio_data);
     _p_audio->play(_p_audio);
 
-    bl_load_entity(get_gallery_image_entity_callbacks());
-
-    //bl_Image* image = bl_image_create(BL_IMAGE_INTRO);
-    //image->img_load(image);
-
-    //_counter = 0;
+    bl_load_entity(get_gallery_intro_entity_callbacks());
 }
 
-static void _update(void* p_context) {
-    //bl_u32 fade =  0xf - (_counter / _scale);
-    //if(fade > 0) _counter++;
-
-    //REG_BLDY = fade;
-}
+static void _update(void* p_context) {}
 
 static void _level_exit(void* p_context) {
     bl_audio_player_destroy(_p_audio);

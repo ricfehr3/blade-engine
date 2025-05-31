@@ -29,13 +29,6 @@ typedef enum {
 
 static TransitionState _current_transition_state = TRANSITION_STATE_FADE_IN;
 
-BL_STRUCT {
-    enum {
-        GALLERY_FORWARD,
-        GALLERY_BACKWARD,
-    } direction;
-} GalleryState;
-
 static GalleryState _g_state;
 
 static void _gallery_image_init_callback(bl_Entity* p_entity) {
@@ -106,7 +99,6 @@ static void _transition_timer_callback(void* p_context) {
 }
 
 static void _gallery_image_frame_update_callback(bl_Entity* p_entity) {
-    //if(bl_key_hit(0)) { // key A
     if(bl_key_tri_horz() == 1) {
         ((GalleryState*)_p_transition_timer->p_context)->direction = GALLERY_FORWARD;
         bl_frame_timer_restart(_p_transition_timer);

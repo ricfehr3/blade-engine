@@ -9,6 +9,8 @@ GAMEDIRS    := $(GAME_RELATIVE_DIR)                           \
                $(GAME_RELATIVE_DIR)/levels/menuscreen         \
                $(GAME_RELATIVE_DIR)/levels/callbacks          \
                $(GAME_RELATIVE_DIR)/entity                    \
+               $(GAME_RELATIVE_DIR)/entity/buttons            \
+               $(GAME_RELATIVE_DIR)/entity/buttons/generic    \
                $(GAME_RELATIVE_DIR)/events                    \
                $(GAME_RELATIVE_DIR)/audio                     \
 
