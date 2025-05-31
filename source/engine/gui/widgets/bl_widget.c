@@ -17,7 +17,9 @@ bl_GuiWidget* bl_widget_get(
     bl_Vec2D pos,
     bl_bool has_sprite,
     bl_ImageType image_type,
-    bl_char* p_text) {
+    bl_char* p_text,
+    bl_FunctionPointer on_update,
+    bl_FunctionPointer on_select) {
     for(bl_u32 i = 0; i < BL_MAX_GUI_WIDGETS; i++) {
         if(!_widgets[i].in_use) {
             bl_GuiWidget* p_widget = &_widgets[i].widget;
@@ -26,6 +28,8 @@ bl_GuiWidget* bl_widget_get(
             p_widget->sprite_info.image_type = image_type;
             p_widget->sprite_info.p_sprite = BL_NULL;
             p_widget->p_text = p_text;
+            p_widget->update = on_update;
+            p_widget->select = on_select;
             _widgets[i].in_use = bl_true;
             return p_widget;
         }
@@ -48,6 +52,7 @@ static void bl_init_widget(bl_GuiWidget* p_widget) {
 static void bl_update_widget(bl_GuiWidget* p_widget) {
     if(p_widget->sprite_info.has_sprite) {
         p_widget->sprite_info.p_sprite->set_position(p_widget->sprite_info.p_sprite, p_widget->pos);
+        p_widget->update(BL_NULL);
     }
 }
 

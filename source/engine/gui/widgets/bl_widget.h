@@ -10,6 +10,11 @@
 #include "bl_math.h"
 #include "bl_sprite.h"
 
+typedef enum {
+    BL_GUI_WIDGET_TYPE_BUTTON,
+    BL_GUI_WIDGET_TYPE_MAX,
+} bl_GuiWidgetType;
+
 BL_STRUCT bl_GuiWidget {
     /** Widget Position on Screen */
     bl_Vec2D pos;
@@ -23,13 +28,18 @@ BL_STRUCT bl_GuiWidget {
     } sprite_info;
     /** Optional Text*/
     bl_char* p_text;
+
+    bl_FunctionPointer update;
+    bl_FunctionPointer select;
 } bl_GuiWidget;
 
 bl_GuiWidget* bl_widget_get(
     bl_Vec2D pos,
     bl_bool has_sprite,
     bl_ImageType image_type,
-    bl_char* p_text);
+    bl_char* p_text,
+    bl_FunctionPointer on_update,
+    bl_FunctionPointer on_select);
 
 void bl_widgets_init(void);
 void bl_widgets_update(void);

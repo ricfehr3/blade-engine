@@ -8,6 +8,10 @@
 #include "options_button_image.h"
 #include "question_button_image.h"
 #include "select_cursor_image.h"
+#include "select_cursor_image.h"
+#include "select_cursor_image.h"
+#include "a_icon.h"
+#include "b_icon.h"
 
 #include "bl_level.h"
 
@@ -16,6 +20,8 @@
     X(OPTIONS_BUTTON, options_button_image)    \
     X(QUESTION_BUTTON, question_button_image)  \
     X(SELECT_CURSOR, select_cursor_image)      \
+    X(A_ICON, a_icon)                          \
+    X(B_ICON, b_icon)
 
 BL_STRUCT galleryGamestate {
     bl_level pres;

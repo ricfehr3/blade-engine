@@ -15,6 +15,7 @@
 #include "presenting_cbs.h"
 
 #include "bl_input.h"
+#include "bl_button.h"
 
 #include "bl_widget.h"
 #include "bl_gui.h"
@@ -34,10 +35,10 @@ static void _init(void* p_context) {
     _p_audio->set_song(_p_audio, audio_data);
     _p_audio->play(_p_audio);
 
-    _p_button_a_instruction = bl_widget_get(
-        bl_vec2d_create(3, 125),
-        bl_true,
-        BL_IMAGE_PLAY_BUTTON,
+    _p_button_a_instruction = bl_button_get(
+        bl_vec2d_create(3, 150),
+        BL_IMAGE_A_ICON,
+        BL_NULL,
         BL_NULL);
 
     bl_load_entity(get_selectable_gallery_entity_callbacks());
