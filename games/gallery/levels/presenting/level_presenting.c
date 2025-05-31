@@ -21,14 +21,12 @@
 #include "bl_gui.h"
 
 static bl_AudioPlayer* _p_audio = BL_NULL;
-static bl_GuiWidget* _p_button_b_icon;
-static bl_GuiWidget* _p_button_left_icon;
-static bl_GuiWidget* _p_button_right_icon;
+static bl_GuiWidget* _p_instructions;
 
 static bl_bool _hidden = bl_false;
 
 static void _init_gui(void) {
-    _p_button_b_icon = bl_button_get(
+    _p_instructions = bl_button_get(
         bl_vec2d_create(2, 126),
         BL_IMAGE_PRESENTATION_INSTRUCTIONS,
         BL_NULL,

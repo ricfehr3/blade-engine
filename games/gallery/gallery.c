@@ -25,6 +25,7 @@ int main() {
     _gs.about = bl_register_level_callback(get_level_about_callbacks_info());
     _gs.options = bl_register_level_callback(get_level_options_callbacks_info());
 
+    //bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&_gs.options);
     //bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&_gs.about);
     bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&_gs.intro);
     //bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&_gs.menu);

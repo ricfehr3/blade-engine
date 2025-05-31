@@ -111,7 +111,7 @@ echo "    X(INTRO, intro, 8) \\" >> "${mapped_file}"
 echo "    X(INTRO_SECOND, intro_second, 8) \\" >> "${mapped_file}"
 echo "    X(MENU, menu, 8) \\" >> "${mapped_file}"
 echo "    X(ABOUT_SCREEN, about_screen, 8) \\" >> "${mapped_file}"
-echo "    X(OPTIONS_SCREEN, options_screen, 8) \\" >> "${mapped_file}"
+echo "    X(OPTIONS_SCREEN, options_screen, 4) \\" >> "${mapped_file}"
 
 for ((i = 0; i < file_num; i++)); do
     file_4bpp_pfx="${file_pfx}${i}_4bpp"

@@ -11,6 +11,10 @@
 #include "select_cursor_image.h"
 #include "select_cursor_image.h"
 #include "presentation_instructions.h"
+#include "presentation_instructions.h"
+#include "theme_icon.h"
+#include "sound_on.h"
+#include "sound_off.h"
 
 #include "bl_level.h"
 
@@ -20,6 +24,9 @@
     X(QUESTION_BUTTON, question_button_image)                        \
     X(SELECT_CURSOR, select_cursor_image)                            \
     X(PRESENTATION_INSTRUCTIONS, presentation_instructions)          \
+    X(SOUND_ON, sound_on)                                            \
+    X(SOUND_OFF, sound_off)                                          \
+    X(THEME_ICON, theme_icon)                                        \
 
 BL_STRUCT galleryGamestate {
     bl_level pres;
@@ -27,6 +34,7 @@ BL_STRUCT galleryGamestate {
     bl_level menu;
     bl_level about;
     bl_level options;
+    bl_bool sound;
 } galleryGamestate;
 
 galleryGamestate* getGameState(void);
