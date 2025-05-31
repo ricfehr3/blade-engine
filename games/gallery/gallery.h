@@ -8,13 +8,12 @@
 #include "options_button_image.h"
 #include "question_button_image.h"
 #include "select_cursor_image.h"
-#include "select_cursor_image.h"
-#include "select_cursor_image.h"
-#include "presentation_instructions.h"
+#include "select_cursor_image_2.h"
 #include "presentation_instructions.h"
 #include "theme_icon.h"
 #include "sound_on.h"
 #include "sound_off.h"
+#include "cursor_option_icon.h"
 
 #include "bl_level.h"
 
@@ -23,9 +22,11 @@
     X(OPTIONS_BUTTON, options_button_image)                          \
     X(QUESTION_BUTTON, question_button_image)                        \
     X(SELECT_CURSOR, select_cursor_image)                            \
+    X(SELECT_CURSOR_2, select_cursor_image_2)                        \
     X(PRESENTATION_INSTRUCTIONS, presentation_instructions)          \
     X(SOUND_ON, sound_on)                                            \
     X(SOUND_OFF, sound_off)                                          \
+    X(CURSOR_OPTION_ICON, cursor_option_icon)                        \
     X(THEME_ICON, theme_icon)                                        \
 
 BL_STRUCT galleryGamestate {
