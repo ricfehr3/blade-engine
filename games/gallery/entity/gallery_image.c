@@ -98,7 +98,8 @@ static void _set_gallery_state_event_handler(const bl_Event* p_event) {
 
 static void _gallery_image_init_callback(bl_Entity* p_entity) {
 
-    REG_BLDCNT= BLD_ALL | BLD_WHITE;
+    //REG_BLDCNT= BLD_ALL | BLD_WHITE;
+    REG_BLDCNT= BLD_ALL | BLD_BLACK;
     REG_BLDY = 0xF;
 
     _current_image_pair = BL_IMAGE_INTRO;
@@ -115,11 +116,11 @@ static void _gallery_image_init_callback(bl_Entity* p_entity) {
 }
 
 static void _presentation_timer_callback(void* p_context) {
-    static u32 presentation_blend = 64;
+    static u32 presentation_blend = 48;
     presentation_blend--;
 
     if(presentation_blend <= 0) {
-        presentation_blend = 64;
+        presentation_blend = 48;
 
         _current_image_pair = _current_image_pair + 1;
 
@@ -130,7 +131,7 @@ static void _presentation_timer_callback(void* p_context) {
         return;
     };
 
-    REG_BLDY = presentation_blend / (64 / 16);
+    REG_BLDY = presentation_blend / (48 / 16);
 
     bl_frame_timer_restart(_p_presentation_timer);
 }
@@ -139,7 +140,7 @@ static void _transition_timer_callback(void* p_context) {
     static u32 transition_blend = 0;
     transition_blend++;
 
-    if(transition_blend > 128) {
+    if(transition_blend > 48) {
         REG_BLDY = 0xf;
         bl_image_destroy(_p_image_current);
 
@@ -169,7 +170,7 @@ static void _transition_timer_callback(void* p_context) {
 
     //REG_BLDY = h_offset % 10;
     //REG_BLDY = BLDY_BUILD(h_offset % 10);
-    REG_BLDY = transition_blend / (128 / 16);
+    REG_BLDY = transition_blend / (48 / 16);
 
     bl_frame_timer_restart(_p_transition_timer);
 }

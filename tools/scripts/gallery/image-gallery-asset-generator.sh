@@ -105,9 +105,13 @@ echo "static GalleryImagePair _image_pairs[IMAGE_PAIR_NUM] = {" >> "${impl_file}
 echo "#include \"intro.h\"" >> "${header_file}"
 echo "#include \"intro_second.h\"" >> "${header_file}"
 echo "#include \"menu.h\"" >> "${header_file}"
+echo "#include \"about_screen.h\"" >> "${header_file}"
+echo "#include \"options_screen.h\"" >> "${header_file}"
 echo "    X(INTRO, intro, 8) \\" >> "${mapped_file}"
 echo "    X(INTRO_SECOND, intro_second, 8) \\" >> "${mapped_file}"
 echo "    X(MENU, menu, 8) \\" >> "${mapped_file}"
+echo "    X(ABOUT_SCREEN, about_screen, 8) \\" >> "${mapped_file}"
+echo "    X(OPTIONS_SCREEN, options_screen, 8) \\" >> "${mapped_file}"
 
 for ((i = 0; i < file_num; i++)); do
     file_4bpp_pfx="${file_pfx}${i}_4bpp"
@@ -161,6 +165,9 @@ gallery_base_dir="${engine_base_dir}/games/gallery"
 ln -srf "${output_dir}" "${gallery_base_dir}/graphics"
 ln -srf "${header_file}" "${gallery_base_dir}"
 ln -srf "${impl_file}" "${gallery_base_dir}"
+# TODO BIG HACK
+ln -srf ../../text-to-image/assets/about_screen* "${output_dir}"
+ln -srf ../../text-to-image/assets/options_screen* "${output_dir}"
 
 #pushd "${engine_base_dir}"
 #make clean && make

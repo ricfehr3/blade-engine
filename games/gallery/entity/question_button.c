@@ -1,5 +1,6 @@
 #include "question_button.h"
 #include "bl_common.h"
+#include "bl_game_state.h"
 #include "button_generic.h"
 
 #define QUESTION_BUTTON_X BL_INT_TO_FIXED(30)
@@ -35,6 +36,8 @@ static void _question_button_get_info(void* p_context) {
 }
 
 static void _question_button_select(void* p_context) {
+    galleryGamestate* p_gs = getGameState();
+    bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&p_gs->about);
 }
 
 static bl_FunctionPointer _p_fncts[QUESTION_BUTTON_FPTR_MAX] = {

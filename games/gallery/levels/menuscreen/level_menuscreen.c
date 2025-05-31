@@ -13,9 +13,7 @@
 #include "bl_text.h"
 #include "bl_image.h"
 #include "bl_input.h"
-#include "bl_game_state.h"
 
-#include "freak.h"
 #include "tonc_memdef.h"
 
 #include "sound_congrat.h"
@@ -31,8 +29,12 @@ static MENU_SELECTION _menu_selection = MENUS_SELECTION_PLAY;
 
 static bl_Image* p_bg_image = BL_NULL;
 static bl_AudioPlayer* _p_audio = BL_NULL;
+static bl_bool _flipped_prev = bl_false;
 
 static void _init(void* p_context) {
+    _menu_selection = MENUS_SELECTION_PLAY;
+    _flipped_prev = bl_false;
+
     bl_AudioData audio_data = {
         .arr = audio_sound_congrat_sample,
         .info.len = audio_sound_congrat_sample_length,
@@ -56,34 +58,32 @@ static void move_cursor(void) {
     GenericButtonInfo info;
 
     bl_bool flipped = bl_false;
-    static bl_bool flipped_prev = bl_false;
 
     switch(_menu_selection) {
         case MENUS_SELECTION_PLAY:
             BL_ENTITY_CALL(get_play_button_entity(), PLAY_BUTTON_FPTR_BUTTON_INFO, &info);
             info.origin.x += BL_INT_TO_FIXED(35);
-            BL_ENTITY_CALL(get_select_cursor_entity(), SELECT_CURSOR_FPTR_COPY_INFO, &info);
             break;
         case MENUS_SELECTION_OPTS:
             BL_ENTITY_CALL(get_options_button_entity(), OPTIONS_BUTTON_FPTR_BUTTON_INFO, &info);
             info.origin.x -= BL_INT_TO_FIXED(35);
-            BL_ENTITY_CALL(get_select_cursor_entity(), SELECT_CURSOR_FPTR_COPY_INFO, &info);
             flipped = true;
             break;
         case MENUS_SELECTION_QUESTION:
             BL_ENTITY_CALL(get_question_button_entity(), QUESTION_BUTTON_FPTR_BUTTON_INFO, &info);
             info.origin.x += BL_INT_TO_FIXED(35);
-            BL_ENTITY_CALL(get_select_cursor_entity(), SELECT_CURSOR_FPTR_COPY_INFO, &info);
             break;
         default:
             break;
     }
 
-    if(flipped != flipped_prev) {
+    BL_ENTITY_CALL(get_select_cursor_entity(), SELECT_CURSOR_FPTR_COPY_INFO, &info);
+
+    if(flipped != _flipped_prev) {
         BL_ENTITY_CALL(get_select_cursor_entity(), SELECT_CURSOR_FPTR_FLIP_SPRITE, &flipped);
     }
 
-    flipped_prev = flipped;
+    _flipped_prev = flipped;
 }
 
 static void _update(void* p_context) {
@@ -93,12 +93,20 @@ static void _update(void* p_context) {
     } else if(bl_key_hit(KEY_UP)) {
         _menu_selection = _menu_selection - 1 < 0 ? MENUS_SELECTION_MAX - 1 : _menu_selection - 1;
         move_cursor();
-    } else if(bl_key_hit(KEY_B)) {
-        get_play_button_entity().p_functions[PLAY_BUTTON_FPTR_SELECT](BL_NULL);
-
     } else if(bl_key_hit(KEY_A)) {
-        galleryGamestate* p_gs = getGameState();
-        bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&p_gs->pres);
+        switch(_menu_selection) {
+            case MENUS_SELECTION_PLAY:
+                BL_ENTITY_CALL(get_play_button_entity(), PLAY_BUTTON_FPTR_SELECT, BL_NULL);
+                break;
+            case MENUS_SELECTION_OPTS:
+                BL_ENTITY_CALL(get_options_button_entity(), OPTIONS_BUTTON_FPTR_SELECT, BL_NULL);
+                break;
+            case MENUS_SELECTION_QUESTION:
+                BL_ENTITY_CALL(get_question_button_entity(), QUESTION_BUTTON_FPTR_SELECT, BL_NULL);
+                break;
+            default:
+                break;
+        }
     }
 }
 

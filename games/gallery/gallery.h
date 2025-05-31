@@ -21,6 +21,8 @@ BL_STRUCT galleryGamestate {
     bl_level pres;
     bl_level intro;
     bl_level menu;
+    bl_level about;
+    bl_level options;
 } galleryGamestate;
 
 galleryGamestate* getGameState(void);

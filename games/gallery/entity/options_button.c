@@ -1,5 +1,6 @@
 #include "options_button.h"
 #include "button_generic.h"
+#include "bl_game_state.h"
 
 #define OPTIONS_BUTTON_X BL_INT_TO_FIXED(80)
 #define OPTIONS_BUTTON_Y BL_INT_TO_FIXED(55)
@@ -34,6 +35,8 @@ static void _options_button_get_info(void* p_context) {
 }
 
 static void _options_button_select(void* p_context) {
+    galleryGamestate* p_gs = getGameState();
+    bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&p_gs->options);
 }
 
 static bl_FunctionPointer _p_fncts[OPTIONS_BUTTON_FPTR_MAX] = {

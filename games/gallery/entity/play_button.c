@@ -37,7 +37,7 @@ static void _play_button_get_info(void* p_context) {
 
 static void _play_button_select(void* p_context) {
     galleryGamestate* p_gs = getGameState();
-    bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&p_gs->intro);
+    bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&p_gs->pres);
 }
 
 static bl_FunctionPointer _p_fncts[PLAY_BUTTON_FPTR_MAX] = {
