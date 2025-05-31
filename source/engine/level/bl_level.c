@@ -2,6 +2,7 @@
 
 #include "bl_entity.h"
 #include "bl_event.h"
+#include "bl_gba_sprite.h"
 #include "bl_sprite.h"
 
 // TODO make this a config in the pretend config file

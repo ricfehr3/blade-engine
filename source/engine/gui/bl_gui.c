@@ -22,6 +22,10 @@ static bl_EntityInfo _gui_callback_info = {
     .destroy_cb = _destroy,
 };
 
-bl_EntityInfo get_gui_entity_info() {
+bl_EntityInfo bl_gui_get_entity_info() {
     return _gui_callback_info;
+}
+
+void bl_gui_hide(bl_bool hide) {
+    bl_widgets_hide(hide);
 }

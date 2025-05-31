@@ -30,3 +30,9 @@ void bl_sprite_flip(bl_Sprite* p_sprite) {
     bl_gba_sprite_flip(p_sprite);
 #endif
 }
+
+void bl_sprite_run(void) {
+#ifdef BL_PLATFORM_GBA
+    bl_gba_sprite_update();
+#endif
+}

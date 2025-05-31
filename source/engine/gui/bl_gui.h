@@ -11,6 +11,7 @@ BL_STRUCT bl_Gui {
     bl_GuiWidgetFatPtr p_widgets;
 } bl_Gui;
 
-bl_EntityInfo get_gui_entity_info(void);
+bl_EntityInfo bl_gui_get_entity_info(void);
+void bl_gui_hide(bl_bool hide);
 
 #endif // _BL_GUI_H_

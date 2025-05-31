@@ -21,10 +21,22 @@
 #include "bl_gui.h"
 
 static bl_AudioPlayer* _p_audio = BL_NULL;
-static bl_GuiWidget* _p_button_a_instruction;
+static bl_GuiWidget* _p_button_b_icon;
+static bl_GuiWidget* _p_button_left_icon;
+static bl_GuiWidget* _p_button_right_icon;
+
+static bl_bool _hidden = bl_false;
+
+static void _init_gui(void) {
+    _p_button_b_icon = bl_button_get(
+        bl_vec2d_create(2, 126),
+        BL_IMAGE_PRESENTATION_INSTRUCTIONS,
+        BL_NULL,
+        BL_NULL);
+
+}
 
 static void _init(void* p_context) {
-
     bl_AudioData audio_data = {
         .arr = audio_sound_shit_sample,
         .info.len = audio_sound_shit_sample_length,
@@ -35,20 +47,21 @@ static void _init(void* p_context) {
     _p_audio->set_song(_p_audio, audio_data);
     _p_audio->play(_p_audio);
 
-    _p_button_a_instruction = bl_button_get(
-        bl_vec2d_create(3, 150),
-        BL_IMAGE_A_ICON,
-        BL_NULL,
-        BL_NULL);
+    _init_gui();
+
+    _hidden = bl_false;
 
     bl_load_entity(get_selectable_gallery_entity_callbacks());
-    bl_load_entity(get_gui_entity_info());
+    bl_load_entity(bl_gui_get_entity_info());
 }
 
 static void _update(void* p_context) {
     if(bl_key_hit(KEY_B)) {
         galleryGamestate* p_gs = getGameState();
         bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&p_gs->menu);
+    } else if(bl_key_hit(KEY_L)) {
+        _hidden = !_hidden;
+        bl_gui_hide(_hidden);
     }
 }
 

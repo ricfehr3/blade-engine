@@ -1,4 +1,5 @@
 #include "bl_widget.h"
+#include "bl_sprite.h"
 
 bl_u32 _widget_max = 0;
 
@@ -84,6 +85,15 @@ void bl_widgets_destroy(void) {
             bl_GuiWidget* p_widget = &_widgets[i].widget;
             bl_destroy_widget(p_widget);
             _widgets[i].in_use = bl_false;
+        }
+    }
+}
+
+void bl_widgets_hide(bl_bool hide) {
+    for(bl_u32 i = 0; i < BL_MAX_GUI_WIDGETS; i++) {
+        if(_widgets[i].in_use) {
+            bl_GuiWidget* p_widget = &_widgets[i].widget;
+            p_widget->sprite_info.p_sprite->hidden = hide;
         }
     }
 }

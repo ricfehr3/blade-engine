@@ -44,5 +44,6 @@ bl_GuiWidget* bl_widget_get(
 void bl_widgets_init(void);
 void bl_widgets_update(void);
 void bl_widgets_destroy(void);
+void bl_widgets_hide(bl_bool hide);
 
 #endif /* _BL_WIDGET_H_ */

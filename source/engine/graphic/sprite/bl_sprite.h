@@ -34,6 +34,9 @@ typedef struct bl_Sprite {
     /** Current state of horizontal flip */
     bl_bool h_flip;
 
+    /** Is the sprite hidden */
+    bl_bool hidden;
+
     /**
      * @brief Callback for render implementation
      * @param[in] Pointer to sprite to render, should be the struct it is in

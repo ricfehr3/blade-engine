@@ -1,6 +1,7 @@
 #include "bl_gba_sprite.h"
 #include "bl_gba.h"
 #include "bl_gba_image.h"
+#include "bl_sprite.h"
 #include "tonc_memdef.h"
 #include "tonc_types.h"
 
@@ -28,10 +29,12 @@ void bl_gba_sprite_init(void) {
     _obj_offset = 0;
     _index_tracker = 0;
     oam_init(_obj_buffer, 128);
-}
-
-void bl_sprite_run(void) {
-    oam_copy(oam_mem, _obj_buffer, 128);
+    for (int i = 0; i < MAX_SPRITES; i++) {
+        if (_gba_sprite_pool[i].in_use) {
+            bl_gba_sprite_destroy(&_gba_sprite_pool[i].sprite);
+            _gba_sprite_pool[i].in_use = bl_false;
+        }
+    }
 }
 
 bl_Sprite* bl_gba_sprite_create(bl_Vec2D pos, bl_ImageType image_type) {
@@ -45,6 +48,7 @@ bl_Sprite* bl_gba_sprite_create(bl_Vec2D pos, bl_ImageType image_type) {
             p_gba_sprite->sprite.update = _gba_sprite_update;
             p_gba_sprite->sprite.set_position = _gba_sprite_set_position;
             p_gba_sprite->sprite.h_flip = bl_false;
+            p_gba_sprite->sprite.hidden = bl_false;
 
 
             p_gba_sprite->in_use = bl_true;
@@ -106,6 +110,7 @@ static void _gba_sprite_render(bl_Sprite* p_sprite) {
     if(!p_graphic_attr->registered) {
         _register_object_graphic_attribute(p_graphic_attr);
     }
+
     _load_sprite(p_sprite);
 }
 
@@ -117,4 +122,19 @@ static void _gba_sprite_set_position(bl_Sprite* p_sprite, bl_Vec2D position) {
 // to be a different sprite every time even if it's the same on cuz like, you
 // can't set the position like that. THIS should be screen pos tho
 
-static void _gba_sprite_update(bl_Sprite* p_sprite) {}
+static void _gba_sprite_update(bl_Sprite* p_sprite) {
+    if(p_sprite->hidden) {
+        (*(OBJ_ATTR**)p_sprite->p_platform_data)->attr0 |= ATTR0_HIDE;
+    } else {
+        (*(OBJ_ATTR**)p_sprite->p_platform_data)->attr0 &= ~ATTR0_HIDE;
+    }
+}
+
+void bl_gba_sprite_update(void) {
+    for (int i = 0; i < MAX_SPRITES; i++) {
+        if (_gba_sprite_pool[i].in_use) {
+            _gba_sprite_pool[i].sprite.update(&_gba_sprite_pool[i].sprite);
+        }
+    }
+    oam_copy(oam_mem, _obj_buffer, 128);
+}
