@@ -13,7 +13,6 @@
 #include "bl_rigidbody.h"
 #include "bl_common.h"
 #include "bl_math.h"
-#include "bl_sprite.h"
 
 #define BL_ENTITY_CALL(entity, fn_id, ctx)    \
     do {                                      \
@@ -139,4 +138,4 @@ bl_Entity* bl_get_entity_array(bl_u32* p_len);
 
 BL_DEFINE_TYPED_QUEUE(bl_Entity)
 
-#endif /* _ENTITY_H_ */
+#endif /* _BL_ENTITY_H_ */

@@ -2,16 +2,14 @@
 
 #include "bl_common.h"
 #include "bl_entity.h"
+#include "bl_math.h"
 #include "button_generic.h"
-#include "gallery.h"
 
 #include "play_button.h"
 #include "options_button.h"
 #include "question_button.h"
 #include "select_cursor.h"
 
-#include "bl_text.h"
-#include "bl_image.h"
 #include "bl_input.h"
 
 #include "tonc_memdef.h"

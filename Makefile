@@ -41,6 +41,9 @@ ENGINEDIRS  := source/engine/audio                      \
                source/engine/game_state/still_image     \
                source/engine/graphic/image              \
                source/engine/graphic/sprite             \
+               source/engine/gui                        \
+               source/engine/gui/widgets                \
+               source/engine/gui/widgets/button         \
                source/engine/input                      \
                source/engine/level                      \
                source/engine/math                       \

@@ -16,11 +16,13 @@
 
 #include "bl_input.h"
 
+#include "bl_widget.h"
+#include "bl_gui.h"
+
 static bl_AudioPlayer* _p_audio = BL_NULL;
+static bl_GuiWidget* _p_button_a_instruction;
 
 static void _init(void* p_context) {
-    //bl_load_entity(get_gallery_image_entity_callbacks());
-    bl_load_entity(get_selectable_gallery_entity_callbacks());
 
     bl_AudioData audio_data = {
         .arr = audio_sound_shit_sample,
@@ -31,6 +33,15 @@ static void _init(void* p_context) {
     _p_audio->init(_p_audio);
     _p_audio->set_song(_p_audio, audio_data);
     _p_audio->play(_p_audio);
+
+    _p_button_a_instruction = bl_widget_get(
+        bl_vec2d_create(3, 125),
+        bl_true,
+        BL_IMAGE_PLAY_BUTTON,
+        BL_NULL);
+
+    bl_load_entity(get_selectable_gallery_entity_callbacks());
+    bl_load_entity(get_gui_entity_info());
 }
 
 static void _update(void* p_context) {

@@ -207,5 +207,7 @@ BL_MAKE_TYPED_FAT_POINTER(bl_u32);
 #define BL_ARRAY_REMAINING(array) array.info.len - array.info.itr
 #define BL_ARRAY_INC_ITR(array) array.info.itr++
 #define BL_ARRAY_ADD_ITR(array, val) array.info.itr+=val
+#define BL_ARRAY_ITR(array) array.info.itr
+#define BL_ARRAY_RESET_ITR(array) array.info.itr=0
 
 #endif // _BL_COMMON_H_

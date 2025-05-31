@@ -1,0 +1,38 @@
+#ifndef _BL_WIDGET_H_
+#define _BL_WIDGET_H_
+
+#define BL_MAX_GUI_WIDGETS 16
+
+// TODO: Why do I need this to give a full type to bl_ImageType?
+#include "bl_entity.h"
+#include "bl_common.h"
+#include "bl_image.h"
+#include "bl_math.h"
+#include "bl_sprite.h"
+
+BL_STRUCT bl_GuiWidget {
+    /** Widget Position on Screen */
+    bl_Vec2D pos;
+    struct {
+        /** Optional Sprite*/
+        bl_Sprite* p_sprite;
+        /** Only valid if there is a sprite */
+        bl_ImageType image_type;
+        /** Flag cuz has sprite */
+        bl_bool has_sprite;
+    } sprite_info;
+    /** Optional Text*/
+    bl_char* p_text;
+} bl_GuiWidget;
+
+bl_GuiWidget* bl_widget_get(
+    bl_Vec2D pos,
+    bl_bool has_sprite,
+    bl_ImageType image_type,
+    bl_char* p_text);
+
+void bl_widgets_init(void);
+void bl_widgets_update(void);
+void bl_widgets_destroy(void);
+
+#endif /* _BL_WIDGET_H_ */
