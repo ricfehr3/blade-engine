@@ -15,8 +15,8 @@
     X(SMILE_BALL, smile_ball)
 
 #define BL_MAPPED_IMAGE_LIST          \
-    X(AESTHETIC, aesthetic)           \
-    X(CHRIS, chris)
+    X(AESTHETIC, aesthetic, 4 )       \
+    X(CHRIS, chris, 4 )
 
 typedef enum {
     COLLIDER_ENEMY,

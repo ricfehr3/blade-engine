@@ -13,6 +13,6 @@
     X(QUESTION_BUTTON, question_button_image)  \
 
 #define BL_MAPPED_IMAGE_LIST                   \
-    X(FREAK, freak)                            \
+    X(FREAK, freak, 4)                         \
 
 #endif // _PAYTON_H_

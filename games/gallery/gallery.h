@@ -1,0 +1,30 @@
+#ifndef _GALLERY_H_
+#define _GALLERY_H_
+
+#include "bl_common.h"
+#include "image_assets.h"
+
+#include "play_button_image.h"
+#include "options_button_image.h"
+#include "question_button_image.h"
+#include "select_cursor_image.h"
+
+#include "bl_level.h"
+
+#define BL_SPRITE_IMAGE_LIST                   \
+    X(PLAY_BUTTON, play_button_image)          \
+    X(OPTIONS_BUTTON, options_button_image)    \
+    X(QUESTION_BUTTON, question_button_image)  \
+    X(SELECT_CURSOR, select_cursor_image)      \
+
+BL_STRUCT galleryGamestate {
+    bl_level pres;
+    bl_level intro;
+    bl_level menu;
+    bl_level about;
+    bl_level options;
+} galleryGamestate;
+
+galleryGamestate* getGameState(void);
+
+#endif // _GALLERY_H_

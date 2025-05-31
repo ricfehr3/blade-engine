@@ -31,6 +31,9 @@ typedef struct bl_Sprite {
     /** Opaque pointer to platform specific data */
     void* p_platform_data;
 
+    /** Current state of horizontal flip */
+    bl_bool h_flip;
+
     /**
      * @brief Callback for render implementation
      * @param[in] Pointer to sprite to render, should be the struct it is in
@@ -66,6 +69,11 @@ bl_Sprite* bl_sprite_create(bl_Vec2D pos, bl_ImageType image_type);
  */
 void bl_sprite_destroy(bl_Sprite* p_sprite);
 
+/**
+ * @brief Flip sprite
+ * @param[in] p_sprite: Valid pointer to sprite to be flipped
+ */
+void bl_sprite_flip(bl_Sprite* p_sprite);
 
 /**
  * @brief Initialize sprite subsystem

@@ -24,3 +24,9 @@ void bl_sprite_destroy(bl_Sprite* p_sprite) {
     bl_gba_sprite_destroy(p_sprite);
 #endif
 }
+
+void bl_sprite_flip(bl_Sprite* p_sprite) {
+#ifdef BL_PLATFORM_GBA
+    bl_gba_sprite_flip(p_sprite);
+#endif
+}

@@ -3,7 +3,8 @@ BASEDIR := $(realpath $(dir $(lastword $(MAKEFILE_LIST))))
 -include $(BASEDIR)/config.mk
 
 #-include $(BASEDIR)/games/pong/game_config.mk
--include $(BASEDIR)/games/payton/game_config.mk
+#-include $(BASEDIR)/games/payton/game_config.mk
+-include $(BASEDIR)/games/gallery/game_config.mk
 
 #---------------------------------------------------------------------------------
 .SUFFIXES:
@@ -74,8 +75,8 @@ MUSIC		:=
 #---------------------------------------------------------------------------------
 ARCH	:=	-mthumb -mthumb-interwork
 
-CFLAGS	+=	-g -Wall -O2\
-		-mcpu=arm7tdmi -mtune=arm7tdmi\
+CFLAGS	+=	--std=c99 -g -O2 \
+		-mcpu=arm7tdmi -mtune=arm7tdmi \
 		$(ARCH)
 
 CFLAGS	+=	$(INCLUDE)
@@ -227,4 +228,5 @@ endif
 #---------------------------------------------------------------------------------------
 
 debug:
-	@echo "CFLAGS: $(CFLAGS)"
+	@echo "CFLAGS: $(CFLAGS), CC: $(CC)"
+	@echo "CC: `which $(CC)`"
