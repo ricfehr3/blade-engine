@@ -1,8 +1,10 @@
 #include "select_cursor.h"
 #include "bl_common.h"
+#include "bl_gba_image.h"
 #include "bl_math.h"
 #include "bl_sprite.h"
 #include "button_generic.h"
+#include "gallery.h"
 
 #define SELECT_CURSOR_X BL_INT_TO_FIXED(45)
 #define SELECT_CURSOR_Y BL_INT_TO_FIXED(15)
@@ -17,9 +19,22 @@ static void _select_cursor_destroy_callback(bl_Entity* p_entity);
 
 static void _select_cursor_init_callback(bl_Entity* p_entity) {
     bl_Vec2D button_origin = bl_vec2d_create(SELECT_CURSOR_X, SELECT_CURSOR_Y);
+    bl_ImageType cursor_image;
+    switch(getGameState()->cursor) {
+        case GALLERY_CURSOR_FINGER:
+            cursor_image = BL_IMAGE_SELECT_CURSOR;
+            break;
+        case GALLERY_CURSOR_SIGN:
+            cursor_image = BL_IMAGE_SELECT_CURSOR_2;
+            break;
+        default:
+            break;
+    }
+
     _select_cursor_info = button_generic_init(p_entity,
                                               button_origin,
-                                              BL_IMAGE_SELECT_CURSOR,
+                                              cursor_image,
+                                              //BL_IMAGE_SELECT_CURSOR,
                                               _select_cursor_speed,
                                               _select_cursor_distance_px);
 }

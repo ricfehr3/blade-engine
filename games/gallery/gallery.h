@@ -29,6 +29,12 @@
     X(CURSOR_OPTION_ICON, cursor_option_icon)                        \
     X(THEME_ICON, theme_icon)                                        \
 
+typedef enum {
+    GALLERY_CURSOR_FINGER,
+    GALLERY_CURSOR_SIGN,
+    GALLERY_CURSOR_MAX,
+} galleryCursor;
+
 BL_STRUCT galleryGamestate {
     bl_level pres;
     bl_level intro;
@@ -36,6 +42,7 @@ BL_STRUCT galleryGamestate {
     bl_level about;
     bl_level options;
     bl_bool sound;
+    galleryCursor cursor;
 } galleryGamestate;
 
 galleryGamestate* getGameState(void);
