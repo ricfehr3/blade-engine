@@ -46,9 +46,6 @@ BL_STRUCT StateMachineCallbacks {
 } StateMachineCallbacks;
 
 static void _on_enter_presenting(void* context) {
-    //bl_image_destroy(_p_image_current);
-    //REG_BG0HOFS = 0;
-
     _p_image_current = bl_image_create(_current_image_pair);
     _p_image_current->img_load(_p_image_current);
 
@@ -56,19 +53,15 @@ static void _on_enter_presenting(void* context) {
 }
 
 static void _on_exit_presenting(void* context) {
-    //bl_image_destroy(_p_image_current);
     bl_frame_timer_stop(_p_presentation_timer);
 }
 
 static void _on_enter_transitioning(void* context) {
     bl_frame_timer_restart(_p_transition_timer);
-
-    return;
 }
 
 static void _on_exit_transitioning(void* context) {
     bl_frame_timer_stop(_p_transition_timer);
-    //bl_image_destroy(_p_image_next);
 }
 
 static const StateMachineCallbacks GalleryPresentingCbs = {
@@ -166,10 +159,6 @@ static void _transition_timer_callback(void* p_context) {
     };
 
     // TODO: MAKE THIS GENERIC NOT GBA SPECIFIC
-    //REG_BG0HOFS = h_offset;
-
-    //REG_BLDY = h_offset % 10;
-    //REG_BLDY = BLDY_BUILD(h_offset % 10);
     REG_BLDY = transition_blend / (48 / 16);
 
     bl_frame_timer_restart(_p_transition_timer);
@@ -188,16 +177,7 @@ static void _display_timer_callback(void* p_context) {
     bl_push_event(change_state_event);
 }
 
-static void _gallery_image_frame_update_callback(bl_Entity* p_entity) {
-    switch (_current_gallery_state) {
-        case GALLERY_STATE_PRESENTING:
-            break;
-        case GALLERY_STATE_TRANSITIONING:
-            break;
-        default:
-            break;
-    }
-}
+static void _gallery_image_frame_update_callback(bl_Entity* p_entity) {}
 
 static void _gallery_image_frame_exit_callback(bl_Entity* p_entity) {
     bl_frame_timer_stop(_p_presentation_timer);
