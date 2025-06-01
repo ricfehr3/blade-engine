@@ -34,7 +34,6 @@ static void _select_cursor_init_callback(bl_Entity* p_entity) {
     _select_cursor_info = button_generic_init(p_entity,
                                               button_origin,
                                               cursor_image,
-                                              //BL_IMAGE_SELECT_CURSOR,
                                               _select_cursor_speed,
                                               _select_cursor_distance_px);
 }

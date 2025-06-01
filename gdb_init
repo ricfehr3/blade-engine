@@ -21,7 +21,7 @@ file blade-engine.elf
 
 #break bl_gba_sprite_create
 
-b main
+b level_options.c:_update
 #break level_menuscreen.c:55
 
 target remote localhost:2345

@@ -65,6 +65,7 @@ void bl_gba_sprite_destroy(bl_Sprite* p_sprite) {
         if (_gba_sprite_pool[i].in_use && &_gba_sprite_pool[i].sprite == p_sprite) {
             bl_Sprite* p_sprite = &_gba_sprite_pool[i].sprite;
             bl_GbaImageData* p_data = p_sprite->p_image->p_platform_data;
+            p_data->graphic_attr.registered = bl_false;
             memset32(&tile_mem[4][p_data->graphic_attr.tile_index], 0, p_data->tiles_len / sizeof(u32));
             _gba_sprite_pool[i].in_use = false;
             break;

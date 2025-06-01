@@ -19,6 +19,8 @@ static galleryGamestate _gs;
 int main() {
     bl_init();
 
+    _gs.cursor = GALLERY_CURSOR_FINGER;
+
     _gs.pres = bl_register_level_callback(get_level_presenting_callbacks_info());
     _gs.intro = bl_register_level_callback(get_level_intro_callbacks_info());
     _gs.menu = bl_register_level_callback(get_level_menuscreen_callbacks_info());

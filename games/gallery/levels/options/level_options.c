@@ -42,7 +42,6 @@ static _guiSelections _gui_selection = GUI_SEL_SOUND;
 static void _init_gui(void) {
     _gui_selection = GUI_SEL_SOUND;
     galleryGamestate* p_gs = getGameState();
-    bl_ImageType cursor_image;
 
     _p_theme = bl_button_get(
         bl_vec2d_create(200, 80),
@@ -62,15 +61,15 @@ static void _init_gui(void) {
         BL_NULL,
         BL_NULL);
 
-    _p_cursor = bl_button_get(
-        bl_vec2d_create(_p_sound_off->pos.x + _scale, 60),
-        BL_IMAGE_SELECT_CURSOR,
-        BL_NULL,
-        BL_NULL);
-
     _p_cursor_2 = bl_button_get(
         bl_vec2d_create(_p_sound_off->pos.x + _scale, 60),
         BL_IMAGE_SELECT_CURSOR_2,
+        BL_NULL,
+        BL_NULL);
+
+    _p_cursor = bl_button_get(
+        bl_vec2d_create(_p_sound_off->pos.x + _scale, 60),
+        BL_IMAGE_SELECT_CURSOR,
         BL_NULL,
         BL_NULL);
 
@@ -150,8 +149,6 @@ static void _update(void* p_context) {
                 } else {
                     p_gs->cursor = GALLERY_CURSOR_FINGER;
                 }
-                //p_gs->cursor = (p_gs->cursor + 1) % (GALLERY_CURSOR_MAX);
-                //p_gs->cursor = p_gs->cursor - 1 < 0 ? GALLERY_CURSOR_MAX - 1 : p_gs->cursor - 1;
                 break;
             default:
                 break;
