@@ -1,0 +1,13 @@
+certifi==2025.4.26
+charset-normalizer==3.4.2
+FlashGBX==4.4
+idna==3.10
+loguru==0.7.3
+pillow==11.2.1
+prompt_toolkit==3.0.51
+pyserial==3.5
+python-dateutil==2.9.0.post0
+requests==2.32.3
+six==1.17.0
+urllib3==2.4.0
+wcwidth==0.2.13

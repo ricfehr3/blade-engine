@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import argparse
+import os
 import subprocess
 import uuid
 from loguru import logger
@@ -11,16 +12,12 @@ from floppy_disk import FloppyDisk
 from media_scan import find_jpg_files
 from media_scan import zip_jpgs
 from gba_cart import is_gba_cart_valid
+from cli import run_cli
 
 my_uuid = uuid.uuid4()
 logger.debug(f"UUID: {my_uuid}")
-cfg = FloppyConfig(model="FD-05PUB", mount_point="/mnt/fd", uuid=my_uuid, outdir=f"/tmp/{my_uuid}", zipfile="")
+cfg = FloppyConfig(model="FD-05PUB", mount_point="/mnt/fd", uuid=my_uuid, outdir=f"/tmp/{my_uuid}", zipfile="", zip_extract_dir=f"/tmp/{my_uuid}")
 device = find_device(cfg)
-
-def process_zipfile(cfg):
-    subprocess.run([
-        "./image-gallery-asset-generator.sh", cfg.zipfile
-        ], check=True)
 
 def get_images_from_floppy(cfg):
     if device:
@@ -45,10 +42,9 @@ def get_images_from_floppy(cfg):
             floppy.unmount()
     else:
         logger.error("Floppy Not Found");
-    print("yes")
 
 
-def parse_args():
+def main():
     parser = argparse.ArgumentParser(description="Generate a GBA Digital Gallery ROM")
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument('--floppy', action='store_true', help="Get images from mounted floppy (default /mnt/fd)")
@@ -59,6 +55,7 @@ def parse_args():
 
     args = parser.parse_args()
     cfg.mount_point = args.mount_point
+    cfg.zip_extract_dir += f"/{args.extract_dir}"
 
     if args.floppy:
         logger.debug("Loading images from floppy...")
@@ -67,13 +64,12 @@ def parse_args():
         cfg.zipfile = args.zip
         logger.debug("Extracting images from zip...")
 
-    images = process_zipfile(cfg)
+    os.makedirs(cfg.outdir, exist_ok=True)
 
-    if not images:
-        logger.debug("No .JPG files found.")
-    else:
-        logger.debug(f"Found {len(images)} images:")
-        for img in images:
-            logger.debug(" -", img)
+    run_cli(cfg)
 
-parse_args()
+if not is_gba_cart_valid():
+    logger.error("No GBA Cart Detected, aborting")
+    exit(1)
+
+main()

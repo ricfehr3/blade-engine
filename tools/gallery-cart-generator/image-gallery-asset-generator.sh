@@ -4,8 +4,8 @@
 
 input_zip="${1}"
 project_dir="${2}"
-input_dir="${poject_dir}/extract"
-output_dir="${poject_dir}/output"
+input_dir="${3}"
+output_dir="${project_dir}/output"
 file_pfx="file"
 file_num=0
 
@@ -57,10 +57,10 @@ unzip -j "${input_zip}" -d "${input_dir}"
 
 # TODO: stinky! buttons needs to be in a variable if anything but theres a lot of stink with this hyper specific stuff.
 # FIND A GENERIC WAY. I guess that means using my own image asset generation stuff only, and thats okay if its easy.
-ln -sr buttons/* "${output_dir}"
-ln -sr intro/* "${output_dir}"
-ln -sr "${MENU_FINAL_IMG}" "${output_dir}"
-ln -sr "${MENU_GRIT}" "${output_dir}"
+#ln -sr assets/buttons/* "${output_dir}"
+#ln -sr assets/intro/* "${output_dir}"
+#ln -sr "${MENU_FINAL_IMG}" "${output_dir}"
+#ln -sr "${MENU_GRIT}" "${output_dir}"
 
 for file in ${input_dir}/*; do
     file_path="$(readlink -f ${file})"
@@ -159,16 +159,15 @@ cat "${mapped_file}" >> "${header_file}"
 echo "" >> "${header_file}"
 echo "#endif // ${header_guard}" >> "${header_file}"
 
-engine_base_dir="../../.."
+engine_base_dir="../.."
 gallery_base_dir="${engine_base_dir}/games/gallery"
 
+#ls "${engine_base_dir}"
+
 # copy it over
-ln -srf "${output_dir}" "${gallery_base_dir}/graphics"
-ln -srf "${header_file}" "${gallery_base_dir}"
-ln -srf "${impl_file}" "${gallery_base_dir}"
-# TODO BIG HACK
-ln -srf ../../text-to-image/assets/about_screen* "${output_dir}"
-ln -srf ../../text-to-image/assets/options_screen* "${output_dir}"
+#ln -srf "${output_dir}" "${gallery_base_dir}/graphics"
+#ln -srf "${header_file}" "${gallery_base_dir}"
+#ln -srf "${impl_file}" "${gallery_base_dir}"
 
 #pushd "${engine_base_dir}"
 #make clean && make

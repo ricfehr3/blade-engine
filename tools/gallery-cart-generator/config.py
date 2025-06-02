@@ -7,3 +7,4 @@ class FloppyConfig:
     uuid: str
     outdir: str
     zipfile: str
+    zip_extract_dir: str

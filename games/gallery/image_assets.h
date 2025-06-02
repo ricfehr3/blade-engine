@@ -1,1 +1,1 @@
-../../tools/scripts/gallery/output/image_assets.h
+../../../../../tmp/dc2a85c7-9624-4edc-933e-c22c844f3708/output/image_assets.h
