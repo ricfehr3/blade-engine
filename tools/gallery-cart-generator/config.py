@@ -8,3 +8,4 @@ class FloppyConfig:
     outdir: str
     zipfile: str
     zip_extract_dir: str
+    from_floppy: bool
