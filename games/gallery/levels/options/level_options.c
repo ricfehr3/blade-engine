@@ -156,11 +156,11 @@ static void _update(void* p_context) {
     }
 
     if(p_gs->sound) {
-        _p_sound_on->sprite_info.p_sprite->hidden = bl_true;
-        _p_sound_off->sprite_info.p_sprite->hidden = bl_false;
-    } else {
         _p_sound_on->sprite_info.p_sprite->hidden = bl_false;
         _p_sound_off->sprite_info.p_sprite->hidden = bl_true;
+    } else {
+        _p_sound_on->sprite_info.p_sprite->hidden = bl_true;
+        _p_sound_off->sprite_info.p_sprite->hidden = bl_false;
     }
 
     switch(p_gs->cursor) {

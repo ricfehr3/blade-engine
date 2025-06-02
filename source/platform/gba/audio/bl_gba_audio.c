@@ -121,5 +121,5 @@ bl_AudioPlayer* bl_gba_audio_player_create(void) {
 }
 
 void bl_gba_audio_player_destroy(bl_AudioPlayer* p_audio_player) {
-    p_audio_player->stop(p_audio_player);
+    _stop_audio(p_audio_player);
 }

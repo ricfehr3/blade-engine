@@ -9,3 +9,4 @@ class FloppyConfig:
     zipfile: str
     zip_extract_dir: str
     from_floppy: bool
+    flash: bool

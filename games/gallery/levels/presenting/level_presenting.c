@@ -35,15 +35,19 @@ static void _init_gui(void) {
 }
 
 static void _init(void* p_context) {
-    bl_AudioData audio_data = {
-        .arr = audio_sound_shit_sample,
-        .info.len = audio_sound_shit_sample_length,
-    };
+    galleryGamestate* p_gs = getGameState();
 
-    _p_audio = bl_audio_player_create();
-    _p_audio->init(_p_audio);
-    _p_audio->set_song(_p_audio, audio_data);
-    _p_audio->play(_p_audio);
+    if(p_gs->sound) {
+        bl_AudioData audio_data = {
+            .arr = audio_sound_shit_sample,
+            .info.len = audio_sound_shit_sample_length,
+        };
+
+        _p_audio = bl_audio_player_create();
+        _p_audio->init(_p_audio);
+        _p_audio->set_song(_p_audio, audio_data);
+        _p_audio->play(_p_audio);
+    }
 
     _init_gui();
 

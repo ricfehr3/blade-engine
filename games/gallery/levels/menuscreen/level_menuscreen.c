@@ -5,6 +5,7 @@
 #include "bl_math.h"
 #include "button_generic.h"
 
+#include "gallery.h"
 #include "play_button.h"
 #include "options_button.h"
 #include "question_button.h"
@@ -33,15 +34,18 @@ static void _init(void* p_context) {
     _menu_selection = MENUS_SELECTION_PLAY;
     _flipped_prev = bl_false;
 
-    bl_AudioData audio_data = {
-        .arr = audio_sound_congrat_sample,
-        .info.len = audio_sound_congrat_sample_length,
-    };
+    galleryGamestate* p_gs = getGameState();
+    if(p_gs->sound) {
+        bl_AudioData audio_data = {
+            .arr = audio_sound_congrat_sample,
+            .info.len = audio_sound_congrat_sample_length,
+        };
 
-    _p_audio = bl_audio_player_create();
-    _p_audio->init(_p_audio);
-    _p_audio->set_song(_p_audio, audio_data);
-    _p_audio->play(_p_audio);
+        _p_audio = bl_audio_player_create();
+        _p_audio->init(_p_audio);
+        _p_audio->set_song(_p_audio, audio_data);
+        _p_audio->play(_p_audio);
+    }
 
     p_bg_image = bl_image_create(BL_IMAGE_MENU);
     p_bg_image->img_load(p_bg_image);

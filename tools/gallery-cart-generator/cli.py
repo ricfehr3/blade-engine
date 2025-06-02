@@ -160,11 +160,12 @@ def run_cli(cfg):
 
     build_rom()
 
-    clear()
-    center_screen_print([f"Flasing Cart"])
-    time.sleep(1)
+    if cfg.flash:
+        clear()
+        center_screen_print([f"Flasing Cart"])
+        time.sleep(1)
 
-    flash_cart()
+        flash_cart()
 
     clear()
     center_screen_print([f"Done :)"])
