@@ -2,9 +2,11 @@
 
 outdir="${1}"
 
+rm ../../games/gallery/graphics
 ln -srf ./assets/buttons/* "${outdir}"
 ln -srf ./assets/intro/* "${outdir}"
 ln -srf ./assets/intro/* "${outdir}"
 ln -srf "${outdir}" ../../games/gallery/graphics
+ln -srf "${outdir}"/../menu.png ../../games/gallery/graphics
 ln -srf "${outdir}"/image_assets.h ../../games/gallery
 ln -srf "${outdir}"/image_pairs.h ../../games/gallery
