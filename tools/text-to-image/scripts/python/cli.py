@@ -157,10 +157,16 @@ gen_script_dir = os.environ.get("BL_BASE_DIR") + "/tools/scripts/gallery"
 run_script_in_dir("image-gallery-asset-generator.sh", "cam-pics.zip", gen_script_dir)
 
 clear()
-center_screen_print([f"Building Cart"])
+center_screen_print([f"Building ROM"])
 time.sleep(1)
 
 run_script_in_dir("build-game.sh", "", os.environ.get("TTI_SHELL_SCRIPT_DIR"))
+
+clear()
+center_screen_print([f"Flasing Cart"])
+time.sleep(1)
+
+run_script_in_dir("flash-cart.sh", "", os.environ.get("TTI_SHELL_SCRIPT_DIR"))
 
 clear()
 center_screen_print([f"Done :)"])

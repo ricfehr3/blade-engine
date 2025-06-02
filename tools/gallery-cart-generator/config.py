@@ -1,0 +1,9 @@
+from dataclasses import dataclass
+
+@dataclass
+class FloppyConfig:
+    model: str
+    mount_point: str
+    uuid: str
+    outdir: str
+    zipfile: str
