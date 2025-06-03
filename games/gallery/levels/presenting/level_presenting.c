@@ -31,7 +31,6 @@ static void _init_gui(void) {
         BL_IMAGE_PRESENTATION_INSTRUCTIONS,
         BL_NULL,
         BL_NULL);
-
 }
 
 static void _init(void* p_context) {

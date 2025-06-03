@@ -16,6 +16,7 @@
 
 //#include "sound_trance.h"
 
+static bl_AudioPlayer* _p_audio = BL_NULL;
 static bl_Image* _p_bg_image = BL_NULL;
 
 static bl_u32 _counter = 0;
@@ -26,6 +27,7 @@ static bl_GuiWidget* _p_sound_on;
 static bl_GuiWidget* _p_sound_off;
 static bl_GuiWidget* _p_cursor;
 static bl_GuiWidget* _p_cursor_2;
+static bl_GuiWidget* _p_cursor_3;
 static bl_GuiWidget* _p_cursor_option;
 
 static bl_bool _flipped_prev = bl_false;
@@ -39,6 +41,12 @@ typedef enum {
 
 static _guiSelections _gui_selection = GUI_SEL_SOUND;
 
+#define SOUND_IMAGE_X         100
+#define SOUND_IMAGE_Y          40
+
+#define CURSOR_OPTION_IMAGE_X  10
+#define CURSOR_OPTION_IMAGE_Y  80
+
 static void _init_gui(void) {
     _gui_selection = GUI_SEL_SOUND;
     galleryGamestate* p_gs = getGameState();
@@ -50,31 +58,37 @@ static void _init_gui(void) {
         BL_NULL);
 
     _p_sound_on = bl_button_get(
-        bl_vec2d_create(100, 60),
+        bl_vec2d_create(SOUND_IMAGE_X, SOUND_IMAGE_Y),
         BL_IMAGE_SOUND_ON,
         BL_NULL,
         BL_NULL);
 
     _p_sound_off = bl_button_get(
-        bl_vec2d_create(100, 60),
+        bl_vec2d_create(SOUND_IMAGE_X, SOUND_IMAGE_Y),
         BL_IMAGE_SOUND_OFF,
         BL_NULL,
         BL_NULL);
 
+    _p_cursor_3 = bl_button_get(
+        bl_vec2d_create(SOUND_IMAGE_X + _scale, SOUND_IMAGE_Y),
+        BL_IMAGE_SELECT_CURSOR_3,
+        BL_NULL,
+        BL_NULL);
+
     _p_cursor_2 = bl_button_get(
-        bl_vec2d_create(_p_sound_off->pos.x + _scale, 60),
+        bl_vec2d_create(SOUND_IMAGE_X + _scale, SOUND_IMAGE_Y),
         BL_IMAGE_SELECT_CURSOR_2,
         BL_NULL,
         BL_NULL);
 
     _p_cursor = bl_button_get(
-        bl_vec2d_create(_p_sound_off->pos.x + _scale, 60),
+        bl_vec2d_create(SOUND_IMAGE_X + _scale, SOUND_IMAGE_Y),
         BL_IMAGE_SELECT_CURSOR,
         BL_NULL,
         BL_NULL);
 
     _p_cursor_option = bl_button_get(
-        bl_vec2d_create(15, 120),
+        bl_vec2d_create(CURSOR_OPTION_IMAGE_X, CURSOR_OPTION_IMAGE_Y),
         BL_IMAGE_CURSOR_OPTION_ICON,
         BL_NULL,
         BL_NULL);
@@ -86,6 +100,9 @@ static void _init(void* p_context) {
     _init_gui();
 
     bl_load_entity(bl_gui_get_entity_info());
+
+    _p_audio = bl_audio_player_create();
+    _p_audio->init(_p_audio);
 }
 
 static void move_cursor(void) {
@@ -97,12 +114,16 @@ static void move_cursor(void) {
             _p_cursor->pos.y = _p_sound_off->pos.y;
             _p_cursor_2->pos.x = _p_sound_off->pos.x + _scale;
             _p_cursor_2->pos.y = _p_sound_off->pos.y;
+            _p_cursor_3->pos.x = _p_sound_off->pos.x + _scale;
+            _p_cursor_3->pos.y = _p_sound_off->pos.y;
             break;
         case GUI_SEL_THEME:
             _p_cursor->pos.x = _p_theme->pos.x - _scale;
             _p_cursor->pos.y = _p_theme->pos.y;
             _p_cursor_2->pos.x = _p_theme->pos.x - _scale;
             _p_cursor_2->pos.y = _p_theme->pos.y;
+            _p_cursor_3->pos.x = _p_theme->pos.x - _scale;
+            _p_cursor_3->pos.y = _p_theme->pos.y;
             flipped = bl_true;
             break;
         case GUI_SEL_CURSOR:
@@ -110,6 +131,8 @@ static void move_cursor(void) {
             _p_cursor->pos.y = _p_cursor_option->pos.y;
             _p_cursor_2->pos.x = _p_cursor_option->pos.x + _scale;
             _p_cursor_2->pos.y = _p_cursor_option->pos.y;
+            _p_cursor_3->pos.x = _p_cursor_option->pos.x + _scale;
+            _p_cursor_3->pos.y = _p_cursor_option->pos.y;
             break;
         default:
             break;
@@ -119,6 +142,7 @@ static void move_cursor(void) {
         if(flipped ^ _p_cursor->sprite_info.p_sprite->h_flip) {
             bl_sprite_flip(_p_cursor->sprite_info.p_sprite);
             bl_sprite_flip(_p_cursor_2->sprite_info.p_sprite);
+            bl_sprite_flip(_p_cursor_3->sprite_info.p_sprite);
         }
     }
 
@@ -128,10 +152,16 @@ static void move_cursor(void) {
 static void _update(void* p_context) {
     galleryGamestate* p_gs = getGameState();
 
-    if(bl_key_hit(KEY_DOWN)) {
+    if(bl_key_hit(KEY_RIGHT)) {
+        if(p_gs->sound) {
+            _p_audio->play_simple_noise(_p_audio);
+        }
         _gui_selection = (_gui_selection + 1) % (GUI_SEL_MAX);
         move_cursor();
-    } else if(bl_key_hit(KEY_UP)) {
+    } else if(bl_key_hit(KEY_LEFT)) {
+        if(p_gs->sound) {
+            _p_audio->play_simple_noise(_p_audio);
+        }
         _gui_selection = _gui_selection - 1 < 0 ? GUI_SEL_MAX - 1 : _gui_selection - 1;
         move_cursor();
     } else if(bl_key_hit(KEY_B)) {
@@ -144,11 +174,7 @@ static void _update(void* p_context) {
             case GUI_SEL_THEME:
                 break;
             case GUI_SEL_CURSOR:
-                if(p_gs->cursor == GALLERY_CURSOR_FINGER) {
-                    p_gs->cursor = GALLERY_CURSOR_SIGN;
-                } else {
-                    p_gs->cursor = GALLERY_CURSOR_FINGER;
-                }
+                p_gs->cursor = (p_gs->cursor + 1) % (GALLERY_CURSOR_MAX);
                 break;
             default:
                 break;
@@ -167,10 +193,17 @@ static void _update(void* p_context) {
         case GALLERY_CURSOR_FINGER:
             _p_cursor->sprite_info.p_sprite->hidden = bl_false;
             _p_cursor_2->sprite_info.p_sprite->hidden = bl_true;
+            _p_cursor_3->sprite_info.p_sprite->hidden = bl_true;
             break;
         case GALLERY_CURSOR_SIGN:
             _p_cursor->sprite_info.p_sprite->hidden = bl_true;
             _p_cursor_2->sprite_info.p_sprite->hidden = bl_false;
+            _p_cursor_3->sprite_info.p_sprite->hidden = bl_true;
+            break;
+        case GALLERY_CURSOR_FOOT:
+            _p_cursor->sprite_info.p_sprite->hidden = bl_true;
+            _p_cursor_2->sprite_info.p_sprite->hidden = bl_true;
+            _p_cursor_3->sprite_info.p_sprite->hidden = bl_false;
             break;
         default:
             break;

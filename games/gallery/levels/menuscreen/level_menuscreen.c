@@ -89,10 +89,17 @@ static void move_cursor(void) {
 }
 
 static void _update(void* p_context) {
+    galleryGamestate* p_gs = getGameState();
     if(bl_key_hit(KEY_DOWN)) {
+        if(p_gs->sound) {
+            _p_audio->play_simple_noise(_p_audio);
+        }
         _menu_selection = (_menu_selection + 1) % (MENUS_SELECTION_MAX);
         move_cursor();
     } else if(bl_key_hit(KEY_UP)) {
+        if(p_gs->sound) {
+            _p_audio->play_simple_noise(_p_audio);
+        }
         _menu_selection = _menu_selection - 1 < 0 ? MENUS_SELECTION_MAX - 1 : _menu_selection - 1;
         move_cursor();
     } else if(bl_key_hit(KEY_A)) {

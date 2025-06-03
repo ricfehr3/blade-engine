@@ -9,6 +9,7 @@
 #include "question_button_image.h"
 #include "select_cursor_image.h"
 #include "select_cursor_image_2.h"
+#include "select_cursor_image_3.h"
 #include "presentation_instructions.h"
 #include "theme_icon.h"
 #include "sound_on.h"
@@ -23,6 +24,7 @@
     X(QUESTION_BUTTON, question_button_image)                        \
     X(SELECT_CURSOR, select_cursor_image)                            \
     X(SELECT_CURSOR_2, select_cursor_image_2)                        \
+    X(SELECT_CURSOR_3, select_cursor_image_3)                        \
     X(PRESENTATION_INSTRUCTIONS, presentation_instructions)          \
     X(SOUND_ON, sound_on)                                            \
     X(SOUND_OFF, sound_off)                                          \
@@ -32,6 +34,7 @@
 typedef enum {
     GALLERY_CURSOR_FINGER,
     GALLERY_CURSOR_SIGN,
+    GALLERY_CURSOR_FOOT,
     GALLERY_CURSOR_MAX,
 } galleryCursor;
 
