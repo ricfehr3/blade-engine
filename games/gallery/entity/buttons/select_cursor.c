@@ -24,7 +24,7 @@ static void _select_cursor_init_callback(bl_Entity* p_entity) {
         case GALLERY_CURSOR_FINGER:
             cursor_image = BL_IMAGE_SELECT_CURSOR;
             break;
-        case GALLERY_CURSOR_SIGN:
+        case GALLERY_CURSOR_FROG:
             cursor_image = BL_IMAGE_SELECT_CURSOR_2;
             break;
         case GALLERY_CURSOR_FOOT:

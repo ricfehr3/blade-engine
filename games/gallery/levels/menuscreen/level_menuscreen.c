@@ -15,7 +15,7 @@
 
 #include "tonc_memdef.h"
 
-#include "sound_congrat.h"
+#include "sound_menu.h"
 
 typedef enum {
     MENUS_SELECTION_PLAY,
@@ -37,8 +37,8 @@ static void _init(void* p_context) {
     galleryGamestate* p_gs = getGameState();
     if(p_gs->sound) {
         bl_AudioData audio_data = {
-            .arr = audio_sound_congrat_sample,
-            .info.len = audio_sound_congrat_sample_length,
+            .arr = audio_sound_menu_sample,
+            .info.len = audio_sound_menu_sample_length,
         };
 
         _p_audio = bl_audio_player_create();

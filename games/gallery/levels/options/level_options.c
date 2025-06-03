@@ -41,18 +41,21 @@ typedef enum {
 
 static _guiSelections _gui_selection = GUI_SEL_SOUND;
 
+#define CURSOR_OPTION_IMAGE_X  10
+#define CURSOR_OPTION_IMAGE_Y  80
+
 #define SOUND_IMAGE_X         100
 #define SOUND_IMAGE_Y          40
 
-#define CURSOR_OPTION_IMAGE_X  10
-#define CURSOR_OPTION_IMAGE_Y  80
+#define THEME_IMAGE_X         200
+#define THEME_IMAGE_Y          80
 
 static void _init_gui(void) {
     _gui_selection = GUI_SEL_SOUND;
     galleryGamestate* p_gs = getGameState();
 
     _p_theme = bl_button_get(
-        bl_vec2d_create(200, 80),
+        bl_vec2d_create(THEME_IMAGE_X, THEME_IMAGE_Y),
         BL_IMAGE_THEME_ICON,
         BL_NULL,
         BL_NULL);
@@ -170,6 +173,9 @@ static void _update(void* p_context) {
         switch(_gui_selection) {
             case GUI_SEL_SOUND:
                 p_gs->sound = !p_gs->sound;
+                if(p_gs->sound) {
+                    _p_audio->play_simple_noise(_p_audio);
+                }
                 break;
             case GUI_SEL_THEME:
                 break;
@@ -195,7 +201,7 @@ static void _update(void* p_context) {
             _p_cursor_2->sprite_info.p_sprite->hidden = bl_true;
             _p_cursor_3->sprite_info.p_sprite->hidden = bl_true;
             break;
-        case GALLERY_CURSOR_SIGN:
+        case GALLERY_CURSOR_FROG:
             _p_cursor->sprite_info.p_sprite->hidden = bl_true;
             _p_cursor_2->sprite_info.p_sprite->hidden = bl_false;
             _p_cursor_3->sprite_info.p_sprite->hidden = bl_true;

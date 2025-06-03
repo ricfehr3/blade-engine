@@ -47,7 +47,7 @@ static void _gallery_image_init_callback(bl_Entity* p_entity) {
     _p_presentation_timer = bl_frame_timer_get(1, _presentation_timer_callback, BL_NULL);
     _p_transition_timer = bl_frame_timer_get(1, _transition_timer_callback, BL_NULL);
     _p_wait_timer = bl_frame_timer_get(1, _wait_timer_callback, BL_NULL);
-    _p_display_timer = bl_frame_timer_get(190, _display_timer_callback, BL_NULL);
+    _p_display_timer = bl_frame_timer_get(145, _display_timer_callback, BL_NULL);
 
     _p_image_current = bl_image_create(_current_image);
     _p_image_current->img_load(_p_image_current);

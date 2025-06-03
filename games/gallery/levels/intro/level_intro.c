@@ -12,7 +12,7 @@
 #include "gallery_intro.h"
 #include "selectable_gallery.h"
 
-#include "sound_trance.h"
+#include "sound_intro.h"
 
 static bl_Image* _p_image = BL_NULL;
 static bl_AudioPlayer* _p_audio = BL_NULL;
@@ -22,8 +22,8 @@ static const bl_u32 _scale = 8;
 
 static void _init(void* p_context) {
     bl_AudioData audio_data = {
-        .arr = audio_sound_trance_sample,
-        .info.len = audio_sound_trance_sample_length,
+        .arr = audio_sound_intro_sample,
+        .info.len = audio_sound_intro_sample_length,
     };
 
     _p_audio = bl_audio_player_create();
