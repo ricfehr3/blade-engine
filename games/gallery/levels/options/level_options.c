@@ -109,13 +109,13 @@ static void _init(void* p_context) {
     _p_audio = bl_audio_player_create();
     _p_audio->init(_p_audio);
     galleryGamestate* p_gs = getGameState();
-    if(p_gs->sound) {
-        bl_AudioData audio_data = {
-            .arr = audio_sound_menu_sample,
-            .info.len = audio_sound_menu_sample_length,
-        };
+    bl_AudioData audio_data = {
+        .arr = audio_sound_menu_sample,
+        .info.len = audio_sound_menu_sample_length,
+    };
 
-        _p_audio->set_song(_p_audio, audio_data);
+    _p_audio->set_song(_p_audio, audio_data);
+    if(p_gs->sound) {
         _p_audio->play(_p_audio);
     }
 }
@@ -187,6 +187,9 @@ static void _update(void* p_context) {
                 p_gs->sound = !p_gs->sound;
                 if(p_gs->sound) {
                     _p_audio->play_simple_noise(_p_audio);
+                    _p_audio->play(_p_audio);
+                } else {
+                    _p_audio->stop(_p_audio);
                 }
                 break;
             case GUI_SEL_THEME:
@@ -231,6 +234,7 @@ static void _update(void* p_context) {
 static void _level_exit(void* p_context) {
     _p_bg_image->img_unload(_p_bg_image);
     _p_bg_image = BL_NULL;
+    bl_audio_player_destroy(_p_audio);
 }
 
 const bl_LevelCallbacksInfo get_level_options_callbacks_info(void) {
