@@ -14,7 +14,7 @@
 #include "bl_button.h"
 #include "bl_gui.h"
 
-#include "sound_menu.h"
+#include "sound_tropical.h"
 
 //#include "sound_trance.h"
 
@@ -110,8 +110,8 @@ static void _init(void* p_context) {
     _p_audio->init(_p_audio);
     galleryGamestate* p_gs = getGameState();
     bl_AudioData audio_data = {
-        .arr = audio_sound_menu_sample,
-        .info.len = audio_sound_menu_sample_length,
+        .arr = audio_sound_tropical_sample,
+        .info.len = audio_sound_tropical_sample_length,
     };
 
     _p_audio->set_song(_p_audio, audio_data);
