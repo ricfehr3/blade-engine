@@ -8,7 +8,8 @@
 
 #include "bl_game_state.h"
 
-#include "sound_shit.h"
+//#include "sound_shit.h"
+#include "sound_star.h"
 //#include "gallery_image.h"
 #include "selectable_gallery.h"
 
@@ -38,8 +39,8 @@ static void _init(void* p_context) {
 
     if(p_gs->sound) {
         bl_AudioData audio_data = {
-            .arr = audio_sound_shit_sample,
-            .info.len = audio_sound_shit_sample_length,
+            .arr = audio_sound_star_sample,
+            .info.len = audio_sound_star_sample_length,
         };
 
         _p_audio = bl_audio_player_create();

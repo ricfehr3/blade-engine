@@ -14,6 +14,8 @@
 #include "bl_button.h"
 #include "bl_gui.h"
 
+#include "sound_menu.h"
+
 //#include "sound_trance.h"
 
 static bl_AudioPlayer* _p_audio = BL_NULL;
@@ -106,6 +108,16 @@ static void _init(void* p_context) {
 
     _p_audio = bl_audio_player_create();
     _p_audio->init(_p_audio);
+    galleryGamestate* p_gs = getGameState();
+    if(p_gs->sound) {
+        bl_AudioData audio_data = {
+            .arr = audio_sound_menu_sample,
+            .info.len = audio_sound_menu_sample_length,
+        };
+
+        _p_audio->set_song(_p_audio, audio_data);
+        _p_audio->play(_p_audio);
+    }
 }
 
 static void move_cursor(void) {
