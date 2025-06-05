@@ -24,9 +24,7 @@ static bl_Image* _p_bg_image = BL_NULL;
 static bl_u32 _counter = 0;
 static const bl_u32 _scale = 34;
 
-static bl_GuiWidget* _p_theme_a;
-static bl_GuiWidget* _p_theme_b;
-//static bl_GuiWidget* _p_theme_c;
+static bl_GuiWidget* _p_theme;
 static bl_GuiWidget* _p_sound_on;
 static bl_GuiWidget* _p_sound_off;
 static bl_GuiWidget* _p_cursor;
@@ -61,25 +59,23 @@ static void _init_gui(void) {
     _gui_selection = GUI_SEL_SOUND;
     galleryGamestate* p_gs = getGameState();
 
-    _p_theme_a = bl_button_get(
+    /*
+     * BIG TODO:
+     *
+     * So here, your _p_theme stuff is using one button with multiple images, the good way
+     * your sound and cursors are hogging sprite resoures by having one sprite per image
+     * and you just hide them.
+     *
+     * It would be fixed if it wasn't for images jumping around when you load them for the
+     * cursors. That's for later though, at this point
+     *
+     */
+
+    _p_theme = bl_button_get(
         bl_vec2d_create(THEME_IMAGE_X, THEME_IMAGE_Y),
         BL_IMAGE_THEME_A_ICON,
         BL_NULL,
         BL_NULL);
-
-    _p_theme_b = bl_button_get(
-        bl_vec2d_create(THEME_IMAGE_X, THEME_IMAGE_Y),
-        BL_IMAGE_THEME_B_ICON,
-        BL_NULL,
-        BL_NULL);
-
-    /*
-    _p_theme_c = bl_button_get(
-        bl_vec2d_create(THEME_IMAGE_X, THEME_IMAGE_Y),
-        BL_IMAGE_THEME_C_ICON,
-        BL_NULL,
-        BL_NULL);
-        */
 
     _p_sound_on = bl_button_get(
         bl_vec2d_create(SOUND_IMAGE_X, SOUND_IMAGE_Y),
@@ -156,12 +152,12 @@ static void move_cursor(void) {
             _p_cursor_3->pos.y = _p_sound_off->pos.y;
             break;
         case GUI_SEL_THEME:
-            _p_cursor->pos.x = _p_theme_a->pos.x - _scale;
-            _p_cursor->pos.y = _p_theme_a->pos.y;
-            _p_cursor_2->pos.x = _p_theme_a->pos.x - _scale;
-            _p_cursor_2->pos.y = _p_theme_a->pos.y;
-            _p_cursor_3->pos.x = _p_theme_a->pos.x - _scale;
-            _p_cursor_3->pos.y = _p_theme_a->pos.y;
+            _p_cursor->pos.x = _p_theme->pos.x - _scale;
+            _p_cursor->pos.y = _p_theme->pos.y;
+            _p_cursor_2->pos.x = _p_theme->pos.x - _scale;
+            _p_cursor_2->pos.y = _p_theme->pos.y;
+            _p_cursor_3->pos.x = _p_theme->pos.x - _scale;
+            _p_cursor_3->pos.y = _p_theme->pos.y;
             flipped = bl_true;
             break;
         case GUI_SEL_CURSOR:
@@ -210,31 +206,23 @@ static void update_cursor_on_change(galleryGamestate* p_gs) {
 }
 
 static void update_theme_on_change(galleryGamestate* p_gs) {
-    _p_theme_a->sprite_info.p_sprite->p_image->img_unload(_p_theme_a->sprite_info.p_sprite->p_image);
+    _p_theme->sprite_info.p_sprite->p_image->img_unload(_p_theme->sprite_info.p_sprite->p_image);
 
     switch(p_gs->theme) {
         case GALLERY_THEME_A:
-            //_p_theme_a->sprite_info.p_sprite->p_image = bl_image_create(BL_IMAGE_THEME_A_ICON);
-            //_p_theme_a->sprite_info.p_sprite->hidden = bl_false;
-            //_p_theme_b->sprite_info.p_sprite->hidden = bl_true;
-            //_p_theme_c->sprite_info.p_sprite->hidden = bl_true;
+            _p_theme->sprite_info.p_sprite->p_image = bl_image_create(BL_IMAGE_THEME_A_ICON);
             break;
         case GALLERY_THEME_B:
-            //_p_theme_a->sprite_info.p_sprite->p_image = bl_image_create(BL_IMAGE_THEME_B_ICON);
-            //_p_theme_a->sprite_info.p_sprite->hidden = bl_true;
-            //_p_theme_b->sprite_info.p_sprite->hidden = bl_false;
-            //_p_theme_c->sprite_info.p_sprite->hidden = bl_true;
+            _p_theme->sprite_info.p_sprite->p_image = bl_image_create(BL_IMAGE_THEME_B_ICON);
             break;
-        //case GALLERY_THEME_C:
-            //_p_theme_a->sprite_info.p_sprite->hidden = bl_true;
-            //_p_theme_b->sprite_info.p_sprite->hidden = bl_true;
-            //_p_theme_c->sprite_info.p_sprite->hidden = bl_false;
+        case GALLERY_THEME_C:
+            _p_theme->sprite_info.p_sprite->p_image = bl_image_create(BL_IMAGE_THEME_C_ICON);
             break;
         default:
             break;
     }
 
-    _p_theme_a->sprite_info.p_sprite->render(_p_theme_a->sprite_info.p_sprite);
+    _p_theme->sprite_info.p_sprite->render(_p_theme->sprite_info.p_sprite);
 }
 
 static void _update(void* p_context) {

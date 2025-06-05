@@ -34,6 +34,7 @@ void bl_gba_sprite_init(void) {
         if (_gba_sprite_pool[i].in_use) {
             bl_gba_sprite_destroy(&_gba_sprite_pool[i].sprite);
             _gba_sprite_pool[i].in_use = bl_false;
+            _gba_sprite_pool[i].p_attribute = BL_NULL;
         }
     }
 }
@@ -69,6 +70,7 @@ void bl_gba_sprite_destroy(bl_Sprite* p_sprite) {
             p_data->graphic_attr.registered = bl_false;
             memset32(&tile_mem[4][p_data->graphic_attr.tile_index], 0, p_data->tiles_len / sizeof(u32));
             _gba_sprite_pool[i].in_use = false;
+            _gba_sprite_pool[i].p_attribute = BL_NULL;
             break;
         }
     }
@@ -89,21 +91,27 @@ void bl_gba_sprite_flip(bl_Sprite* p_sprite) {
 static void _load_sprite(bl_Sprite* p_sprite) {
     bl_GbaSpritePoolEntry* p_entry = (bl_GbaSpritePoolEntry*)p_sprite->p_platform_data;
 
-    p_entry->p_attribute = &_obj_buffer[_obj_offset];
     bl_GbaImageData* p_data = p_sprite->p_image->p_platform_data;
 
 	memcpy16(&pal_obj_bank[p_data->graphic_attr.palette_bank_index], p_data->palette_data.palette, p_data->palette_data.palette_len / sizeof(u16));
 	memcpy32(&tile_mem[4][p_data->graphic_attr.tile_index], p_data->tiles, p_data->tiles_len / sizeof(u32));
 
-	obj_set_attr(
-        //*(OBJ_ATTR**)p_sprite->p_platform_data,
+    if(!p_entry->p_attribute) {
+        p_entry->p_attribute = &_obj_buffer[_obj_offset];
+        _obj_offset++;
+    }
+
+    obj_set_attr(
         p_entry->p_attribute,
-		ATTR0_SQUARE,
-		ATTR1_SIZE_32,
-		ATTR2_PALBANK(p_data->graphic_attr.palette_bank_index) | p_data->graphic_attr.tile_index
+        ATTR0_SQUARE,
+        ATTR1_SIZE_32,
+        ATTR2_PALBANK(p_data->graphic_attr.palette_bank_index) | p_data->graphic_attr.tile_index
     );
 
-    _obj_offset++;
+    // This is updated in the sprite update loop, but
+    // unfortunately that is just a bit too late and you
+    // get one frame jump on image changes. This is here to prevent that
+    _gba_sprite_set_position(p_sprite, p_sprite->pos);
 }
 
 static void _register_object_graphic_attribute(bl_ObjectGraphicAttribute* p_attr) {

@@ -46,7 +46,7 @@ typedef enum {
 typedef enum {
     GALLERY_THEME_A,
     GALLERY_THEME_B,
-    //GALLERY_THEME_C,
+    GALLERY_THEME_C,
     GALLERY_THEME_MAX,
 } galleryTheme;
 

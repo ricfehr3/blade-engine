@@ -60,6 +60,9 @@ static void _init(void* p_context) {
         case GALLERY_THEME_B:
             p_bg_image = bl_image_create(BL_IMAGE_THEME_B);
             break;
+        case GALLERY_THEME_C:
+            p_bg_image = bl_image_create(BL_IMAGE_THEME_C);
+            break;
         default:
             break;
     }
