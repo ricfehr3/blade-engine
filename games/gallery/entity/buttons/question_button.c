@@ -3,7 +3,7 @@
 #include "bl_game_state.h"
 #include "button_generic.h"
 
-#define QUESTION_BUTTON_X BL_INT_TO_FIXED(30)
+#define QUESTION_BUTTON_X BL_INT_TO_FIXED(35)
 #define QUESTION_BUTTON_Y BL_INT_TO_FIXED(100)
 
 static GenericButtonInfo _question_button_info;

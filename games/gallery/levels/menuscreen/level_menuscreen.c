@@ -29,6 +29,12 @@ static MENU_SELECTION _menu_selection = MENUS_SELECTION_PLAY;
 static bl_Image* p_bg_image = BL_NULL;
 static bl_AudioPlayer* _p_audio = BL_NULL;
 static bl_bool _flipped_prev = bl_false;
+static const bl_u32 _cursor_offset = 31;
+
+static void _move_cursor(void);
+static void _init(void* p_context);
+static void _update(void* p_context);
+static void _menu_exit(void* p_context);
 
 static void _init(void* p_context) {
     _menu_selection = MENUS_SELECTION_PLAY;
@@ -64,9 +70,11 @@ static void _init(void* p_context) {
     bl_load_entity(get_options_button_entity());
     bl_load_entity(get_question_button_entity());
     bl_load_entity(get_select_cursor_entity());
+
+    _move_cursor();
 }
 
-static void move_cursor(void) {
+static void _move_cursor(void) {
     GenericButtonInfo info;
 
     bl_bool flipped = bl_false;
@@ -74,16 +82,17 @@ static void move_cursor(void) {
     switch(_menu_selection) {
         case MENUS_SELECTION_PLAY:
             BL_ENTITY_CALL(get_play_button_entity(), PLAY_BUTTON_FPTR_BUTTON_INFO, &info);
-            info.origin.x += BL_INT_TO_FIXED(35);
+            info.origin.x += BL_INT_TO_FIXED(_cursor_offset);
             break;
         case MENUS_SELECTION_OPTS:
             BL_ENTITY_CALL(get_options_button_entity(), OPTIONS_BUTTON_FPTR_BUTTON_INFO, &info);
-            info.origin.x -= BL_INT_TO_FIXED(35);
+            info.origin.x -= BL_INT_TO_FIXED(_cursor_offset);
             flipped = true;
             break;
         case MENUS_SELECTION_QUESTION:
             BL_ENTITY_CALL(get_question_button_entity(), QUESTION_BUTTON_FPTR_BUTTON_INFO, &info);
-            info.origin.x += BL_INT_TO_FIXED(35);
+            info.origin.x -= BL_INT_TO_FIXED(_cursor_offset);
+            flipped = true;
             break;
         default:
             break;
@@ -105,13 +114,13 @@ static void _update(void* p_context) {
             _p_audio->play_simple_noise(_p_audio);
         }
         _menu_selection = (_menu_selection + 1) % (MENUS_SELECTION_MAX);
-        move_cursor();
+        _move_cursor();
     } else if(bl_key_hit(KEY_UP)) {
         if(p_gs->sound) {
             _p_audio->play_simple_noise(_p_audio);
         }
         _menu_selection = _menu_selection - 1 < 0 ? MENUS_SELECTION_MAX - 1 : _menu_selection - 1;
-        move_cursor();
+        _move_cursor();
     } else if(bl_key_hit(KEY_A)) {
         switch(_menu_selection) {
             case MENUS_SELECTION_PLAY:
