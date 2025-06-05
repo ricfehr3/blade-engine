@@ -112,6 +112,7 @@ static void _init_gui(void) {
 }
 
 static void _init(void* p_context) {
+    _flipped_prev = bl_false;
     _p_bg_image = bl_image_create(BL_IMAGE_OPTIONS_SCREEN);
     _p_bg_image->img_load(_p_bg_image);
     _init_gui();

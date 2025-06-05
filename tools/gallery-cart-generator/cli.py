@@ -115,6 +115,11 @@ def flash_cart():
         "./flash_cart.sh" 
         ], check=True)
 
+def fix_menu_image(filename):
+    subprocess.run([
+        "convert", filename, "-resize", "240x160!", "-colors", "256", "-type", "Palette", "+dither", "-posterize", "255", filename
+        ], check=True)
+
 def run_cli(cfg):
     menu_text_image = f"{cfg.outdir}/menu_text.png"
     menu_base_a_image = "./assets/intro/theme_a_base.png"
@@ -148,6 +153,9 @@ def run_cli(cfg):
 
     overlay.combine_pics(menu_base_a_image, menu_text_image, menu_final_a_image, cfg.zip_extract_dir)
     overlay.combine_pics(menu_base_b_image, menu_text_image, menu_final_b_image, cfg.zip_extract_dir)
+
+    fix_menu_image(menu_final_a_image)    
+    fix_menu_image(menu_final_b_image)    
 
     time.sleep(2)
 

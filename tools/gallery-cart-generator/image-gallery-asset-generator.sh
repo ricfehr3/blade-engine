@@ -10,7 +10,9 @@ file_pfx="file"
 file_num=0
 
 grit_4bpp="-gt -gB4 -mRtp -mLs -gzl -ftc -pn16 -pT15"
-grit_8bpp="-gt -gB8 -mRtp -mLs -gzl -ftc -pn256 -pT255"
+grit_8bpp="-gt -gT -gB8 -mRtp -mLs -gzl -ftc -pn256 -pT-1"
+#grit_8bpp="-gt -gB8 -mRtp -mLs -gzl -ftc -pn256 -pT255"
+#grit_8bpp="-gt -gB8 -mRtp -mLs -gzl -ftc -pn256 -pT-1"
 
 function usage() {
     echo "Usage: "
@@ -29,8 +31,8 @@ function convert-image() {
     #grit_4bpp="-gt -gB4 -mRtpf -mLs -ftc -pn16 -pT15"
     #grit_8bpp="-gt -gB8 -mRtpf -mLs -ftc -pn256 -pT255"
 
-    convert "${input_image}" -resize 240x160\! -colors 8 -type Palette "${output_dir}/${name}4bpp.png"
-    convert "${input_image}" -resize 240x160\! -colors 255 -type Palette "${output_dir}/${name}8bpp.png"
+    convert "${input_image}" -resize 240x160\! -colors 8 -type Palette +dither "${output_dir}/${name}4bpp.png"
+    convert "${input_image}" -resize 240x160\! -colors 256 -type Palette  +dither -posterize 255 "${output_dir}/${name}8bpp.png"
 
     echo "${grit_4bpp}" > "${output_dir}/${name}4bpp.grit"
     echo "${grit_8bpp}" > "${output_dir}/${name}8bpp.grit"

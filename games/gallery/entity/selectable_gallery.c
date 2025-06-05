@@ -32,7 +32,8 @@ static TransitionState _current_transition_state = TRANSITION_STATE_FADE_IN;
 static GalleryState _g_state;
 
 static void _gallery_image_init_callback(bl_Entity* p_entity) {
-    REG_BLDCNT= BLD_ALL | BLD_WHITE;
+    //REG_BLDCNT= BLD_ALL | BLD_WHITE;
+    REG_BLDCNT= BLD_ALL | BLD_BLACK;
 
     _g_state.direction = GALLERY_BACKWARD;
 
