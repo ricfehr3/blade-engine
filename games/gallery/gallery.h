@@ -15,6 +15,8 @@
 #include "sound_on.h"
 #include "sound_off.h"
 #include "cursor_option_icon.h"
+#include "theme_a_icon.h"
+#include "theme_b_icon.h"
 
 #include "bl_level.h"
 
@@ -29,7 +31,8 @@
     X(SOUND_ON, sound_on)                                            \
     X(SOUND_OFF, sound_off)                                          \
     X(CURSOR_OPTION_ICON, cursor_option_icon)                        \
-    X(THEME_ICON, theme_icon)                                        \
+    X(THEME_A_ICON, theme_a_icon)                                    \
+    X(THEME_B_ICON, theme_b_icon)                                    \
 
 typedef enum {
     GALLERY_CURSOR_FINGER,
@@ -37,6 +40,12 @@ typedef enum {
     GALLERY_CURSOR_FOOT,
     GALLERY_CURSOR_MAX,
 } galleryCursor;
+
+typedef enum {
+    GALLERY_THEME_A,
+    GALLERY_THEME_B,
+    GALLERY_THEME_MAX,
+} galleryTheme;
 
 BL_STRUCT galleryGamestate {
     bl_level pres;
@@ -46,6 +55,7 @@ BL_STRUCT galleryGamestate {
     bl_level options;
     bl_bool sound;
     galleryCursor cursor;
+    galleryTheme theme;
 } galleryGamestate;
 
 galleryGamestate* getGameState(void);

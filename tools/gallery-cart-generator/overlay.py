@@ -3,10 +3,6 @@
 from PIL import Image
 import os
 
-#base_img_file = os.environ.get("MENU_BASE_IMG")
-#text_img_file = os.environ.get("MENU_TEXT_IMG")
-#menu_img_file = os.environ.get("MENU_FINAL_IMG")
-
 def combine_pics(base_img_file, text_img_file, menu_img_file, zip_extract_dir):
     # Load base and overlay images
     base = Image.open(base_img_file).convert("RGBA")

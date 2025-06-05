@@ -24,7 +24,8 @@ static bl_Image* _p_bg_image = BL_NULL;
 static bl_u32 _counter = 0;
 static const bl_u32 _scale = 34;
 
-static bl_GuiWidget* _p_theme;
+static bl_GuiWidget* _p_theme_a;
+static bl_GuiWidget* _p_theme_b;
 static bl_GuiWidget* _p_sound_on;
 static bl_GuiWidget* _p_sound_off;
 static bl_GuiWidget* _p_cursor;
@@ -52,13 +53,22 @@ static _guiSelections _gui_selection = GUI_SEL_SOUND;
 #define THEME_IMAGE_X         200
 #define THEME_IMAGE_Y          80
 
+static void update_cursor_on_change(galleryGamestate* p_gs);
+static void update_theme_on_change(galleryGamestate* p_gs);
+
 static void _init_gui(void) {
     _gui_selection = GUI_SEL_SOUND;
     galleryGamestate* p_gs = getGameState();
 
-    _p_theme = bl_button_get(
+    _p_theme_a = bl_button_get(
         bl_vec2d_create(THEME_IMAGE_X, THEME_IMAGE_Y),
-        BL_IMAGE_THEME_ICON,
+        BL_IMAGE_THEME_A_ICON,
+        BL_NULL,
+        BL_NULL);
+
+    _p_theme_b = bl_button_get(
+        bl_vec2d_create(THEME_IMAGE_X, THEME_IMAGE_Y),
+        BL_IMAGE_THEME_B_ICON,
         BL_NULL,
         BL_NULL);
 
@@ -97,6 +107,8 @@ static void _init_gui(void) {
         BL_IMAGE_CURSOR_OPTION_ICON,
         BL_NULL,
         BL_NULL);
+
+    //update_theme_on_change(p_gs);
 }
 
 static void _init(void* p_context) {
@@ -118,6 +130,8 @@ static void _init(void* p_context) {
     if(p_gs->sound) {
         _p_audio->play(_p_audio);
     }
+
+    update_cursor_on_change(p_gs);
 }
 
 static void move_cursor(void) {
@@ -133,12 +147,12 @@ static void move_cursor(void) {
             _p_cursor_3->pos.y = _p_sound_off->pos.y;
             break;
         case GUI_SEL_THEME:
-            _p_cursor->pos.x = _p_theme->pos.x - _scale;
-            _p_cursor->pos.y = _p_theme->pos.y;
-            _p_cursor_2->pos.x = _p_theme->pos.x - _scale;
-            _p_cursor_2->pos.y = _p_theme->pos.y;
-            _p_cursor_3->pos.x = _p_theme->pos.x - _scale;
-            _p_cursor_3->pos.y = _p_theme->pos.y;
+            _p_cursor->pos.x = _p_theme_a->pos.x - _scale;
+            _p_cursor->pos.y = _p_theme_a->pos.y;
+            _p_cursor_2->pos.x = _p_theme_a->pos.x - _scale;
+            _p_cursor_2->pos.y = _p_theme_a->pos.y;
+            _p_cursor_3->pos.x = _p_theme_a->pos.x - _scale;
+            _p_cursor_3->pos.y = _p_theme_a->pos.y;
             flipped = bl_true;
             break;
         case GUI_SEL_CURSOR:
@@ -162,6 +176,43 @@ static void move_cursor(void) {
     }
 
     _flipped_prev = flipped;
+}
+
+static void update_cursor_on_change(galleryGamestate* p_gs) {
+    switch(p_gs->cursor) {
+        case GALLERY_CURSOR_FINGER:
+            _p_cursor->sprite_info.p_sprite->hidden = bl_false;
+            _p_cursor_2->sprite_info.p_sprite->hidden = bl_true;
+            _p_cursor_3->sprite_info.p_sprite->hidden = bl_true;
+            break;
+        case GALLERY_CURSOR_FROG:
+            _p_cursor->sprite_info.p_sprite->hidden = bl_true;
+            _p_cursor_2->sprite_info.p_sprite->hidden = bl_false;
+            _p_cursor_3->sprite_info.p_sprite->hidden = bl_true;
+            break;
+        case GALLERY_CURSOR_FOOT:
+            _p_cursor->sprite_info.p_sprite->hidden = bl_true;
+            _p_cursor_2->sprite_info.p_sprite->hidden = bl_true;
+            _p_cursor_3->sprite_info.p_sprite->hidden = bl_false;
+            break;
+        default:
+            break;
+    }
+}
+
+static void update_theme_on_change(galleryGamestate* p_gs) {
+    switch(p_gs->theme) {
+        case GALLERY_THEME_A:
+            _p_theme_a->sprite_info.p_sprite->hidden = bl_false;
+            _p_theme_b->sprite_info.p_sprite->hidden = bl_true;
+            break;
+        case GALLERY_THEME_B:
+            _p_theme_a->sprite_info.p_sprite->hidden = bl_true;
+            _p_theme_b->sprite_info.p_sprite->hidden = bl_false;
+            break;
+        default:
+            break;
+    }
 }
 
 static void _update(void* p_context) {
@@ -193,9 +244,12 @@ static void _update(void* p_context) {
                 }
                 break;
             case GUI_SEL_THEME:
+                p_gs->theme = (p_gs->theme + 1) % (GALLERY_THEME_MAX);
+                update_theme_on_change(p_gs);
                 break;
             case GUI_SEL_CURSOR:
                 p_gs->cursor = (p_gs->cursor + 1) % (GALLERY_CURSOR_MAX);
+                update_cursor_on_change(p_gs);
                 break;
             default:
                 break;
@@ -210,25 +264,6 @@ static void _update(void* p_context) {
         _p_sound_off->sprite_info.p_sprite->hidden = bl_false;
     }
 
-    switch(p_gs->cursor) {
-        case GALLERY_CURSOR_FINGER:
-            _p_cursor->sprite_info.p_sprite->hidden = bl_false;
-            _p_cursor_2->sprite_info.p_sprite->hidden = bl_true;
-            _p_cursor_3->sprite_info.p_sprite->hidden = bl_true;
-            break;
-        case GALLERY_CURSOR_FROG:
-            _p_cursor->sprite_info.p_sprite->hidden = bl_true;
-            _p_cursor_2->sprite_info.p_sprite->hidden = bl_false;
-            _p_cursor_3->sprite_info.p_sprite->hidden = bl_true;
-            break;
-        case GALLERY_CURSOR_FOOT:
-            _p_cursor->sprite_info.p_sprite->hidden = bl_true;
-            _p_cursor_2->sprite_info.p_sprite->hidden = bl_true;
-            _p_cursor_3->sprite_info.p_sprite->hidden = bl_false;
-            break;
-        default:
-            break;
-    }
 }
 
 static void _level_exit(void* p_context) {

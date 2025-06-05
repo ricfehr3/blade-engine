@@ -47,7 +47,17 @@ static void _init(void* p_context) {
         _p_audio->play(_p_audio);
     }
 
-    p_bg_image = bl_image_create(BL_IMAGE_MENU);
+    switch(p_gs->theme) {
+        case GALLERY_THEME_A:
+            p_bg_image = bl_image_create(BL_IMAGE_THEME_A);
+            break;
+        case GALLERY_THEME_B:
+            p_bg_image = bl_image_create(BL_IMAGE_THEME_B);
+            break;
+        default:
+            break;
+    }
+
     p_bg_image->img_load(p_bg_image);
 
     bl_load_entity(get_play_button_entity());

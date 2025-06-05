@@ -105,12 +105,14 @@ echo "static GalleryImagePair _image_pairs[IMAGE_PAIR_NUM] = {" >> "${impl_file}
 # custom intro shit
 echo "#include \"intro.h\"" >> "${header_file}"
 echo "#include \"intro_second.h\"" >> "${header_file}"
-echo "#include \"menu.h\"" >> "${header_file}"
+echo "#include \"theme_a.h\"" >> "${header_file}"
+echo "#include \"theme_b.h\"" >> "${header_file}"
 echo "#include \"about_screen.h\"" >> "${header_file}"
 echo "#include \"options_screen.h\"" >> "${header_file}"
 echo "    X(INTRO, intro, 8) \\" >> "${mapped_file}"
 echo "    X(INTRO_SECOND, intro_second, 8) \\" >> "${mapped_file}"
-echo "    X(MENU, menu, 8) \\" >> "${mapped_file}"
+echo "    X(THEME_A, theme_a, 8) \\" >> "${mapped_file}"
+echo "    X(THEME_B, theme_b, 8) \\" >> "${mapped_file}"
 echo "    X(ABOUT_SCREEN, about_screen, 8) \\" >> "${mapped_file}"
 echo "    X(OPTIONS_SCREEN, options_screen, 4) \\" >> "${mapped_file}"
 

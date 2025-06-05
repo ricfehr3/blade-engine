@@ -7,6 +7,7 @@ ln -srf ./assets/buttons/* "${outdir}"
 ln -srf ./assets/intro/* "${outdir}"
 ln -srf ./assets/intro/* "${outdir}"
 ln -srf "${outdir}" ../../games/gallery/graphics
-ln -srf "${outdir}"/../menu.png ../../games/gallery/graphics
 ln -srf "${outdir}"/image_assets.h ../../games/gallery
 ln -srf "${outdir}"/image_pairs.h ../../games/gallery
+ln -srf "${outdir}"/../theme_a.png ../../games/gallery/graphics
+ln -srf "${outdir}"/../theme_b.png ../../games/gallery/graphics
