@@ -1,3 +1,3 @@
 #!/usr/bin/env bash
 
-cp blade-engine.gba blade-engine-"$(date +'%H-%M-%S')"-"$(date +%F)"-"$(git rev-parse --short=10 HEAD)".gba
+cp blade-engine.gba blade-engine-"$(date +%F)"-"$(date +'%H-%M-%S')"-"$(git rev-parse --short=10 HEAD)".gba
