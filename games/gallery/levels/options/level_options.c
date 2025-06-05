@@ -133,6 +133,7 @@ static void _init(void* p_context) {
     }
 
     update_cursor_on_change(p_gs);
+    update_theme_on_change(p_gs);
 }
 
 static void move_cursor(void) {

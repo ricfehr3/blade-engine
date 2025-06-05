@@ -97,7 +97,7 @@ static void _song_tracker_isr(void) {
 }
 
 static void _play_simple_noise(bl_AudioPlayer* p_audio_player) {
-    REG_SND1FREQ = SFREQ_RESET | SND_RATE(NOTE_A, 1);
+    REG_SND1FREQ = SFREQ_RESET | SND_RATE(NOTE_E, 1);
 }
 
 bl_AudioPlayer* bl_gba_audio_player_create(void) {

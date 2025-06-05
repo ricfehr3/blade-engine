@@ -57,6 +57,10 @@ mkdir -p "${output_dir}"
 echo "Extracting input zip file"
 unzip -j "${input_zip}" -d "${input_dir}"
 
+find "${input_dir}" -depth -name "* *" | while read -r file; do
+    mv "$file" "$(echo "$file" | tr -d ' ')"
+done
+
 # TODO: stinky! buttons needs to be in a variable if anything but theres a lot of stink with this hyper specific stuff.
 # FIND A GENERIC WAY. I guess that means using my own image asset generation stuff only, and thats okay if its easy.
 #ln -sr assets/buttons/* "${output_dir}"
