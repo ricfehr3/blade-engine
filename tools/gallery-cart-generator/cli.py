@@ -148,8 +148,10 @@ def run_cli(cfg):
     menu_text_image = f"{cfg.outdir}/menu_text.png"
     menu_base_a_image = "./assets/intro/theme_a_base.png"
     menu_base_b_image = "./assets/intro/theme_b_base.png"
+    menu_base_c_image = "./assets/intro/theme_c_base.png"
     menu_final_a_image = f"{cfg.outdir}/theme_a.png"
     menu_final_b_image = f"{cfg.outdir}/theme_b.png"
+    menu_final_c_image = f"{cfg.outdir}/theme_c.png"
 
     try:
         os.mkdir(os.environ.get("STAGING_DIR"))
@@ -168,6 +170,7 @@ def run_cli(cfg):
 
     overlay.combine_pics(menu_base_a_image, menu_text_image, menu_final_a_image, cfg.zip_extract_dir)
     overlay.combine_pics(menu_base_b_image, menu_text_image, menu_final_b_image, cfg.zip_extract_dir)
+    overlay.combine_pics(menu_base_c_image, menu_text_image, menu_final_c_image, cfg.zip_extract_dir)
 
     fix_menu_image(menu_final_a_image)    
     fix_menu_image(menu_final_b_image)    

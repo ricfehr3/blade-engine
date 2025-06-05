@@ -17,6 +17,7 @@
 #include "cursor_option_icon.h"
 #include "theme_a_icon.h"
 #include "theme_b_icon.h"
+#include "theme_c_icon.h"
 
 #include "bl_level.h"
 
@@ -33,6 +34,7 @@
     X(CURSOR_OPTION_ICON, cursor_option_icon)                        \
     X(THEME_A_ICON, theme_a_icon)                                    \
     X(THEME_B_ICON, theme_b_icon)                                    \
+    X(THEME_C_ICON, theme_c_icon)                                    \
 
 typedef enum {
     GALLERY_CURSOR_FINGER,
@@ -44,6 +46,7 @@ typedef enum {
 typedef enum {
     GALLERY_THEME_A,
     GALLERY_THEME_B,
+    //GALLERY_THEME_C,
     GALLERY_THEME_MAX,
 } galleryTheme;
 

@@ -1,4 +1,5 @@
 #include "bl_gba_sprite.h"
+#include "bl_common.h"
 #include "bl_gba.h"
 #include "bl_gba_image.h"
 #include "bl_sprite.h"
@@ -12,10 +13,10 @@ static void _gba_sprite_render(bl_Sprite* p_sprite);
 static void _gba_sprite_update(bl_Sprite* p_sprite);
 static void _gba_sprite_set_position(bl_Sprite* p_sprite, bl_Vec2D position);
 
-typedef struct {
+BL_STRUCT bl_GbaSpritePoolEntry {
     bl_Sprite sprite;
     bl_bool in_use;
-    OBJ_ATTR* attribute;
+    OBJ_ATTR* p_attribute;
 } bl_GbaSpritePoolEntry;
 
 static bl_GbaSpritePoolEntry _gba_sprite_pool[MAX_SPRITES];
@@ -41,7 +42,7 @@ bl_Sprite* bl_gba_sprite_create(bl_Vec2D pos, bl_ImageType image_type) {
     for (int i = 0; i < MAX_SPRITES; i++) {
         if (!_gba_sprite_pool[i].in_use) {
             bl_GbaSpritePoolEntry* p_gba_sprite = &_gba_sprite_pool[i];
-            p_gba_sprite->sprite.p_platform_data = &p_gba_sprite->attribute;
+            p_gba_sprite->sprite.p_platform_data = p_gba_sprite;
             p_gba_sprite->sprite.p_image = bl_gba_image_create(image_type);
             p_gba_sprite->sprite.pos = pos;
             p_gba_sprite->sprite.render = _gba_sprite_render;
@@ -74,24 +75,29 @@ void bl_gba_sprite_destroy(bl_Sprite* p_sprite) {
 }
 
 void bl_gba_sprite_flip(bl_Sprite* p_sprite) {
+    bl_GbaSpritePoolEntry* p_entry = (bl_GbaSpritePoolEntry*)p_sprite->p_platform_data;
+
     if(p_sprite->h_flip) {
-        (*(OBJ_ATTR**)p_sprite->p_platform_data)->attr1 &= ~ATTR1_HFLIP;
+        p_entry->p_attribute->attr1 &= ~ATTR1_HFLIP;
     } else {
-        (*(OBJ_ATTR**)p_sprite->p_platform_data)->attr1 |= ATTR1_HFLIP;
+        p_entry->p_attribute->attr1 |= ATTR1_HFLIP;
     }
     p_sprite->h_flip = !p_sprite->h_flip;
 }
 
 
 static void _load_sprite(bl_Sprite* p_sprite) {
-    *(OBJ_ATTR**)p_sprite->p_platform_data = &_obj_buffer[_obj_offset];
+    bl_GbaSpritePoolEntry* p_entry = (bl_GbaSpritePoolEntry*)p_sprite->p_platform_data;
+
+    p_entry->p_attribute = &_obj_buffer[_obj_offset];
     bl_GbaImageData* p_data = p_sprite->p_image->p_platform_data;
 
 	memcpy16(&pal_obj_bank[p_data->graphic_attr.palette_bank_index], p_data->palette_data.palette, p_data->palette_data.palette_len / sizeof(u16));
 	memcpy32(&tile_mem[4][p_data->graphic_attr.tile_index], p_data->tiles, p_data->tiles_len / sizeof(u32));
 
 	obj_set_attr(
-        *(OBJ_ATTR**)p_sprite->p_platform_data = &_obj_buffer[_obj_offset],
+        //*(OBJ_ATTR**)p_sprite->p_platform_data,
+        p_entry->p_attribute,
 		ATTR0_SQUARE,
 		ATTR1_SIZE_32,
 		ATTR2_PALBANK(p_data->graphic_attr.palette_bank_index) | p_data->graphic_attr.tile_index
@@ -116,7 +122,8 @@ static void _gba_sprite_render(bl_Sprite* p_sprite) {
 }
 
 static void _gba_sprite_set_position(bl_Sprite* p_sprite, bl_Vec2D position) {
-    obj_set_pos(*(OBJ_ATTR**)p_sprite->p_platform_data, position.x, position.y);
+    bl_GbaSpritePoolEntry* p_entry = (bl_GbaSpritePoolEntry*)p_sprite->p_platform_data;
+    obj_set_pos(p_entry->p_attribute, position.x, position.y);
 }
 
 // TODO, there's like 3 positions lol. this one wont even work bcuz it's going
@@ -124,10 +131,11 @@ static void _gba_sprite_set_position(bl_Sprite* p_sprite, bl_Vec2D position) {
 // can't set the position like that. THIS should be screen pos tho
 
 static void _gba_sprite_update(bl_Sprite* p_sprite) {
+    bl_GbaSpritePoolEntry* p_entry = (bl_GbaSpritePoolEntry*)p_sprite->p_platform_data;
     if(p_sprite->hidden) {
-        (*(OBJ_ATTR**)p_sprite->p_platform_data)->attr0 |= ATTR0_HIDE;
+        p_entry->p_attribute->attr0 |= ATTR0_HIDE;
     } else {
-        (*(OBJ_ATTR**)p_sprite->p_platform_data)->attr0 &= ~ATTR0_HIDE;
+        p_entry->p_attribute->attr0 &= ~ATTR0_HIDE;
     }
 }
 

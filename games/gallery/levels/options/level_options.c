@@ -26,6 +26,7 @@ static const bl_u32 _scale = 34;
 
 static bl_GuiWidget* _p_theme_a;
 static bl_GuiWidget* _p_theme_b;
+//static bl_GuiWidget* _p_theme_c;
 static bl_GuiWidget* _p_sound_on;
 static bl_GuiWidget* _p_sound_off;
 static bl_GuiWidget* _p_cursor;
@@ -72,6 +73,14 @@ static void _init_gui(void) {
         BL_NULL,
         BL_NULL);
 
+    /*
+    _p_theme_c = bl_button_get(
+        bl_vec2d_create(THEME_IMAGE_X, THEME_IMAGE_Y),
+        BL_IMAGE_THEME_C_ICON,
+        BL_NULL,
+        BL_NULL);
+        */
+
     _p_sound_on = bl_button_get(
         bl_vec2d_create(SOUND_IMAGE_X, SOUND_IMAGE_Y),
         BL_IMAGE_SOUND_ON,
@@ -107,8 +116,6 @@ static void _init_gui(void) {
         BL_IMAGE_CURSOR_OPTION_ICON,
         BL_NULL,
         BL_NULL);
-
-    //update_theme_on_change(p_gs);
 }
 
 static void _init(void* p_context) {
@@ -203,18 +210,31 @@ static void update_cursor_on_change(galleryGamestate* p_gs) {
 }
 
 static void update_theme_on_change(galleryGamestate* p_gs) {
+    _p_theme_a->sprite_info.p_sprite->p_image->img_unload(_p_theme_a->sprite_info.p_sprite->p_image);
+
     switch(p_gs->theme) {
         case GALLERY_THEME_A:
-            _p_theme_a->sprite_info.p_sprite->hidden = bl_false;
-            _p_theme_b->sprite_info.p_sprite->hidden = bl_true;
+            //_p_theme_a->sprite_info.p_sprite->p_image = bl_image_create(BL_IMAGE_THEME_A_ICON);
+            //_p_theme_a->sprite_info.p_sprite->hidden = bl_false;
+            //_p_theme_b->sprite_info.p_sprite->hidden = bl_true;
+            //_p_theme_c->sprite_info.p_sprite->hidden = bl_true;
             break;
         case GALLERY_THEME_B:
-            _p_theme_a->sprite_info.p_sprite->hidden = bl_true;
-            _p_theme_b->sprite_info.p_sprite->hidden = bl_false;
+            //_p_theme_a->sprite_info.p_sprite->p_image = bl_image_create(BL_IMAGE_THEME_B_ICON);
+            //_p_theme_a->sprite_info.p_sprite->hidden = bl_true;
+            //_p_theme_b->sprite_info.p_sprite->hidden = bl_false;
+            //_p_theme_c->sprite_info.p_sprite->hidden = bl_true;
+            break;
+        //case GALLERY_THEME_C:
+            //_p_theme_a->sprite_info.p_sprite->hidden = bl_true;
+            //_p_theme_b->sprite_info.p_sprite->hidden = bl_true;
+            //_p_theme_c->sprite_info.p_sprite->hidden = bl_false;
             break;
         default:
             break;
     }
+
+    _p_theme_a->sprite_info.p_sprite->render(_p_theme_a->sprite_info.p_sprite);
 }
 
 static void _update(void* p_context) {

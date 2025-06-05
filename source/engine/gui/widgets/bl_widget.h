@@ -1,7 +1,7 @@
 #ifndef _BL_WIDGET_H_
 #define _BL_WIDGET_H_
 
-#define BL_MAX_GUI_WIDGETS 16
+#define BL_MAX_GUI_WIDGETS 32
 
 // TODO: Why do I need this to give a full type to bl_ImageType?
 #include "bl_entity.h"

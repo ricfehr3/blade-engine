@@ -11,3 +11,4 @@ ln -srf "${outdir}"/image_assets.h ../../games/gallery
 ln -srf "${outdir}"/image_pairs.h ../../games/gallery
 ln -srf "${outdir}"/../theme_a.png ../../games/gallery/graphics
 ln -srf "${outdir}"/../theme_b.png ../../games/gallery/graphics
+ln -srf "${outdir}"/../theme_c.png ../../games/gallery/graphics
