@@ -12,3 +12,6 @@ class FloppyConfig:
     flash: bool
     logfile: str
     output_zipfile: str
+    username: str
+    email: str
+    title: str

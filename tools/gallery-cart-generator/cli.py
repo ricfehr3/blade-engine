@@ -136,7 +136,7 @@ def flash_cart(cfg):
 
 def send_email(cfg):
     subprocess.run([
-        "./package_and_send_email.sh", cfg.output_zipfile, "ricfehr3@gmail.com"
+        "./package_and_send_email.sh", cfg.output_zipfile, cfg.email
         ], check=True)
 
 def fix_menu_image(filename):
@@ -156,15 +156,6 @@ def run_cli(cfg):
     except:
         print("Directoy already exists")
 
-    name = ask_centered("Please Enter your Name [16 letters]", max_length=16)
-    title = ask_centered("Please Enter Photo Album Title [16 letters]", max_length=16)
-
-    clear()
-
-    center_screen_print([f"Your Name: {name}", f"Photo Album Title: {title}"])
-
-    time.sleep(3)
-
     clear()
     center_screen_print([f"Processing Image Files"])
     process_zipfile(cfg)
@@ -172,8 +163,8 @@ def run_cli(cfg):
     clear()
     center_screen_print([f"Making Menu Images"])
 
-    name = "-" + name   
-    tti.make_menu_image(title, name, menu_text_image)
+    cfg.username = "-" + cfg.username   
+    tti.make_menu_image(cfg.title, cfg.username, menu_text_image)
 
     overlay.combine_pics(menu_base_a_image, menu_text_image, menu_final_a_image, cfg.zip_extract_dir)
     overlay.combine_pics(menu_base_b_image, menu_text_image, menu_final_b_image, cfg.zip_extract_dir)
@@ -201,17 +192,17 @@ def run_cli(cfg):
 
     zipper.Ziparchive(cfg)
 
+    clear()
+    center_screen_print([f"Sending email", "This could take a moment..."])
+    time.sleep(1)
+    send_email(cfg)
+
     if cfg.flash:
         clear()
         center_screen_print([f"Flasing Cart"])
         time.sleep(1)
 
         flash_cart(cfg)
-
-    clear()
-    center_screen_print([f"Sending email"])
-    time.sleep(1)
-    send_email(cfg)
 
 
     clear()

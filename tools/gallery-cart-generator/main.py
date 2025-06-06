@@ -16,33 +16,37 @@ from gba_cart import is_gba_cart_valid
 from cli import run_cli
 from cli import clear
 from cli import center_screen_print
+from cli import ask_centered
 
 my_uuid = uuid.uuid4()
-cfg = FloppyConfig(model="FD-05PUB", mount_point="/mnt/fd", uuid=my_uuid, outdir=f"/tmp/{my_uuid}", zipfile="", zip_extract_dir=f"/tmp/{my_uuid}", from_floppy=True, flash=False, logfile=f"/tmp/{my_uuid}/build.log", output_zipfile=f"/tmp/{my_uuid}/gba-gallery-bundle.zip")
+cfg = FloppyConfig(model="FD-05PUB", mount_point="/mnt/fd", uuid=my_uuid, outdir=f"/tmp/{my_uuid}", zipfile="", zip_extract_dir=f"/tmp/{my_uuid}", from_floppy=True, flash=False, logfile=f"/tmp/{my_uuid}/build.log", output_zipfile=f"/tmp/{my_uuid}/gba-gallery-bundle.zip", username="John Bro", email="no@email.com", title="Wow cool")
 device = find_device(cfg)
 
 def get_images_from_floppy(cfg):
     clear()
     center_screen_print(["Checking Floppy Disk is Detected"])
+    time.sleep(1)
     if device:
         floppy = FloppyDisk(cfg, device)
         try:
             clear()
             center_screen_print(["Floppy Disk Detected"])
+            time.sleep(1)
 
             floppy.mount()
 
             clear()
             center_screen_print(["Checking Floppy Disk For Files"])
+            time.sleep(1)
             jpgs = find_jpg_files(cfg.mount_point)
 
             clear()
             center_screen_print(["Zipping Images on Floppy Disk"])
+            time.sleep(1)
             cfg.zipfile = f"{cfg.outdir}/pics.zip"
             zip_jpgs(cfg.mount_point, cfg.zipfile)
 
         finally:
-            logger.debug("Floppy Disk Done");
             floppy.unmount()
     else:
         logger.error("Floppy Disk Not Found");
@@ -70,8 +74,16 @@ def parse_args():
     os.makedirs(cfg.outdir, exist_ok=True)
 
 def make_a_cart():
-    #print(cfg.uuid)
     parse_args()
+
+    cfg.username = ask_centered("Please Enter your Name [16 letters]", max_length=16)
+    cfg.title = ask_centered("Please Enter Photo Album Title [16 letters]", max_length=16)
+    cfg.email = ask_centered("Please Enter your email [128 letters]", max_length=128)
+    clear()
+
+    center_screen_print([f"Your Name: {cfg.username}", f"Your Email: {cfg.email}", f"Photo Album Title: {cfg.title}"])
+    time.sleep(2)
+
     if cfg.flash:
         clear()
         center_screen_print(["Checking If Cart is Detected"])
