@@ -137,7 +137,7 @@ def flash_cart(cfg):
 def send_email(cfg):
     subprocess.run([
         "./package_and_send_email.sh", cfg.output_zipfile, cfg.email
-        ], check=True)
+        ], check=False)
 
 def fix_menu_image(filename):
     subprocess.run([

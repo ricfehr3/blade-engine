@@ -87,6 +87,7 @@ def make_a_cart():
     if cfg.flash:
         clear()
         center_screen_print(["Checking If Cart is Detected"])
+        time.sleep(1)
         if not is_gba_cart_valid():
             logger.error("No GBA Cart Detected, aborting")
             return
@@ -94,7 +95,7 @@ def make_a_cart():
     if cfg.from_floppy:
         clear()
         center_screen_print(["Getting Images from Floppy Disk"])
-        logger.debug("Loading images from floppy...")
+        time.sleep(1)
         images = get_images_from_floppy(cfg)
 
     run_cli(cfg)
