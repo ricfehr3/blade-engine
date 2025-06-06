@@ -32,7 +32,7 @@ function convert-image() {
     #grit_8bpp="-gt -gB8 -mRtpf -mLs -ftc -pn256 -pT255"
 
     convert "${input_image}" -resize 240x160\! -colors 8 -type Palette +dither "${output_dir}/${name}4bpp.png"
-    convert "${input_image}" -resize 240x160\! -colors 256 -type Palette  +dither -posterize 255 "${output_dir}/${name}8bpp.png"
+    convert "${input_image}" -resize 240x160\! -colors 256 -colorspace RGB -depth 8 +dither -posterize 255 "${output_dir}/${name}8bpp.png"
 
     echo "${grit_4bpp}" > "${output_dir}/${name}4bpp.grit"
     echo "${grit_8bpp}" > "${output_dir}/${name}8bpp.grit"

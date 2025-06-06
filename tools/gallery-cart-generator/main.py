@@ -18,7 +18,7 @@ from cli import clear
 from cli import center_screen_print
 
 my_uuid = uuid.uuid4()
-cfg = FloppyConfig(model="FD-05PUB", mount_point="/mnt/fd", uuid=my_uuid, outdir=f"/tmp/{my_uuid}", zipfile="", zip_extract_dir=f"/tmp/{my_uuid}", from_floppy=True, flash=False)
+cfg = FloppyConfig(model="FD-05PUB", mount_point="/mnt/fd", uuid=my_uuid, outdir=f"/tmp/{my_uuid}", zipfile="", zip_extract_dir=f"/tmp/{my_uuid}", from_floppy=True, flash=False, logfile=f"/tmp/{my_uuid}/build.log", output_zipfile=f"/tmp/{my_uuid}/gba-gallery-bundle.zip")
 device = find_device(cfg)
 
 def get_images_from_floppy(cfg):
@@ -56,7 +56,7 @@ def parse_args():
 
     parser.add_argument('--mount-point', type=str, default="/mnt/fd", help="Mount point for floppy (default: /mnt/fd)")
     parser.add_argument('--extract-dir', type=str, default="extracted", help="Where to extract zip contents (default: ./extracted)")
-    parser.add_argument('--flash', help="Flash a cartridge as well. A GBA cart must be inserted")
+    parser.add_argument('--flash', action='store_true', help="Flash a cartridge as well. A GBA cart must be inserted")
 
     args = parser.parse_args()
     cfg.mount_point = args.mount_point
@@ -70,6 +70,7 @@ def parse_args():
     os.makedirs(cfg.outdir, exist_ok=True)
 
 def make_a_cart():
+    #print(cfg.uuid)
     parse_args()
     if cfg.flash:
         clear()

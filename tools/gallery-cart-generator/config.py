@@ -10,3 +10,5 @@ class FloppyConfig:
     zip_extract_dir: str
     from_floppy: bool
     flash: bool
+    logfile: str
+    output_zipfile: str

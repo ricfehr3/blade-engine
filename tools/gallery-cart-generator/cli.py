@@ -12,6 +12,7 @@ from prompt_toolkit.shortcuts import clear
 
 import tti
 import overlay
+import zipper
 
 # Handle platform-specific key reading
 if os.name == 'nt':
@@ -97,27 +98,50 @@ def ask_centered(question, max_length=10):
 
 def link_outputs(cfg):
     subprocess.run([
-        "./link_output.sh", f"{cfg.outdir}/output" # from image-gallery-asset-generator.sh, only other place this dir is defined rn
+        "./link_output.sh", f"{cfg.outdir}/output", # from image-gallery-asset-generator.sh, only other place this dir is defined rn
         ], check=True)
 
-def build_rom():
-    subprocess.run([
-        "./build_rom.sh"
-        ], check=True)
+def build_rom(cfg):
+    with open(cfg.logfile, "w") as logfile:
+        proc = subprocess.Popen(
+            ["./build_rom.sh"],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True
+        )
+
+        for line in proc.stdout:
+            logfile.write(line)  # no print — terminal stays silent
+
+        proc.wait()
 
 def process_zipfile(cfg):
-    subprocess.run([
-        "./image-gallery-asset-generator.sh", cfg.zipfile, cfg.outdir, cfg.zip_extract_dir
-        ], check=True)
+    with open(cfg.logfile, "w") as logfile:
+        proc = subprocess.Popen(
+            ["./image-gallery-asset-generator.sh", cfg.zipfile, cfg.outdir, cfg.zip_extract_dir],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True
+        )
 
-def flash_cart():
+        for line in proc.stdout:
+            logfile.write(line)  # no print — terminal stays silent
+
+        proc.wait()
+
+def flash_cart(cfg):
     subprocess.run([
         "./flash_cart.sh" 
         ], check=True)
 
+def send_email(cfg):
+    subprocess.run([
+        "./package_and_send_email.sh", cfg.output_zipfile, "ricfehr3@gmail.com"
+        ], check=True)
+
 def fix_menu_image(filename):
     subprocess.run([
-        "convert", filename, "-resize", "240x160!", "-colors", "256", "-type", "Palette", "+dither", "-posterize", "255", filename
+        "convert", filename, "-resize", "240x160!", "-colors", "256", "-colorspace", "RGB", "-depth", "8", "+dither", "-posterize", "255", filename
         ], check=True)
 
 def run_cli(cfg):
@@ -169,17 +193,29 @@ def run_cli(cfg):
     clear()
     center_screen_print([f"Building ROM"])
 
-    build_rom()
+    build_rom(cfg)
+
+    clear()
+    center_screen_print([f"Packaging output"])
+    time.sleep(1)
+
+    zipper.Ziparchive(cfg)
 
     if cfg.flash:
         clear()
         center_screen_print([f"Flasing Cart"])
         time.sleep(1)
 
-        flash_cart()
+        flash_cart(cfg)
 
     clear()
-    center_screen_print([f"Done :)"])
+    center_screen_print([f"Sending email"])
+    time.sleep(1)
+    send_email(cfg)
+
+
+    clear()
+    center_screen_print([f"Done :)", cfg.outdir])
 
     time.sleep(3)
 
