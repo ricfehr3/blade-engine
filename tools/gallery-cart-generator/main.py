@@ -78,7 +78,7 @@ def make_a_cart():
 
     cfg.username = ask_centered("Please Enter your Name [16 letters]", max_length=16)
     cfg.title = ask_centered("Please Enter Photo Album Title [16 letters]", max_length=16)
-    cfg.email = ask_centered("Please Enter your email [128 letters]", max_length=128)
+    cfg.email = ask_centered("Please Enter your email [48 letters]", max_length=48)
     clear()
 
     center_screen_print([f"Your Name: {cfg.username}", f"Your Email: {cfg.email}", f"Photo Album Title: {cfg.title}"])
