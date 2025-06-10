@@ -72,6 +72,17 @@ void bl_gba_init_images(void) {
     //memset32(&se_mem[0][0], 0, 1024 * 4 * 2);
 }
 
+// TODO: You accidentally introduced a pretty major bug when adding high res images
+// Basically you forgot that sprites use this too. You set MAX_IMAGES to 4, and then
+// tried associating a background to that image number. You then removed some of that
+// (mostly increasing MAX_IMAGES without giving a shit, nice one). So now you have an
+// arbituary modification of the background, for deletions and creations. You're constantly
+// adding backgrounds and deleting them, dumbass!
+//
+// So, type these images as sprites or backgrounds.
+// If it's a background, then do all this BG management shit you oare doing.
+// Otherwise if it's a sprite, start the iterator at 4 and keep it moving.
+//
 // associate these with the function pointers in bl_Image
 bl_Image* bl_gba_image_create(bl_ImageType type) {
     for (int j = 0; j < MAX_IMAGES; j++) {

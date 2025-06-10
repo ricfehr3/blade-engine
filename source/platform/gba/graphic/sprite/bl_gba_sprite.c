@@ -103,7 +103,7 @@ static void _load_sprite(bl_Sprite* p_sprite) {
 
     obj_set_attr(
         p_entry->p_attribute,
-        ATTR0_SQUARE,
+        ATTR0_SQUARE | ATTR0_HIDE,
         ATTR1_SIZE_32,
         ATTR2_PALBANK(p_data->graphic_attr.palette_bank_index) | p_data->graphic_attr.tile_index
     );
@@ -111,7 +111,10 @@ static void _load_sprite(bl_Sprite* p_sprite) {
     // This is updated in the sprite update loop, but
     // unfortunately that is just a bit too late and you
     // get one frame jump on image changes. This is here to prevent that
-    _gba_sprite_set_position(p_sprite, p_sprite->pos);
+    //
+    // THIS DONT WORK OR WHAT LMAO?
+    //
+    //_gba_sprite_set_position(p_sprite, p_sprite->pos);
 }
 
 static void _register_object_graphic_attribute(bl_ObjectGraphicAttribute* p_attr) {

@@ -174,6 +174,7 @@ def run_cli(cfg):
 
     fix_menu_image(menu_final_a_image)    
     fix_menu_image(menu_final_b_image)    
+    fix_menu_image(menu_final_c_image)    
 
     time.sleep(2)
 
