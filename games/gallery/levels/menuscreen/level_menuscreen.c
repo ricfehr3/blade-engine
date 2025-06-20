@@ -2,16 +2,12 @@
 
 #include "bl_common.h"
 #include "bl_entity.h"
+#include "bl_game_state.h"
 #include "bl_gba_image.h"
 #include "bl_math.h"
 #include "bl_sprite.h"
-#include "button_generic.h"
 
 #include "gallery.h"
-#include "play_button.h"
-#include "options_button.h"
-#include "question_button.h"
-#include "select_cursor.h"
 
 #include "bl_input.h"
 #include "bl_gui.h"
@@ -64,7 +60,6 @@ static void _menu_exit(void* p_context);
 
 static void _init_play_button() {
     static const bl_u32 play_button_x = 10;
-    //static const bl_u32 play_button_x = 45;
     static const bl_u32 play_button_y = 15;
     static const bl_u32 play_button_distance_px = 5;
     static const bl_fixed play_button_speed = BL_FIXED_SCALE_FACTOR * 2;
@@ -136,18 +131,12 @@ static void _init(void* p_context) {
 
     p_bg_image->img_load(p_bg_image);
 
-    //bl_load_entity(get_play_button_entity());
-    //bl_load_entity(get_options_button_entity());
-    //bl_load_entity(get_question_button_entity());
-    //bl_load_entity(get_select_cursor_entity());
     bl_load_entity(bl_gui_get_entity_info());
 
     _move_cursor();
 }
 
 static void _move_cursor(void) {
-    GenericButtonInfo info;
-
     bl_bool flipped = bl_false;
 
     switch(_menu_selection) {
@@ -193,13 +182,13 @@ static void _update(void* p_context) {
     } else if(bl_key_hit(KEY_A)) {
         switch(_menu_selection) {
             case MENUS_SELECTION_PLAY:
-                BL_ENTITY_CALL(get_play_button_entity(), PLAY_BUTTON_FPTR_SELECT, BL_NULL);
+                bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&p_gs->pres);
                 break;
             case MENUS_SELECTION_OPTS:
-                BL_ENTITY_CALL(get_options_button_entity(), OPTIONS_BUTTON_FPTR_SELECT, BL_NULL);
+                bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&p_gs->options);
                 break;
             case MENUS_SELECTION_QUESTION:
-                BL_ENTITY_CALL(get_question_button_entity(), QUESTION_BUTTON_FPTR_SELECT, BL_NULL);
+                bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&p_gs->about);
                 break;
             default:
                 break;
