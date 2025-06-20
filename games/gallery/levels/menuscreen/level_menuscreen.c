@@ -2,7 +2,9 @@
 
 #include "bl_common.h"
 #include "bl_entity.h"
+#include "bl_gba_image.h"
 #include "bl_math.h"
+#include "bl_sprite.h"
 #include "button_generic.h"
 
 #include "gallery.h"
@@ -12,6 +14,8 @@
 #include "select_cursor.h"
 
 #include "bl_input.h"
+#include "bl_gui.h"
+#include "bl_widget.h"
 
 #include "tonc_memdef.h"
 
@@ -31,12 +35,75 @@ static bl_AudioPlayer* _p_audio = BL_NULL;
 static bl_bool _flipped_prev = bl_false;
 static const bl_u32 _cursor_offset = 31;
 
+static bl_GuiWidget* _p_play_button;
+static bl_GuiWidget* _p_options_button;
+static bl_GuiWidget* _p_question_button;
+static bl_GuiWidget* _p_cursor;
+
 static void _move_cursor(void);
 static void _init(void* p_context);
 static void _update(void* p_context);
 static void _menu_exit(void* p_context);
 
+#define CREATE_GUI_BUTTON_INFO(bl_u32_pos_px_x, bl_u32_pos_px_y, bl_u32_distance_px, bl_fixed_speed, bl_ImageType_image) \
+    { \
+        .pos = bl_vec2d_create(bl_u32_pos_px_x, bl_u32_pos_px_y), \
+        .has_sprite = bl_true, \
+        .image_type = bl_ImageType_image, \
+        .p_text = BL_NULL, \
+        .on_update = BL_NULL, \
+        .on_select = BL_NULL, \
+        .animation_info = { \
+            .origin = bl_vec2d_create(bl_u32_pos_px_x, bl_u32_pos_px_y), \
+            .sine_angle = 0, \
+            .distance_px = bl_u32_distance_px, \
+            .speed = bl_fixed_speed, \
+            .has_animation = bl_true, \
+        }, \
+    };
+
+static void _init_play_button() {
+    static const bl_u32 play_button_x = 10;
+    //static const bl_u32 play_button_x = 45;
+    static const bl_u32 play_button_y = 15;
+    static const bl_u32 play_button_distance_px = 5;
+    static const bl_fixed play_button_speed = BL_FIXED_SCALE_FACTOR * 2;
+
+    bl_GuiWidgetInitInfo info = CREATE_GUI_BUTTON_INFO(play_button_x, play_button_y, play_button_distance_px, play_button_speed, BL_IMAGE_PLAY_BUTTON);
+    _p_play_button = bl_widget_get(info);
+}
+
+static void _init_options_button() {
+    static const bl_u32 options_button_x = 80;
+    static const bl_u32 options_button_y = 55;
+    static const bl_u32 options_button_distance_px = 3;
+    static const bl_fixed options_button_speed = (BL_FIXED_SCALE_FACTOR * 3) / 2;
+
+    bl_GuiWidgetInitInfo info = CREATE_GUI_BUTTON_INFO(options_button_x, options_button_y, options_button_distance_px, options_button_speed, BL_IMAGE_OPTIONS_BUTTON);
+    _p_options_button = bl_widget_get(info);
+}
+
+static void _init_question_button() {
+    static const bl_u32 question_button_x = 35;
+    static const bl_u32 question_button_y = 100;
+    static const bl_u32 question_button_distance_px = 10;
+    static const bl_fixed question_button_speed = BL_FIXED_SCALE_FACTOR * 3;
+
+    bl_GuiWidgetInitInfo info = CREATE_GUI_BUTTON_INFO(question_button_x, question_button_y, question_button_distance_px, question_button_speed, BL_IMAGE_QUESTION_BUTTON);
+    _p_question_button = bl_widget_get(info);
+}
+
+static void _init_cursor() {
+    bl_GuiWidgetInitInfo info = CREATE_GUI_BUTTON_INFO(0, 0, 0, 0, BL_IMAGE_SELECT_CURSOR);
+    _p_cursor = bl_widget_get(info);
+}
+
 static void _init(void* p_context) {
+    _init_play_button();
+    _init_options_button();
+    _init_question_button();
+    _init_cursor();
+
     _menu_selection = MENUS_SELECTION_PLAY;
     _flipped_prev = bl_false;
 
@@ -69,10 +136,11 @@ static void _init(void* p_context) {
 
     p_bg_image->img_load(p_bg_image);
 
-    bl_load_entity(get_play_button_entity());
-    bl_load_entity(get_options_button_entity());
-    bl_load_entity(get_question_button_entity());
-    bl_load_entity(get_select_cursor_entity());
+    //bl_load_entity(get_play_button_entity());
+    //bl_load_entity(get_options_button_entity());
+    //bl_load_entity(get_question_button_entity());
+    //bl_load_entity(get_select_cursor_entity());
+    bl_load_entity(bl_gui_get_entity_info());
 
     _move_cursor();
 }
@@ -84,27 +152,25 @@ static void _move_cursor(void) {
 
     switch(_menu_selection) {
         case MENUS_SELECTION_PLAY:
-            BL_ENTITY_CALL(get_play_button_entity(), PLAY_BUTTON_FPTR_BUTTON_INFO, &info);
-            info.origin.x += BL_INT_TO_FIXED(_cursor_offset);
+            _p_cursor->animation_info = _p_play_button->animation_info;
+            _p_cursor->animation_info.origin.x += _cursor_offset;
             break;
         case MENUS_SELECTION_OPTS:
-            BL_ENTITY_CALL(get_options_button_entity(), OPTIONS_BUTTON_FPTR_BUTTON_INFO, &info);
-            info.origin.x -= BL_INT_TO_FIXED(_cursor_offset);
+            _p_cursor->animation_info = _p_options_button->animation_info;
+            _p_cursor->animation_info.origin.x -= _cursor_offset;
             flipped = true;
             break;
         case MENUS_SELECTION_QUESTION:
-            BL_ENTITY_CALL(get_question_button_entity(), QUESTION_BUTTON_FPTR_BUTTON_INFO, &info);
-            info.origin.x -= BL_INT_TO_FIXED(_cursor_offset);
+            _p_cursor->animation_info = _p_question_button->animation_info;
+            _p_cursor->animation_info.origin.x -= _cursor_offset;
             flipped = true;
             break;
         default:
             break;
     }
 
-    BL_ENTITY_CALL(get_select_cursor_entity(), SELECT_CURSOR_FPTR_COPY_INFO, &info);
-
     if(flipped != _flipped_prev) {
-        BL_ENTITY_CALL(get_select_cursor_entity(), SELECT_CURSOR_FPTR_FLIP_SPRITE, &flipped);
+        bl_sprite_flip(_p_cursor->sprite_info.p_sprite);
     }
 
     _flipped_prev = flipped;
@@ -150,7 +216,7 @@ const bl_LevelCallbacksInfo get_level_menuscreen_callbacks_info(void) {
     static const bl_LevelCallbacksInfo _callbacks = {
         .on_enter_cb = _init,
         .on_update_cb = _update,
-        .on_exit_cb = _menu_exit, // TODO: this also makes the screen blank from the image unload, need to add defferred "safe" or whatever loading and unloading
+        .on_exit_cb = _menu_exit, // TODO: this also makes the screen blank from the image unload, need to add defferred "" or whatever loading and unloading
     };
 
     return _callbacks;

@@ -15,6 +15,14 @@ typedef enum {
     BL_GUI_WIDGET_TYPE_MAX,
 } bl_GuiWidgetType;
 
+BL_STRUCT bl_GuiWidgetAnimationInfo {
+    bl_Vec2D origin;
+    bl_fixed sine_angle;
+    bl_u32 distance_px;
+    bl_u32 speed;
+    bl_bool has_animation;
+} bl_GuiWidgetAnimationInfo;
+
 BL_STRUCT bl_GuiWidget {
     /** Widget Position on Screen */
     bl_Vec2D pos;
@@ -31,15 +39,21 @@ BL_STRUCT bl_GuiWidget {
 
     bl_FunctionPointer update;
     bl_FunctionPointer select;
+
+    bl_GuiWidgetAnimationInfo animation_info;
 } bl_GuiWidget;
 
-bl_GuiWidget* bl_widget_get(
-    bl_Vec2D pos,
-    bl_bool has_sprite,
-    bl_ImageType image_type,
-    bl_char* p_text,
-    bl_FunctionPointer on_update,
-    bl_FunctionPointer on_select);
+BL_STRUCT bl_GuiWidgetInitInfo {
+    bl_Vec2D pos;
+    bl_bool has_sprite;
+    bl_ImageType image_type;
+    bl_char* p_text;
+    bl_FunctionPointer on_update;
+    bl_FunctionPointer on_select;
+    bl_GuiWidgetAnimationInfo animation_info;
+} bl_GuiWidgetInitInfo;
+
+bl_GuiWidget* bl_widget_get(bl_GuiWidgetInitInfo info);
 
 void bl_widgets_init(void);
 void bl_widgets_update(void);

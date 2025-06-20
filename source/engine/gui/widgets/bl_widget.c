@@ -1,5 +1,6 @@
 #include "bl_widget.h"
 #include "bl_sprite.h"
+#include "bl_sin_cos_lookup.h"
 
 typedef struct {
     bl_GuiWidget widget;
@@ -12,23 +13,18 @@ static void bl_init_widget(bl_GuiWidget* p_widget);
 static void bl_update_widget(bl_GuiWidget* p_widget);
 static void bl_destroy_widget(bl_GuiWidget* p_widget);
 
-bl_GuiWidget* bl_widget_get(
-    bl_Vec2D pos,
-    bl_bool has_sprite,
-    bl_ImageType image_type,
-    bl_char* p_text,
-    bl_FunctionPointer on_update,
-    bl_FunctionPointer on_select) {
+bl_GuiWidget* bl_widget_get(bl_GuiWidgetInitInfo info) {
     for(bl_u32 i = 0; i < BL_MAX_GUI_WIDGETS; i++) {
         if(!_widgets[i].in_use) {
             bl_GuiWidget* p_widget = &_widgets[i].widget;
-            p_widget->pos = pos;
-            p_widget->sprite_info.has_sprite = has_sprite;
-            p_widget->sprite_info.image_type = image_type;
+            p_widget->pos = info.pos;
+            p_widget->sprite_info.has_sprite = info.has_sprite;
+            p_widget->sprite_info.image_type = info.image_type;
             p_widget->sprite_info.p_sprite = BL_NULL;
-            p_widget->p_text = p_text;
-            p_widget->update = on_update;
-            p_widget->select = on_select;
+            p_widget->p_text = info.p_text;
+            p_widget->update = info.on_update;
+            p_widget->select = info.on_select;
+            p_widget->animation_info = info.animation_info;
             _widgets[i].in_use = bl_true;
             return p_widget;
         }
@@ -48,9 +44,26 @@ static void bl_init_widget(bl_GuiWidget* p_widget) {
     }
 }
 
+static inline bl_fixed _calculate_y_offset(bl_GuiWidgetAnimationInfo* p_animation_info) {
+    return
+        bl_sin_lut(BL_FIXED_TO_INT(p_animation_info->speed * p_animation_info->sine_angle++))
+            * p_animation_info->distance_px;
+}
+
 static void bl_update_widget(bl_GuiWidget* p_widget) {
+    if(p_widget->animation_info.has_animation)  {
+        //p_widget->animation_info
+        bl_fixed offset_y = _calculate_y_offset(&p_widget->animation_info);
+        p_widget->pos.x = BL_INT_TO_FIXED(p_widget->animation_info.origin.x);
+        p_widget->pos.y = BL_INT_TO_FIXED(p_widget->animation_info.origin.y) + offset_y;
+    }
+
     if(p_widget->sprite_info.has_sprite) {
-        p_widget->sprite_info.p_sprite->set_position(p_widget->sprite_info.p_sprite, p_widget->pos);
+        p_widget->sprite_info.p_sprite->set_position(p_widget->sprite_info.p_sprite, bl_vec2d_fixed_to_int(p_widget->pos));
+    }
+
+
+    if(p_widget->update) {
         p_widget->update(BL_NULL);
     }
 }

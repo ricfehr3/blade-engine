@@ -16,10 +16,12 @@
 #include "presenting_cbs.h"
 
 #include "bl_input.h"
-#include "bl_button.h"
 
 #include "bl_widget.h"
 #include "bl_gui.h"
+
+#define INSTRUCTIONS_IMAGE_X           2
+#define INSTRUCTIONS_IMAGE_Y         126
 
 static bl_AudioPlayer* _p_audio = BL_NULL;
 static bl_GuiWidget* _p_instructions;
@@ -27,11 +29,15 @@ static bl_GuiWidget* _p_instructions;
 static bl_bool _hidden = bl_false;
 
 static void _init_gui(void) {
-    _p_instructions = bl_button_get(
-        bl_vec2d_create(2, 126),
-        BL_IMAGE_PRESENTATION_INSTRUCTIONS,
-        BL_NULL,
-        BL_NULL);
+    bl_GuiWidgetInitInfo instructions_info = {
+        .pos = bl_vec2d_create(INSTRUCTIONS_IMAGE_X, INSTRUCTIONS_IMAGE_Y),
+        .has_sprite = bl_true,
+        .image_type = BL_IMAGE_PRESENTATION_INSTRUCTIONS,
+        .p_text = BL_NULL,
+        .on_update = BL_NULL,
+        .on_select = BL_NULL,
+    };
+    _p_instructions = bl_widget_get(instructions_info);
 }
 
 static void _init(void* p_context) {

@@ -32,8 +32,6 @@ GenericButtonInfo button_generic_init(bl_Entity* p_entity,
 
     info.p_sprite->render(info.p_sprite);
 
-    info.
-
     return info;
 }
 

@@ -12,7 +12,6 @@
 #include "bl_input.h"
 #include "bl_game_state.h"
 #include "bl_widget.h"
-#include "bl_button.h"
 #include "bl_gui.h"
 
 #include "sound_tropical.h"
@@ -34,6 +33,8 @@ static bl_GuiWidget* _p_cursor;
 static bl_GuiWidget* _p_cursor_option;
 
 static bl_bool _flipped_prev = bl_false;
+
+static void move_cursor(void);
 
 typedef enum {
     GUI_SEL_SOUND,
@@ -72,53 +73,63 @@ static void _init_gui(void) {
      *
      */
 
-    _p_theme = bl_button_get(
-        bl_vec2d_create(THEME_IMAGE_X, THEME_IMAGE_Y),
-        BL_IMAGE_THEME_A_ICON,
-        BL_NULL,
-        BL_NULL);
+    bl_GuiWidgetInitInfo cursor_info = {
+        .pos = bl_vec2d_create(0, 0),
+        .has_sprite = bl_true,
+        .image_type = BL_IMAGE_SELECT_CURSOR,
+        .p_text = BL_NULL,
+        .on_update = BL_NULL,
+        .on_select = BL_NULL,
+    };
 
-    _p_sound_on = bl_button_get(
-        bl_vec2d_create(SOUND_IMAGE_X, SOUND_IMAGE_Y),
-        BL_IMAGE_SOUND_ON,
-        BL_NULL,
-        BL_NULL);
+    bl_GuiWidgetInitInfo theme_info = {
+        .pos = bl_vec2d_create(THEME_IMAGE_X, THEME_IMAGE_Y),
+        .has_sprite = bl_true,
+        .image_type = BL_IMAGE_THEME_A_ICON,
+        .p_text = BL_NULL,
+        .on_update = BL_NULL,
+        .on_select = BL_NULL,
+    };
 
-    _p_sound_off = bl_button_get(
-        bl_vec2d_create(SOUND_IMAGE_X, SOUND_IMAGE_Y),
-        BL_IMAGE_SOUND_OFF,
-        BL_NULL,
-        BL_NULL);
+    bl_GuiWidgetInitInfo sound_on_info = {
+        .pos = bl_vec2d_create(SOUND_IMAGE_X, SOUND_IMAGE_Y),
+        .has_sprite = bl_true,
+        .image_type = BL_IMAGE_SOUND_ON,
+        .p_text = BL_NULL,
+        .on_update = BL_NULL,
+        .on_select = BL_NULL,
+    };
 
-    //_p_cursor_3 = bl_button_get(
-        //bl_vec2d_create(SOUND_IMAGE_X + _scale, SOUND_IMAGE_Y),
-        //BL_IMAGE_SELECT_CURSOR_3,
-        //BL_NULL,
-        //BL_NULL);
+    bl_GuiWidgetInitInfo sound_off_info = {
+        .pos = bl_vec2d_create(SOUND_IMAGE_X, SOUND_IMAGE_Y),
+        .has_sprite = bl_true,
+        .image_type = BL_IMAGE_SOUND_OFF,
+        .p_text = BL_NULL,
+        .on_update = BL_NULL,
+        .on_select = BL_NULL,
+    };
 
-    //_p_cursor_2 = bl_button_get(
-        //bl_vec2d_create(SOUND_IMAGE_X + _scale, SOUND_IMAGE_Y),
-        //BL_IMAGE_SELECT_CURSOR_2,
-        //BL_NULL,
-        //BL_NULL);
+    bl_GuiWidgetInitInfo cursor_option_info = {
+        .pos = bl_vec2d_create(CURSOR_OPTION_IMAGE_X, CURSOR_OPTION_IMAGE_Y),
+        .has_sprite = bl_true,
+        .image_type = BL_IMAGE_CURSOR_OPTION_ICON,
+        .p_text = BL_NULL,
+        .on_update = BL_NULL,
+        .on_select = BL_NULL,
+    };
 
-    _p_cursor = bl_button_get(
-        bl_vec2d_create(SOUND_IMAGE_X + _scale, SOUND_IMAGE_Y),
-        BL_IMAGE_SELECT_CURSOR,
-        BL_NULL,
-        BL_NULL);
-
-    _p_cursor_option = bl_button_get(
-        bl_vec2d_create(CURSOR_OPTION_IMAGE_X, CURSOR_OPTION_IMAGE_Y),
-        BL_IMAGE_CURSOR_OPTION_ICON,
-        BL_NULL,
-        BL_NULL);
+    _p_cursor = bl_widget_get(cursor_info);
+    _p_theme = bl_widget_get(theme_info);
+    _p_sound_on = bl_widget_get(sound_on_info);
+    _p_sound_off = bl_widget_get(sound_off_info);
+    _p_cursor_option = bl_widget_get(cursor_option_info);
 }
 
 static void _init(void* p_context) {
     _flipped_prev = bl_false;
     _p_bg_image = bl_image_create(BL_IMAGE_OPTIONS_SCREEN);
     _p_bg_image->img_load(_p_bg_image);
+
     _init_gui();
 
     bl_load_entity(bl_gui_get_entity_info());
@@ -138,6 +149,7 @@ static void _init(void* p_context) {
 
     update_cursor_on_change(p_gs);
     update_theme_on_change(p_gs);
+    move_cursor();
 }
 
 static void move_cursor(void) {

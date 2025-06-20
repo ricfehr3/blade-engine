@@ -83,6 +83,8 @@ void bl_gba_init_images(void) {
 // If it's a background, then do all this BG management shit you oare doing.
 // Otherwise if it's a sprite, start the iterator at 4 and keep it moving.
 //
+// To tell the difference just compare the enum values above
+//
 // associate these with the function pointers in bl_Image
 bl_Image* bl_gba_image_create(bl_ImageType type) {
     for (int j = 0; j < MAX_IMAGES; j++) {
