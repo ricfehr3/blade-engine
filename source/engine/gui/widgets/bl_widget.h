@@ -23,17 +23,21 @@ BL_STRUCT bl_GuiWidgetAnimationInfo {
     bl_bool has_animation;
 } bl_GuiWidgetAnimationInfo;
 
+BL_STRUCT bl_GuiWidgetSpriteInfo {
+    /** Optional Sprite*/
+    bl_Sprite* p_sprite;
+    /** Only valid if there is a sprite */
+    bl_ImageType image_type;
+    /** Flag cuz has sprite */
+    bl_bool has_sprite;
+} bl_GuiWidgetSpriteInfo;
+
 BL_STRUCT bl_GuiWidget {
     /** Widget Position on Screen */
     bl_Vec2D pos;
-    struct {
-        /** Optional Sprite*/
-        bl_Sprite* p_sprite;
-        /** Only valid if there is a sprite */
-        bl_ImageType image_type;
-        /** Flag cuz has sprite */
-        bl_bool has_sprite;
-    } sprite_info;
+
+    bl_GuiWidgetSpriteInfo sprite_info;
+
     /** Optional Text*/
     bl_char* p_text;
 
