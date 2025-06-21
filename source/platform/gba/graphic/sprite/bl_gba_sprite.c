@@ -23,19 +23,20 @@ static bl_GbaSpritePoolEntry _gba_sprite_pool[MAX_SPRITES];
 
 OBJ_ATTR _obj_buffer[128] = {0};
 
-static u32 _index_tracker = 0;
+//static u32 _index_tracker = 0;
+static bl_u32 _indices = 0;
+
 static u32 _obj_offset = 0;
 
 void bl_gba_sprite_init(void) {
     _obj_offset = 0;
-    _index_tracker = 0;
+    //_index_tracker = 0;
+    _indices = 0;
     oam_init(_obj_buffer, 128);
     for (int i = 0; i < MAX_SPRITES; i++) {
-        if (_gba_sprite_pool[i].in_use) {
-            bl_gba_sprite_destroy(&_gba_sprite_pool[i].sprite);
-            _gba_sprite_pool[i].in_use = bl_false;
-            _gba_sprite_pool[i].p_attribute = BL_NULL;
-        }
+        bl_gba_sprite_destroy(&_gba_sprite_pool[i].sprite);
+        _gba_sprite_pool[i].in_use = bl_false;
+        _gba_sprite_pool[i].p_attribute = BL_NULL;
     }
 }
 
@@ -52,7 +53,6 @@ bl_Sprite* bl_gba_sprite_create(bl_Vec2D pos, bl_ImageType image_type) {
             p_gba_sprite->sprite.h_flip = bl_false;
             p_gba_sprite->sprite.hidden = bl_false;
 
-
             p_gba_sprite->in_use = bl_true;
             p_gba_sprite->sprite.set_position(&p_gba_sprite->sprite, pos);
 
@@ -67,10 +67,12 @@ void bl_gba_sprite_destroy(bl_Sprite* p_sprite) {
         if (_gba_sprite_pool[i].in_use && &_gba_sprite_pool[i].sprite == p_sprite) {
             bl_Sprite* p_sprite = &_gba_sprite_pool[i].sprite;
             bl_GbaImageData* p_data = p_sprite->p_image->p_platform_data;
+            _indices = bl_unset_bit(_indices, p_data->graphic_attr.palette_bank_index);
             p_data->graphic_attr.registered = bl_false;
             memset32(&tile_mem[4][p_data->graphic_attr.tile_index], 0, p_data->tiles_len / sizeof(u32));
-            _gba_sprite_pool[i].in_use = false;
+            _gba_sprite_pool[i].in_use = bl_false;
             _gba_sprite_pool[i].p_attribute = BL_NULL;
+            p_sprite->p_image->img_unload(p_sprite->p_image);
             break;
         }
     }
@@ -98,6 +100,7 @@ static void _load_sprite(bl_Sprite* p_sprite) {
 
     if(!p_entry->p_attribute) {
         p_entry->p_attribute = &_obj_buffer[_obj_offset];
+        //p_entry->p_attribute = &_obj_buffer[p_data->graphic_attr.palette_bank_index];
         _obj_offset++;
     }
 
@@ -117,9 +120,23 @@ static void _load_sprite(bl_Sprite* p_sprite) {
     //_gba_sprite_set_position(p_sprite, p_sprite->pos);
 }
 
+static bl_s32 _get_open_index() {
+    for(bl_u32 i = 0; i < MAX_SPRITES; i++) {
+        bl_bool set = bl_get_bit(_indices, i);
+        if(!set) {
+            _indices = bl_set_bit(_indices, i);
+            return i;
+        }
+    }
+
+    return -1;
+}
+
 static void _register_object_graphic_attribute(bl_ObjectGraphicAttribute* p_attr) {
-    p_attr->palette_bank_index = _index_tracker++;
-    p_attr->tile_index = _index_tracker * 64;
+    //p_attr->palette_bank_index = _index_tracker++;
+    p_attr->palette_bank_index = _get_open_index();
+    //p_attr->tile_index = _index_tracker * 64;
+    p_attr->tile_index = p_attr->palette_bank_index * 16;
     p_attr->registered = true;
 }
 

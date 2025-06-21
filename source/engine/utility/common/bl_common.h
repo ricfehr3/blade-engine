@@ -210,4 +210,17 @@ BL_MAKE_TYPED_FAT_POINTER(bl_u32);
 #define BL_ARRAY_ITR(array) array.info.itr
 #define BL_ARRAY_RESET_ITR(array) array.info.itr=0
 
+static inline bl_u32 bl_set_bit(bl_u32 value, bl_u8 bit) {
+    return value | (1U << bit);
+}
+
+static inline bl_u32 bl_unset_bit(bl_u32 value, bl_u8 bit) {
+    return value & ~(1U << bit);
+}
+
+static inline bl_bool bl_get_bit(bl_u32 value, bl_u8 bit) {
+    return (value >> bit) & 1U;
+}
+
+
 #endif // _BL_COMMON_H_

@@ -6,7 +6,7 @@
 #include "tonc.h"
 
 // THIS IS LIKE SPRITES AND OTHER IMAGES BRO
-#define MAX_IMAGES 64
+#define MAX_IMAGES 12
 
 typedef struct {
     u32 tile_index;
@@ -60,8 +60,14 @@ typedef enum {
     BL_GBA_IMAGE_BG_3,
 } bl_GbaImageBG;
 
+typedef enum {
+    BL_GBA_IMAGE_TYPE_BG,
+    BL_GBA_IMAGE_TYPE_OBJ,
+    BL_GBA_IMAGE_TYPE_MAX,
+} bl_GbaImageType;
+
 BL_STRUCT bl_GbaImageData {
-    const bl_ImageType type;
+    const bl_GbaImageType type;
 
     u32 tiles_len;
     const unsigned int* tiles;

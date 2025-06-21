@@ -41,14 +41,14 @@ typedef enum {
 
 static _guiSelections _gui_selection = GUI_SEL_SOUND;
 
-#define CURSOR_OPTION_IMAGE_X  BL_INT_TO_FIXED(10)
-#define CURSOR_OPTION_IMAGE_Y  BL_INT_TO_FIXED(80)
+#define CURSOR_OPTION_IMAGE_X          BL_INT_TO_FIXED(10)
+#define CURSOR_OPTION_IMAGE_Y          BL_INT_TO_FIXED(80)
 
-#define SOUND_IMAGE_X          BL_INT_TO_FIXED(100)
-#define SOUND_IMAGE_Y          BL_INT_TO_FIXED(40)
+#define SOUND_IMAGE_X                  BL_INT_TO_FIXED(100)
+#define SOUND_IMAGE_Y                  BL_INT_TO_FIXED(40)
 
-#define THEME_IMAGE_X          BL_INT_TO_FIXED(200)
-#define THEME_IMAGE_Y          BL_INT_TO_FIXED(80)
+#define THEME_IMAGE_X                  BL_INT_TO_FIXED(200)
+#define THEME_IMAGE_Y                  BL_INT_TO_FIXED(80)
 
 static void update_cursor_on_change(galleryGamestate* p_gs);
 static void update_theme_on_change(galleryGamestate* p_gs);
@@ -67,30 +67,73 @@ static void _init_gui(void) {
      * It would be fixed if it wasn't for images jumping around when you load them for the
      * cursors. That's for later though, at this point
      *
+     * You've mitigated a lot of this but you now need ensure the correct image type is loaded first.
+     * since when you set it here, you later try to unload and reload shit and it messes with stuff.
+     * You should be able to change it before it's initializied properly or whatever. brain tired: fix it
+     * ps. you have to do the same in level_menuscreen.c:_init_cursor()
      */
+
+    bl_ImageType cursor_image = BL_IMAGE_SELECT_CURSOR;
+
+    switch(p_gs->cursor) {
+        case GALLERY_CURSOR_FINGER:
+            cursor_image = BL_IMAGE_SELECT_CURSOR;
+            break;
+        case GALLERY_CURSOR_FROG:
+            cursor_image = BL_IMAGE_SELECT_CURSOR_2;
+            break;
+        case GALLERY_CURSOR_FOOT:
+            cursor_image = BL_IMAGE_SELECT_CURSOR_3;
+            break;
+        default:
+            break;
+    }
 
     bl_GuiWidgetInitInfo cursor_info = {
         .pos = bl_vec2d_create(0, 0),
         .has_sprite = bl_true,
-        .image_type = BL_IMAGE_SELECT_CURSOR,
+        .image_type = cursor_image,
         .p_text = BL_NULL,
         .on_update = BL_NULL,
         .on_select = BL_NULL,
     };
+
+    bl_ImageType theme_image = BL_IMAGE_THEME_A_ICON;
+
+    switch(p_gs->theme) {
+        case GALLERY_THEME_A:
+            theme_image = BL_IMAGE_THEME_A_ICON;
+            break;
+        case GALLERY_THEME_B:
+            theme_image = BL_IMAGE_THEME_B_ICON;
+            break;
+        case GALLERY_THEME_C:
+            theme_image = BL_IMAGE_THEME_C_ICON;
+            break;
+        default:
+            break;
+    }
 
     bl_GuiWidgetInitInfo theme_info = {
         .pos = bl_vec2d_create(THEME_IMAGE_X, THEME_IMAGE_Y),
         .has_sprite = bl_true,
-        .image_type = BL_IMAGE_THEME_A_ICON,
+        //.image_type = BL_IMAGE_THEME_A_ICON,
+        .image_type = theme_image,
         .p_text = BL_NULL,
         .on_update = BL_NULL,
         .on_select = BL_NULL,
     };
 
+    bl_ImageType sound_image = BL_IMAGE_SOUND_OFF;
+
+    if(p_gs->sound) {
+        sound_image = BL_IMAGE_SOUND_ON;
+    }
+
     bl_GuiWidgetInitInfo sound_info = {
         .pos = bl_vec2d_create(SOUND_IMAGE_X, SOUND_IMAGE_Y),
         .has_sprite = bl_true,
-        .image_type = BL_IMAGE_SOUND_ON,
+        .image_type = sound_image,
         .p_text = BL_NULL,
         .on_update = BL_NULL,
         .on_select = BL_NULL,
@@ -198,7 +241,7 @@ static void update_theme_on_change(galleryGamestate* p_gs) {
     // Unhide it at tick update
     _p_theme->sprite_info.p_sprite->hidden = bl_true;
 
-    _p_theme->sprite_info.p_sprite->p_image->img_unload(_p_theme->sprite_info.p_sprite->p_image);
+    bl_image_destroy(_p_theme->sprite_info.p_sprite->p_image);
 
     switch(p_gs->theme) {
         case GALLERY_THEME_A:
@@ -244,7 +287,7 @@ static void _update(void* p_context) {
                 p_gs->sound = !p_gs->sound;
 
                 _p_sound->sprite_info.p_sprite->hidden = bl_true;
-                _p_sound->sprite_info.p_sprite->p_image->img_unload(_p_sound->sprite_info.p_sprite->p_image);
+                bl_image_destroy(_p_sound->sprite_info.p_sprite->p_image);
 
                 if(p_gs->sound) {
                     _p_sound->sprite_info.p_sprite->p_image = bl_image_create(BL_IMAGE_SOUND_ON);

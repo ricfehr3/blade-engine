@@ -70,11 +70,12 @@ static void bl_update_widget(bl_GuiWidget* p_widget) {
 
 static void bl_destroy_widget(bl_GuiWidget* p_widget) {
     p_widget->sprite_info.p_sprite = BL_NULL;
+    p_widget->sprite_info.has_sprite = bl_false;
+    p_widget->sprite_info.image_type = 0;
+
     p_widget->update = BL_NULL;
     p_widget->select = BL_NULL;
     p_widget->p_text = BL_NULL;
-    p_widget->sprite_info.has_sprite = bl_false;
-    p_widget->sprite_info.image_type = 0;
 
     bl_sprite_destroy(p_widget->sprite_info.p_sprite);
 }

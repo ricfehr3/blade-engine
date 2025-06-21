@@ -89,16 +89,29 @@ static void _init_question_button() {
 }
 
 static void _init_cursor() {
-    bl_GuiWidgetInitInfo info = CREATE_GUI_BUTTON_INFO(0, 0, 0, 0, BL_IMAGE_SELECT_CURSOR);
+    galleryGamestate* p_gs = getGameState();
+
+    bl_ImageType cursor_image = BL_IMAGE_SELECT_CURSOR;
+
+    switch(p_gs->cursor) {
+        case GALLERY_CURSOR_FINGER:
+            cursor_image = BL_IMAGE_SELECT_CURSOR;
+            break;
+        case GALLERY_CURSOR_FROG:
+            cursor_image = BL_IMAGE_SELECT_CURSOR_2;
+            break;
+        case GALLERY_CURSOR_FOOT:
+            cursor_image = BL_IMAGE_SELECT_CURSOR_3;
+            break;
+        default:
+            break;
+    }
+
+    bl_GuiWidgetInitInfo info = CREATE_GUI_BUTTON_INFO(0, 0, 0, 0, cursor_image);
     _p_cursor = bl_widget_get(info);
 }
 
 static void _init(void* p_context) {
-    _init_play_button();
-    _init_options_button();
-    _init_question_button();
-    _init_cursor();
-
     _menu_selection = MENUS_SELECTION_PLAY;
     _flipped_prev = bl_false;
 
@@ -130,6 +143,12 @@ static void _init(void* p_context) {
     }
 
     p_bg_image->img_load(p_bg_image);
+
+    _init_play_button();
+    _init_options_button();
+    _init_question_button();
+    _init_cursor();
+
 
     bl_load_entity(bl_gui_get_entity_info());
 
