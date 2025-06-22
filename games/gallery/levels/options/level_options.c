@@ -92,7 +92,8 @@ static void _init_gui(void) {
     bl_GuiWidgetInitInfo cursor_info = {
         .pos = bl_vec2d_create(0, 0),
         .has_sprite = bl_true,
-        .image_type = cursor_image,
+        //.image_type = cursor_image,
+        .image_type = BL_IMAGE_SELECT_CURSOR,
         .p_text = BL_NULL,
         .on_update = BL_NULL,
         .on_select = BL_NULL,
@@ -117,8 +118,8 @@ static void _init_gui(void) {
     bl_GuiWidgetInitInfo theme_info = {
         .pos = bl_vec2d_create(THEME_IMAGE_X, THEME_IMAGE_Y),
         .has_sprite = bl_true,
-        //.image_type = BL_IMAGE_THEME_A_ICON,
-        .image_type = theme_image,
+        .image_type = BL_IMAGE_THEME_A_ICON,
+        //.image_type = theme_image,
         .p_text = BL_NULL,
         .on_update = BL_NULL,
         .on_select = BL_NULL,
@@ -133,7 +134,8 @@ static void _init_gui(void) {
     bl_GuiWidgetInitInfo sound_info = {
         .pos = bl_vec2d_create(SOUND_IMAGE_X, SOUND_IMAGE_Y),
         .has_sprite = bl_true,
-        .image_type = sound_image,
+        //.image_type = sound_image,
+        .image_type = BL_IMAGE_SOUND_OFF,
         .p_text = BL_NULL,
         .on_update = BL_NULL,
         .on_select = BL_NULL,
@@ -176,8 +178,8 @@ static void _init(void* p_context) {
         _p_audio->play(_p_audio);
     }
 
-    update_cursor_on_change(p_gs);
-    update_theme_on_change(p_gs);
+    //update_cursor_on_change(p_gs);
+    //update_theme_on_change(p_gs);
     move_cursor();
 }
 
@@ -217,23 +219,26 @@ static void update_cursor_on_change(galleryGamestate* p_gs) {
     _p_cursor->sprite_info.p_sprite->hidden = bl_true;
 
     bl_Sprite* p_sprite = _p_cursor->sprite_info.p_sprite;
-    bl_image_destroy(p_sprite->p_image);
+    //bl_image_destroy(p_sprite->p_image);
 
     switch(p_gs->cursor) {
         case GALLERY_CURSOR_FINGER:
-            p_sprite->p_image = bl_image_create(BL_IMAGE_SELECT_CURSOR);
+            bl_gba_sprite_change_image(p_sprite, BL_IMAGE_SELECT_CURSOR);
+            //p_sprite->p_image = bl_image_create(BL_IMAGE_SELECT_CURSOR);
             break;
         case GALLERY_CURSOR_FROG:
-            p_sprite->p_image = bl_image_create(BL_IMAGE_SELECT_CURSOR_2);
+            bl_gba_sprite_change_image(p_sprite, BL_IMAGE_SELECT_CURSOR_2);
+            //p_sprite->p_image = bl_image_create(BL_IMAGE_SELECT_CURSOR_2);
             break;
         case GALLERY_CURSOR_FOOT:
-            p_sprite->p_image = bl_image_create(BL_IMAGE_SELECT_CURSOR_3);
+            bl_gba_sprite_change_image(p_sprite, BL_IMAGE_SELECT_CURSOR_3);
+            //p_sprite->p_image = bl_image_create(BL_IMAGE_SELECT_CURSOR_3);
             break;
         default:
             break;
     }
 
-    p_sprite->render(p_sprite);
+    //p_sprite->render(p_sprite);
 }
 
 static void update_theme_on_change(galleryGamestate* p_gs) {
@@ -241,23 +246,27 @@ static void update_theme_on_change(galleryGamestate* p_gs) {
     // Unhide it at tick update
     _p_theme->sprite_info.p_sprite->hidden = bl_true;
 
-    bl_image_destroy(_p_theme->sprite_info.p_sprite->p_image);
+    //bl_image_destroy(_p_theme->sprite_info.p_sprite->p_image);
+    bl_Sprite* p_sprite = _p_theme->sprite_info.p_sprite;
 
     switch(p_gs->theme) {
         case GALLERY_THEME_A:
-            _p_theme->sprite_info.p_sprite->p_image = bl_image_create(BL_IMAGE_THEME_A_ICON);
+            bl_gba_sprite_change_image(p_sprite, BL_IMAGE_THEME_A_ICON);
+            //_p_theme->sprite_info.p_sprite->p_image = bl_image_create(BL_IMAGE_THEME_A_ICON);
             break;
         case GALLERY_THEME_B:
-            _p_theme->sprite_info.p_sprite->p_image = bl_image_create(BL_IMAGE_THEME_B_ICON);
+            bl_gba_sprite_change_image(p_sprite, BL_IMAGE_THEME_B_ICON);
+            //_p_theme->sprite_info.p_sprite->p_image = bl_image_create(BL_IMAGE_THEME_B_ICON);
             break;
         case GALLERY_THEME_C:
-            _p_theme->sprite_info.p_sprite->p_image = bl_image_create(BL_IMAGE_THEME_C_ICON);
+            bl_gba_sprite_change_image(p_sprite, BL_IMAGE_THEME_C_ICON);
+            //_p_theme->sprite_info.p_sprite->p_image = bl_image_create(BL_IMAGE_THEME_C_ICON);
             break;
         default:
             break;
     }
 
-    _p_theme->sprite_info.p_sprite->render(_p_theme->sprite_info.p_sprite);
+    //_p_theme->sprite_info.p_sprite->render(_p_theme->sprite_info.p_sprite);
 }
 
 static void _update(void* p_context) {

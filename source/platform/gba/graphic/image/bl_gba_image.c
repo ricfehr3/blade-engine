@@ -16,7 +16,7 @@ static bl_GbaImageData _gba_images[BL_IMAGE_TYPES_MAX] = {
                 .graphic_attr = {                         \
                     .tile_index = 0,                      \
                     .palette_bank_index = 0,              \
-                    .registered = 0,                      \
+                    .registered = bl_false,               \
                 },                                        \
                 .tiles_len = name##TilesLen,              \
                 .tiles = name##Tiles,                     \
@@ -39,7 +39,7 @@ static bl_GbaImageData _gba_images[BL_IMAGE_TYPES_MAX] = {
                 .graphic_attr = {                         \
                     .tile_index = 0,                      \
                     .palette_bank_index = 0,              \
-                    .registered = 0,                      \
+                    .registered = bl_false,               \
                 },                                        \
                 .tiles_len = name##TilesLen,              \
                 .tiles = name##Tiles,                     \
@@ -119,7 +119,12 @@ bl_Image* bl_gba_image_create(bl_ImageType type) {
 
 void bl_gba_image_destroy(bl_Image* p_image) {
     for (int i = 0; i < MAX_IMAGES; i++) {
-        if ((p_image == &_gba_image_pool[i].image) && _gba_image_pool[i].in_use) {
+        //if ((p_image == &_gba_image_pool[i].image) && _gba_image_pool[i].in_use) {
+        if (p_image == &_gba_image_pool[i].image) {
+            _gba_images[i].graphic_attr.tile_index = 0;
+            _gba_images[i].graphic_attr.palette_bank_index = 0;
+            _gba_images[i].graphic_attr.registered = bl_false;
+
             _gba_image_pool[i].in_use = bl_false;
             bl_GbaImageData* p_data = _gba_image_pool[i].image.p_platform_data;
             if(p_data->type == BL_GBA_IMAGE_TYPE_BG) {
@@ -147,6 +152,7 @@ void bl_gba_image_destroy(bl_Image* p_image) {
                 break;
             }
             //break;
+            _gba_image_pool[i].image.p_platform_data = BL_NULL;
             return;
         }
     }

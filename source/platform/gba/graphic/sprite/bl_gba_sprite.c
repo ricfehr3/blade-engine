@@ -2,6 +2,7 @@
 #include "bl_common.h"
 #include "bl_gba.h"
 #include "bl_gba_image.h"
+#include "bl_image.h"
 #include "bl_sprite.h"
 #include "tonc_memdef.h"
 #include "tonc_types.h"
@@ -59,20 +60,32 @@ bl_Sprite* bl_gba_sprite_create(bl_Vec2D pos, bl_ImageType image_type) {
             return &p_gba_sprite->sprite;
         }
     }
+
     return BL_NULL;
 }
 
 void bl_gba_sprite_destroy(bl_Sprite* p_sprite) {
     for (int i = 0; i < MAX_SPRITES; i++) {
+        //if (_gba_sprite_pool[i].in_use && &_gba_sprite_pool[i].sprite == p_sprite) {
         if (_gba_sprite_pool[i].in_use && &_gba_sprite_pool[i].sprite == p_sprite) {
             bl_Sprite* p_sprite = &_gba_sprite_pool[i].sprite;
             bl_GbaImageData* p_data = p_sprite->p_image->p_platform_data;
+            //bl_GbaSpritePoolEntry* p_entry = (bl_GbaSpritePoolEntry*)p_sprite->p_platform_data;
+
             _indices = bl_unset_bit(_indices, p_data->graphic_attr.palette_bank_index);
-            p_data->graphic_attr.registered = bl_false;
+
+            //obj_hide(p_entry->p_attribute);
+
             memset32(&tile_mem[4][p_data->graphic_attr.tile_index], 0, p_data->tiles_len / sizeof(u32));
+
             _gba_sprite_pool[i].in_use = bl_false;
-            _gba_sprite_pool[i].p_attribute = BL_NULL;
-            p_sprite->p_image->img_unload(p_sprite->p_image);
+            //_gba_sprite_pool[i].p_attribute = BL_NULL;
+
+            //p_sprite->p_image->img_unload(p_sprite->p_image);
+            bl_image_destroy(p_sprite->p_image);
+
+            p_sprite->p_image = BL_NULL;
+
             break;
         }
     }
@@ -89,6 +102,20 @@ void bl_gba_sprite_flip(bl_Sprite* p_sprite) {
     p_sprite->h_flip = !p_sprite->h_flip;
 }
 
+// TODO: this doesn't need to be platform specific
+void bl_gba_sprite_change_image(bl_Sprite* p_sprite, bl_ImageType image_type) {
+    bl_GbaImageData* p_data = p_sprite->p_image->p_platform_data;
+
+    _indices = bl_unset_bit(_indices, p_data->graphic_attr.palette_bank_index);
+    p_data->graphic_attr.registered = bl_false;
+
+    bl_image_destroy(p_sprite->p_image);
+
+    p_sprite->p_image = bl_gba_image_create(image_type);
+
+    p_sprite->render(p_sprite);
+}
+
 
 static void _load_sprite(bl_Sprite* p_sprite) {
     bl_GbaSpritePoolEntry* p_entry = (bl_GbaSpritePoolEntry*)p_sprite->p_platform_data;
@@ -99,8 +126,8 @@ static void _load_sprite(bl_Sprite* p_sprite) {
 	memcpy32(&tile_mem[4][p_data->graphic_attr.tile_index], p_data->tiles, p_data->tiles_len / sizeof(u32));
 
     if(!p_entry->p_attribute) {
-        p_entry->p_attribute = &_obj_buffer[_obj_offset];
         //p_entry->p_attribute = &_obj_buffer[p_data->graphic_attr.palette_bank_index];
+        p_entry->p_attribute = &_obj_buffer[_obj_offset];
         _obj_offset++;
     }
 
@@ -133,11 +160,9 @@ static bl_s32 _get_open_index() {
 }
 
 static void _register_object_graphic_attribute(bl_ObjectGraphicAttribute* p_attr) {
-    //p_attr->palette_bank_index = _index_tracker++;
     p_attr->palette_bank_index = _get_open_index();
-    //p_attr->tile_index = _index_tracker * 64;
     p_attr->tile_index = p_attr->palette_bank_index * 16;
-    p_attr->registered = true;
+    p_attr->registered = bl_true;
 }
 
 static void _gba_sprite_render(bl_Sprite* p_sprite) {

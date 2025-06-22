@@ -2,7 +2,7 @@
 #include "bl_gba_image.h"
 
 #ifdef BL_PLATFORM_GBA
-#include "bl_gba.h"
+#include "bl_gba_sprite.h"
 #else
 #error "Sorry, only GBA rn"
 #endif
@@ -28,6 +28,12 @@ void bl_sprite_destroy(bl_Sprite* p_sprite) {
 void bl_sprite_flip(bl_Sprite* p_sprite) {
 #ifdef BL_PLATFORM_GBA
     bl_gba_sprite_flip(p_sprite);
+#endif
+}
+
+void bl_sprite_change_image(bl_Sprite* p_sprite, bl_ImageType image_type) {
+#ifdef BL_PLATFORM_GBA
+    bl_gba_sprite_change_image(p_sprite, image_type);
 #endif
 }
 

@@ -79,6 +79,12 @@ void bl_sprite_destroy(bl_Sprite* p_sprite);
 void bl_sprite_flip(bl_Sprite* p_sprite);
 
 /**
+ * @brief Set sprite image
+ * @param[in] p_sprite: Valid pointer to sprite.
+ */
+void bl_sprite_change_image(bl_Sprite* p_sprite, bl_ImageType image_type);
+
+/**
  * @brief Initialize sprite subsystem
  */
 void bl_sprite_init(void);

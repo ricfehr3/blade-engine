@@ -18,9 +18,9 @@ bl_GuiWidget* bl_widget_get(bl_GuiWidgetInitInfo info) {
         if(!_widgets[i].in_use) {
             bl_GuiWidget* p_widget = &_widgets[i].widget;
             p_widget->pos = info.pos;
-            p_widget->sprite_info.has_sprite = info.has_sprite;
-            p_widget->sprite_info.image_type = info.image_type;
-            p_widget->sprite_info.p_sprite = BL_NULL;
+            if(info.has_sprite) {
+                p_widget->sprite_info.p_sprite = bl_sprite_create(p_widget->pos, info.image_type);
+            }
             p_widget->p_text = info.p_text;
             p_widget->update = info.on_update;
             p_widget->select = info.on_select;
@@ -34,12 +34,17 @@ bl_GuiWidget* bl_widget_get(bl_GuiWidgetInitInfo info) {
 }
 
 static void bl_init_widget(bl_GuiWidget* p_widget) {
+    /*
     if(p_widget->sprite_info.has_sprite) {
         p_widget->sprite_info.p_sprite =
             bl_sprite_create(
                 p_widget->pos,
                 p_widget->sprite_info.image_type);
 
+        p_widget->sprite_info.p_sprite->render(p_widget->sprite_info.p_sprite);
+    }
+    */
+    if(p_widget->sprite_info.p_sprite) {
         p_widget->sprite_info.p_sprite->render(p_widget->sprite_info.p_sprite);
     }
 }
@@ -58,7 +63,7 @@ static void bl_update_widget(bl_GuiWidget* p_widget) {
         p_widget->pos.y = BL_INT_TO_FIXED(p_widget->animation_info.origin.y) + offset_y;
     }
 
-    if(p_widget->sprite_info.has_sprite) {
+    if(p_widget->sprite_info.p_sprite) {
         p_widget->sprite_info.p_sprite->set_position(p_widget->sprite_info.p_sprite, bl_vec2d_fixed_to_int(p_widget->pos));
     }
 
@@ -69,15 +74,13 @@ static void bl_update_widget(bl_GuiWidget* p_widget) {
 }
 
 static void bl_destroy_widget(bl_GuiWidget* p_widget) {
-    p_widget->sprite_info.p_sprite = BL_NULL;
-    p_widget->sprite_info.has_sprite = bl_false;
-    p_widget->sprite_info.image_type = 0;
-
     p_widget->update = BL_NULL;
     p_widget->select = BL_NULL;
     p_widget->p_text = BL_NULL;
 
     bl_sprite_destroy(p_widget->sprite_info.p_sprite);
+
+    p_widget->sprite_info.p_sprite = BL_NULL;
 }
 
 void bl_widgets_init(void) {

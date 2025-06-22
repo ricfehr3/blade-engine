@@ -27,9 +27,9 @@ BL_STRUCT bl_GuiWidgetSpriteInfo {
     /** Optional Sprite*/
     bl_Sprite* p_sprite;
     /** Only valid if there is a sprite */
-    bl_ImageType image_type;
+    //bl_ImageType image_type; // TODO, don't need this. It decouples the actual image pointer in the sprite pointer from this info.
     /** Flag cuz has sprite */
-    bl_bool has_sprite;
+    //bl_bool has_sprite;
 } bl_GuiWidgetSpriteInfo;
 
 BL_STRUCT bl_GuiWidget {
