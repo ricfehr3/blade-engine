@@ -201,13 +201,16 @@ static void _update(void* p_context) {
     } else if(bl_key_hit(KEY_A)) {
         switch(_menu_selection) {
             case MENUS_SELECTION_PLAY:
-                bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&p_gs->pres);
+                //bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&p_gs->pres);
+                bl_register_level_change_event(p_gs->pres);
                 break;
             case MENUS_SELECTION_OPTS:
-                bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&p_gs->options);
+                //bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&p_gs->options);
+                bl_register_level_change_event(p_gs->options);
                 break;
             case MENUS_SELECTION_QUESTION:
-                bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&p_gs->about);
+                //bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&p_gs->about);
+                bl_register_level_change_event(p_gs->about);
                 break;
             default:
                 break;
@@ -216,8 +219,9 @@ static void _update(void* p_context) {
 }
 
 static void _menu_exit(void* p_context) {
-    bl_audio_player_destroy(_p_audio);
     p_bg_image->img_unload(p_bg_image);
+    p_bg_image = BL_NULL;
+    bl_audio_player_destroy(_p_audio);
 }
 
 const bl_LevelCallbacksInfo get_level_menuscreen_callbacks_info(void) {

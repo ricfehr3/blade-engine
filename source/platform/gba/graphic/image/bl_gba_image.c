@@ -121,12 +121,16 @@ void bl_gba_image_destroy(bl_Image* p_image) {
     for (int i = 0; i < MAX_IMAGES; i++) {
         //if ((p_image == &_gba_image_pool[i].image) && _gba_image_pool[i].in_use) {
         if (p_image == &_gba_image_pool[i].image) {
-            _gba_images[i].graphic_attr.tile_index = 0;
-            _gba_images[i].graphic_attr.palette_bank_index = 0;
-            _gba_images[i].graphic_attr.registered = bl_false;
+            bl_GbaImageData* p_data = _gba_image_pool[i].image.p_platform_data;
+
+            p_data->graphic_attr.tile_index = 0;
+            p_data->graphic_attr.palette_bank_index = 0;
+            p_data->graphic_attr.registered = bl_false;
+            //_gba_images[i].graphic_attr.tile_index = 0;
+            //_gba_images[i].graphic_attr.palette_bank_index = 0;
+            //_gba_images[i].graphic_attr.registered = bl_false;
 
             _gba_image_pool[i].in_use = bl_false;
-            bl_GbaImageData* p_data = _gba_image_pool[i].image.p_platform_data;
             if(p_data->type == BL_GBA_IMAGE_TYPE_BG) {
                 switch(p_data->bg) {
                     case BL_GBA_IMAGE_BG_0: {

@@ -10,6 +10,7 @@
 static void _load_sprite(bl_Sprite* p_sprite);
 static void _register_object_graphic_attribute(bl_ObjectGraphicAttribute* p_attr);
 
+static bl_s32 _get_open_index(void);
 static void _gba_sprite_render(bl_Sprite* p_sprite);
 static void _gba_sprite_update(bl_Sprite* p_sprite);
 static void _gba_sprite_set_position(bl_Sprite* p_sprite, bl_Vec2D position);
@@ -86,7 +87,8 @@ void bl_gba_sprite_destroy(bl_Sprite* p_sprite) {
 
             p_sprite->p_image = BL_NULL;
 
-            break;
+            //break;
+            return;
         }
     }
 }

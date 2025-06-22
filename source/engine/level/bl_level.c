@@ -10,7 +10,7 @@
 
 static bl_level _current_level;
 static bl_level _registered_levels;
-static bl_bool _initialized;
+static bl_bool _initialized = bl_false;
 
 static bl_LevelCallbacksInfo _callbacks[BL_MAX_LEVELS] = {0};
 

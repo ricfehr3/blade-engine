@@ -30,7 +30,6 @@ static bl_GuiWidget* _p_cursor_option;
 
 static bl_bool _flipped_prev = bl_false;
 
-static void move_cursor(void);
 
 typedef enum {
     GUI_SEL_SOUND,
@@ -50,91 +49,36 @@ static _guiSelections _gui_selection = GUI_SEL_SOUND;
 #define THEME_IMAGE_X                  BL_INT_TO_FIXED(200)
 #define THEME_IMAGE_Y                  BL_INT_TO_FIXED(80)
 
+static void move_cursor(void);
 static void update_cursor_on_change(galleryGamestate* p_gs);
 static void update_theme_on_change(galleryGamestate* p_gs);
+static void update_sound_on_change(galleryGamestate* p_gs);
 
 static void _init_gui(void) {
     _gui_selection = GUI_SEL_SOUND;
     galleryGamestate* p_gs = getGameState();
 
-    /*
-     * BIG TODO:
-     *
-     * So here, your _p_theme stuff is using one button with multiple images, the good way
-     * your sound and cursors are hogging sprite resoures by having one sprite per image
-     * and you just hide them.
-     *
-     * It would be fixed if it wasn't for images jumping around when you load them for the
-     * cursors. That's for later though, at this point
-     *
-     * You've mitigated a lot of this but you now need ensure the correct image type is loaded first.
-     * since when you set it here, you later try to unload and reload shit and it messes with stuff.
-     * You should be able to change it before it's initializied properly or whatever. brain tired: fix it
-     * ps. you have to do the same in level_menuscreen.c:_init_cursor()
-     */
-
-    bl_ImageType cursor_image = BL_IMAGE_SELECT_CURSOR;
-
-    switch(p_gs->cursor) {
-        case GALLERY_CURSOR_FINGER:
-            cursor_image = BL_IMAGE_SELECT_CURSOR;
-            break;
-        case GALLERY_CURSOR_FROG:
-            cursor_image = BL_IMAGE_SELECT_CURSOR_2;
-            break;
-        case GALLERY_CURSOR_FOOT:
-            cursor_image = BL_IMAGE_SELECT_CURSOR_3;
-            break;
-        default:
-            break;
-    }
-
     bl_GuiWidgetInitInfo cursor_info = {
         .pos = bl_vec2d_create(0, 0),
         .has_sprite = bl_true,
-        //.image_type = cursor_image,
         .image_type = BL_IMAGE_SELECT_CURSOR,
         .p_text = BL_NULL,
         .on_update = BL_NULL,
         .on_select = BL_NULL,
     };
 
-    bl_ImageType theme_image = BL_IMAGE_THEME_A_ICON;
-
-    switch(p_gs->theme) {
-        case GALLERY_THEME_A:
-            theme_image = BL_IMAGE_THEME_A_ICON;
-            break;
-        case GALLERY_THEME_B:
-            theme_image = BL_IMAGE_THEME_B_ICON;
-            break;
-        case GALLERY_THEME_C:
-            theme_image = BL_IMAGE_THEME_C_ICON;
-            break;
-        default:
-            break;
-    }
-
     bl_GuiWidgetInitInfo theme_info = {
         .pos = bl_vec2d_create(THEME_IMAGE_X, THEME_IMAGE_Y),
         .has_sprite = bl_true,
         .image_type = BL_IMAGE_THEME_A_ICON,
-        //.image_type = theme_image,
         .p_text = BL_NULL,
         .on_update = BL_NULL,
         .on_select = BL_NULL,
     };
 
-    bl_ImageType sound_image = BL_IMAGE_SOUND_OFF;
-
-    if(p_gs->sound) {
-        sound_image = BL_IMAGE_SOUND_ON;
-    }
-
     bl_GuiWidgetInitInfo sound_info = {
         .pos = bl_vec2d_create(SOUND_IMAGE_X, SOUND_IMAGE_Y),
         .has_sprite = bl_true,
-        //.image_type = sound_image,
         .image_type = BL_IMAGE_SOUND_OFF,
         .p_text = BL_NULL,
         .on_update = BL_NULL,
@@ -178,12 +122,15 @@ static void _init(void* p_context) {
         _p_audio->play(_p_audio);
     }
 
-    //update_cursor_on_change(p_gs);
-    //update_theme_on_change(p_gs);
+    update_cursor_on_change(p_gs);
+    update_theme_on_change(p_gs);
+    update_sound_on_change(p_gs);
     move_cursor();
 }
 
 static void move_cursor(void) {
+    _p_cursor->sprite_info.p_sprite->hidden = bl_true;
+
     bl_bool flipped = bl_false;
 
     switch(_gui_selection) {
@@ -219,26 +166,20 @@ static void update_cursor_on_change(galleryGamestate* p_gs) {
     _p_cursor->sprite_info.p_sprite->hidden = bl_true;
 
     bl_Sprite* p_sprite = _p_cursor->sprite_info.p_sprite;
-    //bl_image_destroy(p_sprite->p_image);
 
     switch(p_gs->cursor) {
         case GALLERY_CURSOR_FINGER:
             bl_gba_sprite_change_image(p_sprite, BL_IMAGE_SELECT_CURSOR);
-            //p_sprite->p_image = bl_image_create(BL_IMAGE_SELECT_CURSOR);
             break;
         case GALLERY_CURSOR_FROG:
             bl_gba_sprite_change_image(p_sprite, BL_IMAGE_SELECT_CURSOR_2);
-            //p_sprite->p_image = bl_image_create(BL_IMAGE_SELECT_CURSOR_2);
             break;
         case GALLERY_CURSOR_FOOT:
             bl_gba_sprite_change_image(p_sprite, BL_IMAGE_SELECT_CURSOR_3);
-            //p_sprite->p_image = bl_image_create(BL_IMAGE_SELECT_CURSOR_3);
             break;
         default:
             break;
     }
-
-    //p_sprite->render(p_sprite);
 }
 
 static void update_theme_on_change(galleryGamestate* p_gs) {
@@ -246,27 +187,33 @@ static void update_theme_on_change(galleryGamestate* p_gs) {
     // Unhide it at tick update
     _p_theme->sprite_info.p_sprite->hidden = bl_true;
 
-    //bl_image_destroy(_p_theme->sprite_info.p_sprite->p_image);
     bl_Sprite* p_sprite = _p_theme->sprite_info.p_sprite;
 
     switch(p_gs->theme) {
         case GALLERY_THEME_A:
             bl_gba_sprite_change_image(p_sprite, BL_IMAGE_THEME_A_ICON);
-            //_p_theme->sprite_info.p_sprite->p_image = bl_image_create(BL_IMAGE_THEME_A_ICON);
             break;
         case GALLERY_THEME_B:
             bl_gba_sprite_change_image(p_sprite, BL_IMAGE_THEME_B_ICON);
-            //_p_theme->sprite_info.p_sprite->p_image = bl_image_create(BL_IMAGE_THEME_B_ICON);
             break;
         case GALLERY_THEME_C:
             bl_gba_sprite_change_image(p_sprite, BL_IMAGE_THEME_C_ICON);
-            //_p_theme->sprite_info.p_sprite->p_image = bl_image_create(BL_IMAGE_THEME_C_ICON);
             break;
         default:
             break;
     }
+}
 
-    //_p_theme->sprite_info.p_sprite->render(_p_theme->sprite_info.p_sprite);
+static void update_sound_on_change(galleryGamestate* p_gs) {
+    _p_sound->sprite_info.p_sprite->hidden = bl_true;
+
+    bl_Sprite* p_sprite = _p_sound->sprite_info.p_sprite;
+
+    if(p_gs->sound) {
+        bl_gba_sprite_change_image(p_sprite, BL_IMAGE_SOUND_ON);
+    } else {
+        bl_gba_sprite_change_image(p_sprite, BL_IMAGE_SOUND_OFF);
+    }
 }
 
 static void _update(void* p_context) {
@@ -289,22 +236,13 @@ static void _update(void* p_context) {
         _gui_selection = _gui_selection - 1 < 0 ? GUI_SEL_MAX - 1 : _gui_selection - 1;
         move_cursor();
     } else if(bl_key_hit(KEY_B)) {
-        bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&p_gs->menu);
+        bl_register_level_change_event(p_gs->menu);
     } else if(bl_key_hit(KEY_A)) {
         switch(_gui_selection) {
             case GUI_SEL_SOUND:
                 p_gs->sound = !p_gs->sound;
 
-                _p_sound->sprite_info.p_sprite->hidden = bl_true;
-                bl_image_destroy(_p_sound->sprite_info.p_sprite->p_image);
-
-                if(p_gs->sound) {
-                    _p_sound->sprite_info.p_sprite->p_image = bl_image_create(BL_IMAGE_SOUND_ON);
-                } else {
-                    _p_sound->sprite_info.p_sprite->p_image = bl_image_create(BL_IMAGE_SOUND_OFF);
-                }
-
-                _p_sound->sprite_info.p_sprite->render(_p_sound->sprite_info.p_sprite);
+                update_sound_on_change(p_gs);
 
                 if(p_gs->sound) {
                     _p_audio->play_simple_noise(_p_audio);

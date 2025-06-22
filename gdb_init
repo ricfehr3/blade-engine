@@ -24,12 +24,16 @@ file blade-engine.elf
 #b bl_gba_sprite.c:bl_gba_sprite_change_image
 #b bl_level.c:_change_level_event_handler
 #b level_options.c:_update
-b bl_gba_sprite.c:_gba_sprite_render
+#b bl_gba_sprite.c:_gba_sprite_render
 #b bl_gba_image.c:bl_gba_image_destroy
 #b level_options.c:_level_exit
 #b bl_gba_sprite.c:bl_gba_sprite_destroy
 #b bl_gba_image.c:102
 #break level_menuscreen.c:55
+#b bl_sprite_init
+b bl_gba_image_destroy
+b _gba_sprite_render
+watch _indices
 
 target remote localhost:2345
 
