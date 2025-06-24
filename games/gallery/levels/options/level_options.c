@@ -1,44 +1,24 @@
-#include "bl_common.h"
-#include "bl_gba_image.h"
-#include "bl_image.h"
-#include "bl_sprite.h"
-#include BL_PLATFORM_HEADER_FILE
-
-#include "gallery.h"
-
-#include "level_options.h"
+/******************************************************************************
+ *                                  HEADERS                                   *
+ ******************************************************************************/
 
 #include "bl_audio.h"
-#include "bl_input.h"
-#include "bl_game_state.h"
-#include "bl_widget.h"
+#include "bl_common.h"
 #include "bl_gui.h"
+#include "bl_image.h"
+#include "bl_input.h"
+#include "bl_sprite.h"
+#include "bl_widget.h"
+
+#include "level_options.h"
+#include "gallery.h"
 
 #include "sound_tropical.h"
 
-static bl_AudioPlayer* _p_audio = BL_NULL;
-static bl_Image* _p_bg_image = BL_NULL;
 
-static bl_u32 _counter = 0;
-static const bl_u32 _scale = BL_INT_TO_FIXED(34);
-
-static bl_GuiWidget* _p_theme;
-static bl_GuiWidget* _p_sound_on;
-static bl_GuiWidget* _p_sound;
-static bl_GuiWidget* _p_cursor;
-static bl_GuiWidget* _p_cursor_option;
-
-static bl_bool _flipped_prev = bl_false;
-
-
-typedef enum {
-    GUI_SEL_SOUND,
-    GUI_SEL_THEME,
-    GUI_SEL_CURSOR,
-    GUI_SEL_MAX,
-} _guiSelections;
-
-static _guiSelections _gui_selection = GUI_SEL_SOUND;
+/******************************************************************************
+ *                                  MACROS                                    *
+ ******************************************************************************/
 
 #define CURSOR_OPTION_IMAGE_X          BL_INT_TO_FIXED(10)
 #define CURSOR_OPTION_IMAGE_Y          BL_INT_TO_FIXED(80)
@@ -49,12 +29,61 @@ static _guiSelections _gui_selection = GUI_SEL_SOUND;
 #define THEME_IMAGE_X                  BL_INT_TO_FIXED(200)
 #define THEME_IMAGE_Y                  BL_INT_TO_FIXED(80)
 
-static void move_cursor(void);
-static void update_cursor_on_change(galleryGamestate* p_gs);
-static void update_theme_on_change(galleryGamestate* p_gs);
-static void update_sound_on_change(galleryGamestate* p_gs);
 
-static void _init_gui(void) {
+/******************************************************************************
+ *                                  ENUMS                                     *
+ ******************************************************************************/
+
+typedef enum {
+    GUI_SEL_SOUND,
+    GUI_SEL_THEME,
+    GUI_SEL_CURSOR,
+    GUI_SEL_MAX,
+} _guiSelections;
+
+
+/******************************************************************************
+ *                             STATIC VARIABLES                               *
+ ******************************************************************************/
+
+static const bl_u32 _cursor_offset_x = BL_INT_TO_FIXED(34);
+
+static bl_AudioPlayer* _p_audio = BL_NULL;
+static bl_Image* _p_bg_image = BL_NULL;
+
+static bl_GuiWidget* _p_theme;
+static bl_GuiWidget* _p_sound_on;
+static bl_GuiWidget* _p_sound;
+static bl_GuiWidget* _p_cursor;
+static bl_GuiWidget* _p_cursor_option;
+
+static bl_bool _flipped_prev = bl_false;
+
+static _guiSelections _gui_selection = GUI_SEL_SOUND;
+
+
+/******************************************************************************
+ *                     STATIC FUNCTIONS DECLARATIONS                          *
+ ******************************************************************************/
+
+static void _gui_init(void);
+
+static void _move_cursor(void);
+static void _update_cursor_on_change(galleryGamestate* p_gs);
+static void _update_theme_on_change(galleryGamestate* p_gs);
+static void _update_sound_on_change(galleryGamestate* p_gs);
+static void _on_confirm_selection(galleryGamestate* p_gs);
+
+static void _level_init(void* p_context);
+static void _level_update(void* p_context);
+static void _level_exit(void* p_context);
+
+
+/******************************************************************************
+ *                    STATIC FUNCTIONS IMPLEMENTATIONS                        *
+ ******************************************************************************/
+
+static void _gui_init(void) {
     _gui_selection = GUI_SEL_SOUND;
     galleryGamestate* p_gs = getGameState();
 
@@ -97,70 +126,39 @@ static void _init_gui(void) {
     _p_cursor = bl_widget_get(cursor_info);
     _p_theme = bl_widget_get(theme_info);
     _p_sound = bl_widget_get(sound_info);
+
     _p_cursor_option = bl_widget_get(cursor_option_info);
 }
 
-static void _init(void* p_context) {
-    _flipped_prev = bl_false;
-    _p_bg_image = bl_image_create(BL_IMAGE_OPTIONS_SCREEN);
-    _p_bg_image->img_load(_p_bg_image);
-
-    _init_gui();
-
-    bl_load_entity(bl_gui_get_entity_info());
-
-    _p_audio = bl_audio_player_create();
-    _p_audio->init(_p_audio);
-    galleryGamestate* p_gs = getGameState();
-    bl_AudioData audio_data = {
-        .arr = audio_sound_tropical_sample,
-        .info.len = audio_sound_tropical_sample_length,
-    };
-
-    _p_audio->set_song(_p_audio, audio_data);
-    if(p_gs->sound) {
-        _p_audio->play(_p_audio);
-    }
-
-    update_cursor_on_change(p_gs);
-    update_theme_on_change(p_gs);
-    update_sound_on_change(p_gs);
-    move_cursor();
-}
-
-static void move_cursor(void) {
+static void _move_cursor(void) {
     _p_cursor->sprite_info.p_sprite->hidden = bl_true;
 
     bl_bool flipped = bl_false;
 
     switch(_gui_selection) {
         case GUI_SEL_SOUND:
-            _p_cursor->pos.x = _p_sound->pos.x + _scale;
+            _p_cursor->pos.x = _p_sound->pos.x + _cursor_offset_x;
             _p_cursor->pos.y = _p_sound->pos.y;
             break;
         case GUI_SEL_THEME:
-            _p_cursor->pos.x = _p_theme->pos.x - _scale;
+            _p_cursor->pos.x = _p_theme->pos.x - _cursor_offset_x;
             _p_cursor->pos.y = _p_theme->pos.y;
             flipped = bl_true;
             break;
         case GUI_SEL_CURSOR:
-            _p_cursor->pos.x = _p_cursor_option->pos.x + _scale;
+            _p_cursor->pos.x = _p_cursor_option->pos.x + _cursor_offset_x;
             _p_cursor->pos.y = _p_cursor_option->pos.y;
             break;
         default:
             break;
     }
 
-    if(flipped != _flipped_prev) {
-        if(flipped ^ _p_cursor->sprite_info.p_sprite->h_flip) {
-            bl_sprite_flip(_p_cursor->sprite_info.p_sprite);
-        }
+    if(flipped ^ _p_cursor->sprite_info.p_sprite->h_flip) {
+        bl_sprite_flip(_p_cursor->sprite_info.p_sprite);
     }
-
-    _flipped_prev = flipped;
 }
 
-static void update_cursor_on_change(galleryGamestate* p_gs) {
+static void _update_cursor_on_change(galleryGamestate* p_gs) {
     // Hide here since it flashes when the new one is loaded
     // Unhide it at tick update
     _p_cursor->sprite_info.p_sprite->hidden = bl_true;
@@ -182,7 +180,7 @@ static void update_cursor_on_change(galleryGamestate* p_gs) {
     }
 }
 
-static void update_theme_on_change(galleryGamestate* p_gs) {
+static void _update_theme_on_change(galleryGamestate* p_gs) {
     // Hide here since it flashes when the new one is loaded
     // Unhide it at tick update
     _p_theme->sprite_info.p_sprite->hidden = bl_true;
@@ -204,7 +202,7 @@ static void update_theme_on_change(galleryGamestate* p_gs) {
     }
 }
 
-static void update_sound_on_change(galleryGamestate* p_gs) {
+static void _update_sound_on_change(galleryGamestate* p_gs) {
     _p_sound->sprite_info.p_sprite->hidden = bl_true;
 
     bl_Sprite* p_sprite = _p_sound->sprite_info.p_sprite;
@@ -216,7 +214,62 @@ static void update_sound_on_change(galleryGamestate* p_gs) {
     }
 }
 
-static void _update(void* p_context) {
+static void _on_confirm_selection(galleryGamestate* p_gs) {
+    switch(_gui_selection) {
+        case GUI_SEL_SOUND:
+            p_gs->sound = !p_gs->sound;
+
+            _update_sound_on_change(p_gs);
+
+            if(p_gs->sound) {
+                _p_audio->play_simple_noise(_p_audio);
+                _p_audio->play(_p_audio);
+            } else {
+                _p_audio->stop(_p_audio);
+            }
+            break;
+        case GUI_SEL_THEME:
+            p_gs->theme = (p_gs->theme + 1) % (GALLERY_THEME_MAX);
+            _update_theme_on_change(p_gs);
+            break;
+        case GUI_SEL_CURSOR:
+            p_gs->cursor = (p_gs->cursor + 1) % (GALLERY_CURSOR_MAX);
+            _update_cursor_on_change(p_gs);
+            break;
+        default:
+            break;
+    }
+}
+
+static void _level_init(void* p_context) {
+    _flipped_prev = bl_false;
+    _p_bg_image = bl_image_create(BL_IMAGE_OPTIONS_SCREEN);
+    _p_bg_image->img_load(_p_bg_image);
+
+    _gui_init();
+
+    bl_load_entity(bl_gui_get_entity_info());
+
+    _p_audio = bl_audio_player_create();
+    _p_audio->init(_p_audio);
+    galleryGamestate* p_gs = getGameState();
+    bl_AudioData audio_data = {
+        .arr = audio_sound_tropical_sample,
+        .info.len = audio_sound_tropical_sample_length,
+    };
+
+    _p_audio->set_song(_p_audio, audio_data);
+    if(p_gs->sound) {
+        _p_audio->play(_p_audio);
+    }
+
+    _update_cursor_on_change(p_gs);
+    _update_theme_on_change(p_gs);
+    _update_sound_on_change(p_gs);
+    _move_cursor();
+}
+
+static void _level_update(void* p_context) {
     galleryGamestate* p_gs = getGameState();
 
     _p_cursor->sprite_info.p_sprite->hidden = bl_false;
@@ -228,40 +281,17 @@ static void _update(void* p_context) {
             _p_audio->play_simple_noise(_p_audio);
         }
         _gui_selection = (_gui_selection + 1) % (GUI_SEL_MAX);
-        move_cursor();
+        _move_cursor();
     } else if(bl_key_hit(KEY_LEFT)) {
         if(p_gs->sound) {
             _p_audio->play_simple_noise(_p_audio);
         }
         _gui_selection = _gui_selection - 1 < 0 ? GUI_SEL_MAX - 1 : _gui_selection - 1;
-        move_cursor();
+        _move_cursor();
     } else if(bl_key_hit(KEY_B)) {
         bl_register_level_change_event(p_gs->menu);
     } else if(bl_key_hit(KEY_A)) {
-        switch(_gui_selection) {
-            case GUI_SEL_SOUND:
-                p_gs->sound = !p_gs->sound;
-
-                update_sound_on_change(p_gs);
-
-                if(p_gs->sound) {
-                    _p_audio->play_simple_noise(_p_audio);
-                    _p_audio->play(_p_audio);
-                } else {
-                    _p_audio->stop(_p_audio);
-                }
-                break;
-            case GUI_SEL_THEME:
-                p_gs->theme = (p_gs->theme + 1) % (GALLERY_THEME_MAX);
-                update_theme_on_change(p_gs);
-                break;
-            case GUI_SEL_CURSOR:
-                p_gs->cursor = (p_gs->cursor + 1) % (GALLERY_CURSOR_MAX);
-                update_cursor_on_change(p_gs);
-                break;
-            default:
-                break;
-        }
+        _on_confirm_selection(p_gs);
     }
 
 }
@@ -272,10 +302,15 @@ static void _level_exit(void* p_context) {
     bl_audio_player_destroy(_p_audio);
 }
 
+
+/******************************************************************************
+ *                   EXPORTED FUNCTIONS IMPLEMENTATIONS                       *
+ ******************************************************************************/
+
 const bl_LevelCallbacksInfo get_level_options_callbacks_info(void) {
     static const bl_LevelCallbacksInfo _callbacks = {
-        .on_enter_cb = _init,
-        .on_update_cb = _update,
+        .on_enter_cb = _level_init,
+        .on_update_cb = _level_update,
         .on_exit_cb = _level_exit,
     };
 
