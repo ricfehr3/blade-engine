@@ -18,6 +18,12 @@ This is a work-in-progress. I work on this for fun. There's no roadmap. I have l
 
 ---
 
+## Docs
+
+Run doxygen to get the full docs. This Readme is the only regular markdown file. The others
+
+---
+
 ## Quickstart
 
 The base example for this project is the pong clone. This is the default project. To build other games, you need to set the `GAME` variable when calling `make`. Available options are:
@@ -75,6 +81,7 @@ The blade game engine is separated into multiple subsystems. Most of them are in
 [Memory](@ref bl_memory.h): Memory interface. 
 
 [Text](@ref bl_text.h): On screen text interface.
+[Text](source/engine/text/bl_text.h): On screen text interface.
 
 [Video](@ref bl_text.h): Video subsystem.
 
