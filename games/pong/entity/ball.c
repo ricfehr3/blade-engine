@@ -18,8 +18,6 @@
 
 static bl_Vec2D _ball_velocity;
 
-static bl_Sprite* p_sprite_ball;
-
 static void _restart_level(void);
 static void _push_move_event(bl_Entity* p_entity);
 static void _push_noise_event(void);
@@ -77,8 +75,7 @@ static void _ball_init_callback(bl_Entity* p_entity) {
 
     p_entity->p_collider = &_ball_collider;
 
-    p_sprite_ball = bl_sprite_create(p_entity->pos, BL_IMAGE_SMILE_BALL);
-    p_sprite_ball->render(p_sprite_ball);
+    bl_entity_add_sprite(p_entity, bl_vec2d_zero(), BL_IMAGE_SMILE_BALL);
 }
 
 static bl_bool _ball_in_bounds_y(bl_Entity* p_entity, bl_fixed velocity_y) {
@@ -119,14 +116,11 @@ static void _ball_frame_update_callback(bl_Entity* p_entity) {
     p_entity->pos.y += _ball_velocity.y;
 
     _push_move_event(p_entity);
-
-    p_sprite_ball->set_position(p_sprite_ball, bl_vec2d_fixed_to_int(p_entity->pos));
 }
 
 static void _ball_destroy_callback(bl_Entity* p_entity) {
     p_entity->pos.x = 0;
     p_entity->pos.y = 0;
-    bl_sprite_destroy(p_sprite_ball);
 }
 
 static inline bl_fixed _get_paddle_halfway_point(bl_Entity* p_entity_me, bl_Entity* p_entity_other) {

@@ -74,11 +74,12 @@ BL_STRUCT bl_Entity {
     /** Pointer to init/update/destroy callbacks for entity */
     bl_EntityInfo info;
 
-    // TODO: see other todo in bl_gba_sprite.c that's where screen pos is supposed
-    // to be stored but ur using this for now cuz you a freq
-    /** Entity position in world. Top left is 0,0 */
     bl_Vec2D pos;
 
+    // TODO: document, and make a list of these, or have a sprite
+    // represent sprites of 0 - whatever number of sprites in a blob
+    // or cluster of some sort idk, adaptable ya know.
+    bl_Sprite* p_sprite;
     // TODO: fix docs here
     /** Optional rigidbody information. See @ref bl_RigidBody info.
      *  A value of BL_NULL indicates no rigidbody. Rigidbody's are
@@ -135,6 +136,8 @@ void bl_entity_update(void);
  * information
  */
 bl_Entity* bl_get_entity_array(bl_u32* p_len);
+
+void bl_entity_add_sprite(bl_Entity* p_entity, bl_Vec2D offset, bl_ImageType image_type);
 
 BL_DEFINE_TYPED_QUEUE(bl_Entity)
 

@@ -2,8 +2,6 @@
 #include "bl_common.h"
 #include "bl_widget.h"
 
-bl_Gui _gui;
-
 static void _init(bl_Entity* p_entity) {
     bl_widgets_init();
 }

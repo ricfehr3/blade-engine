@@ -42,13 +42,13 @@ void bl_gba_sprite_init(void) {
     }
 }
 
-bl_Sprite* bl_gba_sprite_create(bl_Vec2D pos, bl_ImageType image_type) {
+bl_Sprite* bl_gba_sprite_create(bl_Vec2D offset, bl_ImageType image_type) {
     for (int i = 0; i < MAX_SPRITES; i++) {
         if (!_gba_sprite_pool[i].in_use) {
             bl_GbaSpritePoolEntry* p_gba_sprite = &_gba_sprite_pool[i];
             p_gba_sprite->sprite.p_platform_data = p_gba_sprite;
             p_gba_sprite->sprite.p_image = bl_gba_image_create(image_type);
-            p_gba_sprite->sprite.pos = pos;
+            p_gba_sprite->sprite.offset = offset;
             p_gba_sprite->sprite.render = _gba_sprite_render;
             p_gba_sprite->sprite.update = _gba_sprite_update;
             p_gba_sprite->sprite.set_position = _gba_sprite_set_position;
@@ -56,7 +56,7 @@ bl_Sprite* bl_gba_sprite_create(bl_Vec2D pos, bl_ImageType image_type) {
             p_gba_sprite->sprite.hidden = bl_false;
 
             p_gba_sprite->in_use = bl_true;
-            p_gba_sprite->sprite.set_position(&p_gba_sprite->sprite, pos);
+            //p_gba_sprite->sprite.set_position(&p_gba_sprite->sprite, pos);
 
             return &p_gba_sprite->sprite;
         }

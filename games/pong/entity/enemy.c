@@ -15,7 +15,6 @@
 #define ENEMY_START_X BL_INT_TO_FIXED(BL_SCREEN_WIDTH / 2)
 #define ENEMY_START_Y BL_INT_TO_FIXED(5)
 
-static bl_Sprite* _p_enemy_sprite;
 static bl_Vec2D _next_sprite_pos;
 
 static bl_RigidBody _enemy_rigidbody;
@@ -74,8 +73,7 @@ static void _enemy_init_callback(bl_Entity* p_entity) {
     _enemy_collider = paddle_get_collider(COLLIDER_ENEMY);
     p_entity->p_collider = &_enemy_collider;
 
-    _p_enemy_sprite = bl_sprite_create(p_entity->pos, BL_IMAGE_PLAYER_BLOCK);
-    _p_enemy_sprite->render(_p_enemy_sprite);
+    bl_entity_add_sprite(p_entity, bl_vec2d_zero(), BL_IMAGE_PLAYER_BLOCK);
 
     bl_register_event_handler(BL_EVENT_TYPE_MOVE_ENEMY, _move_enemy_event_handler);
 }
@@ -83,12 +81,9 @@ static void _enemy_init_callback(bl_Entity* p_entity) {
 static void _enemy_frame_update_callback(bl_Entity* p_entity) {
     paddle_apply_move_force(p_entity, _enemy_get_force(p_entity));
 
-    _p_enemy_sprite->set_position(_p_enemy_sprite, bl_vec2d_fixed_to_int(p_entity->pos));
-
 }
 
 static void _enemy_destroy_callback(bl_Entity* p_entity) {
-    bl_sprite_destroy(_p_enemy_sprite);
 }
 
 static void _enemy_on_collision_callback(bl_Entity* p_entity_me, bl_Entity* p_entity_other) {

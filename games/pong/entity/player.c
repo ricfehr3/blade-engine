@@ -12,7 +12,7 @@
 #define PLAYER_START_X BL_INT_TO_FIXED(BL_SCREEN_WIDTH / 2)
 #define PLAYER_START_Y BL_INT_TO_FIXED(150)
 
-static bl_Sprite* p_sprite_player;
+//static bl_Sprite* p_sprite_player;
 
 static bl_RigidBody _player_rigidbody;
 
@@ -41,8 +41,7 @@ static void _player_init_callback(bl_Entity* p_entity) {
     _player_collider = paddle_get_collider(COLLIDER_PLAYER);
     p_entity->p_collider = &_player_collider;
 
-    p_sprite_player = bl_sprite_create(p_entity->pos, BL_IMAGE_PLAYER_BLOCK);
-    p_sprite_player->render(p_sprite_player);
+    bl_entity_add_sprite(p_entity, bl_vec2d_zero(), BL_IMAGE_PLAYER_BLOCK);
 }
 
 static void _player_frame_update_callback(bl_Entity* p_entity) {
@@ -51,15 +50,11 @@ static void _player_frame_update_callback(bl_Entity* p_entity) {
     bl_s32 move_x = BL_INT_TO_FIXED(bl_key_tri_horz()*player_speed);
 
     paddle_apply_move_force(p_entity, move_x);
-
-    p_sprite_player->set_position(p_sprite_player, bl_vec2d_fixed_to_int(p_entity->pos));
 }
 
 static void _player_destroy_callback(bl_Entity* p_entity) {
     p_entity->pos.x = 0;
     p_entity->pos.y = 0;
-
-    bl_sprite_destroy(p_sprite_player);
 }
 
 bl_EntityInfo get_player_entity_callbacks(void) {

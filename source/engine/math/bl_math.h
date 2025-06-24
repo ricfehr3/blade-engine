@@ -71,6 +71,26 @@ static inline bl_Vec2D bl_vec2d_create(bl_s32 x, bl_s32 y) {
 }
 
 /**
+ * @brief Add two Vectors
+ *
+ * @return Result as new vector
+ */
+static inline bl_Vec2D bl_vec2d_add(bl_Vec2D a, bl_Vec2D b) {
+    bl_Vec2D vec = { .x = a.x + b.x, .y = a.y + b.y };
+    return vec;
+}
+
+/**
+ * @brief Subtract two Vectors
+ *
+ * @return Result as new vector
+ */
+static inline bl_Vec2D bl_vec2d_sub(bl_Vec2D a, bl_Vec2D b) {
+    bl_Vec2D vec = { .x = a.x - b.x, .y = a.y - b.y };
+    return vec;
+}
+
+/**
  * @brief Get absolute value. Compatible with integer and fixed point
  *
  * @param[in] value: Value to get absolute value of

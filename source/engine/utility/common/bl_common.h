@@ -198,6 +198,9 @@ typedef struct {
         bl_FatPtrInfo info;                                                    \
     } type##FatPtr;
 
+#define BL_MAKE_FAT_POINTER_STATIC_ARRAY(type, len) \
+
+
 BL_MAKE_TYPED_FAT_POINTER(bl_u8);
 BL_MAKE_TYPED_FAT_POINTER(bl_u16);
 BL_MAKE_TYPED_FAT_POINTER(bl_u32);

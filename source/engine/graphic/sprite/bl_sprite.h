@@ -11,16 +11,20 @@
 #include "bl_math.h"
 #include "bl_image.h"
 
-// for just the sprite
-// TODO: document this
 typedef struct bl_Sprite bl_Sprite;
 
 /**
  * @brief Generic sprite struct/interface
+ *
+ * Sprite struct for displaying and positioning
+ *
+ * This interface abstracts the platform specific implementation of managing
+ * the sprites resources.
  */
 typedef struct bl_Sprite {
+    // TODO: make this an offset and use the entity position instead.
     /** Positition of sprite, not onscreen but in pretend space. Fixed Point */
-    bl_Vec2D pos;
+    bl_Vec2D offset;
 
     /** Width and Height dimensions of sprite (should this be a vector too?) */
     bl_s32 width, height;
@@ -64,7 +68,7 @@ typedef struct bl_Sprite {
  *
  * @return Pointer to newly created sprite
  */
-bl_Sprite* bl_sprite_create(bl_Vec2D pos, bl_ImageType image_type);
+bl_Sprite* bl_sprite_create(bl_Vec2D offset, bl_ImageType image_type);
 
 /**
  * @brief Destroy sprite
