@@ -1,33 +1,43 @@
 # Blade Game Engine
 
-Hello, thanks for stopping by! Appreciate the time to look at this :)
+A game engine targetting the Gameboy Advance and other nintendo handheld consoles.
 
 ## Overview
 
-The Blade game engine is my passion project. It aims to target multiple nintendo handhelds, but currently only works on GBA. Each subsystem is platform agnostic and utilizes on [first class abstract data types (ADT)](https://www.adamtornhill.com/Patterns%20in%20C%201.pdf) for platform implementations. 
+This is a work-in-progress. I work on this for fun. There's no roadmap. I have loose plans, but these are always subject to change. 
 
-### Current State
+### Current Features
+- Event System
+- Simple Physics
+- Gui Widget System
+- Graphics System
 
-Currently, there are _just enough_ features for me to consider this a true game engine. It is __extremely__ bare bones, though. I plan to keep it _as simple as possible_, but some features are still on the way. Below is an incomplete list of what I'd like to add:
-
-- [ ] Full documentation with doxygen. Currently there's no much substance to the generated docs.
-- [ ] Animation controller
-- [ ] World collision (side scroller stuff)
-- [ ] Combined sprites
-- [ ] Implementation of alternate graphics modes, currently only does mode 0 on GBA
-- [ ] more to add when I have time...
+### Loose Plans
+- Add video playback system from other repo (very stinky resolution)
+- Add custom compression video (working on it)
 
 ---
 
 ## Quickstart
 
-Right now, the build is setup to make my dogshit pong clone. In the future more games will be added as examples.
+The base example for this project is the pong clone. This is the default project. To build other games, you need to set the `GAME` variable when calling `make`. Available options are:
+
+__Pong Clone__
+``` sh
+make GAME=pong
+```
+
+__Virtual Picture Gallery__
+``` sh
+make GAME=gallery
+```
 
 ### Prerequisites
 
 To compile the game engine, you need to setup the [Devkitpro](https://devkitpro.org/wiki/Getting_Started) toolchain. This provides the cross-compilation environment and provides the compiler/assembler/linker and other build tools for a variety of Nintendo consoles. The engine uses [libtonc](https://gbadev.net/tonc/) for GBA low-level calls, which is included with devkitpro.
 
-:red_circle: ___==Fair warning, I only use linux! It should build on Windows and MacOS, but I ain't ever gonna do it.==___
+
+:red_circle: ___Fair warning, I only use linux! It should build on Windows and MacOS, but I ain't ever gonna do it.___
 
 ### Building
 
@@ -54,6 +64,8 @@ The blade game engine is separated into multiple subsystems. Most of them are in
 
 [Game State](@ref bl_game_state.h): Game State system to define behavior during states such as "paused", "playing", "loading", etc. 
 
+[GUI](@ref bl_gui.h): Gui widget system. Just puts sprites on the screen for now. I plan to port the gallery games implementation to this for other games. 
+
 [Input](@ref bl_input.h): Input system for reading player input and storing an input state per frame.
 
 [Level](@ref bl_level.h): Level System, each level holds entities to interact with eachother per level.
@@ -64,14 +76,16 @@ The blade game engine is separated into multiple subsystems. Most of them are in
 
 [Text](@ref bl_text.h): On screen text interface.
 
+[Video](@ref bl_text.h): Video subsystem.
+
 ---
 
 ### Additional Sub-Systems
 
 Additional Details for the following systems here:
 
-[__Graphics__](@ref Graphics.md)
+[__Graphics__](source/engine/graphic/Graphics.md)
 
-[__Physics__](@ref Physics.md)
+[__Physics__](source/engine/physics/Physics.md)
 
-[__Utility__](@ref Utility.md)
+[__Utility__](source/engine/utility/Utility.md)
