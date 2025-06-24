@@ -24,7 +24,7 @@ static void _player_on_collision_callback(bl_Entity* p_entity_me, bl_Entity* p_e
 
 static bl_CollisionInfo _player_collider;
 
-static bl_EntityCallbackInfo _player_callback_info = {
+static bl_EntityInfo _player_callback_info = {
     .init_cb = _player_init_callback,
     .frame_update_cb = _player_frame_update_callback,
     .destroy_cb = _player_destroy_callback,
@@ -62,6 +62,6 @@ static void _player_destroy_callback(bl_Entity* p_entity) {
     bl_sprite_destroy(p_sprite_player);
 }
 
-bl_EntityCallbackInfo get_player_entity_callbacks(void) {
+bl_EntityInfo get_player_entity_callbacks(void) {
     return _player_callback_info;
 }

@@ -6,6 +6,9 @@
 #ifndef _BL_GBA_H_
 #define _BL_GBA_H_
 
+// HACK! No idea why, but this needs to be defined for the devkitARM `stdio.h`
+// to have iprintf, which is needed for bl_printf -> tte_printf -> iprintf
+#define _GNU_SOURCE
 
 #ifdef BL_ASSETS_FILE
 #include BL_ASSETS_FILE
@@ -16,11 +19,13 @@
 #include "bl_gba_audio.h"
 #include "bl_gba_image.h"
 #include "bl_gba_sprite.h"
+#include "bl_gba_text.h"
 #include "bl_gba_video.h"
 
 #include "bl_common.h"
 
 #include "tonc.h"
+#include "tonc_tte.h"
 
 #define BL_MEMCPY(dest, src, count) memcpy32(dest, src, count / (sizeof(u32)))
 #define BL_MEMSET(dest, value, count) memset32(dest, value, count / (sizeof(u32)))
@@ -150,10 +155,5 @@
 
 #define BL_SCREEN_WIDTH GBA_SCREEN_WIDTH
 #define BL_SCREEN_HEIGHT GBA_SCREEN_HEIGHT
-
-#define bl_printf tte_printf
-#define bl_erase_screen tte_erase_screen
-
-void bl_gba_text_init(void);
 
 #endif // _BL_GBA_H_

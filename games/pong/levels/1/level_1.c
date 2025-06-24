@@ -7,6 +7,7 @@
 #include "bl_game_state.h"
 #include "bl_image.h"
 #include "bl_timer.h"
+#include "bl_text.h"
 
 #include "chris.h"
 

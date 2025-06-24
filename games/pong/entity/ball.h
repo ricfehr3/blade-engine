@@ -3,6 +3,6 @@
 
 #include "bl_entity.h"
 
-bl_EntityCallbackInfo get_ball_entity_callbacks(void);
+bl_EntityInfo get_ball_entity_callbacks(void);
 
 #endif // _BALL_H_

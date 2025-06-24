@@ -60,6 +60,7 @@ static bl_GbaImageData _gba_images[BL_IMAGE_TYPES_MAX] = {
 typedef struct {
     bl_Image image;
     bl_bool in_use;
+    bl_u32 users;
 } bl_GbaImagePoolEntry;
 
 static bl_GbaImagePoolEntry _gba_image_pool[MAX_IMAGES];
@@ -67,10 +68,15 @@ static bl_GbaImagePoolEntry _gba_image_pool[MAX_IMAGES];
 void bl_gba_init_images(void) {
     for (int i = 0; i < MAX_IMAGES; i++) {
         _gba_image_pool[i].in_use = bl_false;
-        _gba_images[i].graphic_attr.tile_index = 0;
-        _gba_images[i].graphic_attr.palette_bank_index = 0;
-        _gba_images[i].graphic_attr.registered = bl_false;
+        _gba_image_pool[i].users = 0;
     }
+
+    for (int j = 0; j < BL_IMAGE_TYPES_MAX; j++) {
+        _gba_images[j].graphic_attr.tile_index = 0;
+        _gba_images[j].graphic_attr.palette_bank_index = 0;
+        _gba_images[j].graphic_attr.registered = bl_false;
+    }
+
     // Write all memory to zero
     memset32(&tile_mem[0][0], 0, (512 * sizeof(TILE))/4);
     memset16(&se_mem[0][0], 512 * 4 * sizeof(TILE) - sizeof(TILE), 1024 * 4);
@@ -94,6 +100,7 @@ void bl_gba_init_images(void) {
 bl_Image* bl_gba_image_create(bl_ImageType type) {
     for (int j = 0; j < MAX_IMAGES; j++) {
         if (_gba_image_pool[j].in_use && (_gba_image_pool[j].image.p_platform_data == &_gba_images[type])) {
+            _gba_image_pool[j].users++;
             return &_gba_image_pool[j].image;
         }
     }
@@ -121,14 +128,16 @@ void bl_gba_image_destroy(bl_Image* p_image) {
     for (int i = 0; i < MAX_IMAGES; i++) {
         //if ((p_image == &_gba_image_pool[i].image) && _gba_image_pool[i].in_use) {
         if (p_image == &_gba_image_pool[i].image) {
+            if(_gba_image_pool[i].users > 0) {
+                _gba_image_pool[i].users--;
+                return;
+            }
+
             bl_GbaImageData* p_data = _gba_image_pool[i].image.p_platform_data;
 
             p_data->graphic_attr.tile_index = 0;
             p_data->graphic_attr.palette_bank_index = 0;
             p_data->graphic_attr.registered = bl_false;
-            //_gba_images[i].graphic_attr.tile_index = 0;
-            //_gba_images[i].graphic_attr.palette_bank_index = 0;
-            //_gba_images[i].graphic_attr.registered = bl_false;
 
             _gba_image_pool[i].in_use = bl_false;
             if(p_data->type == BL_GBA_IMAGE_TYPE_BG) {

@@ -3,6 +3,6 @@
 
 #include "bl_entity.h"
 
-bl_EntityCallbackInfo get_player_entity_callbacks(void);
+bl_EntityInfo get_player_entity_callbacks(void);
 
 #endif // _PLAYER_H_

@@ -11,7 +11,6 @@
 #include "bl_image.h"
 #include "bl_text.h"
 
-
 #include "entity/player.h"
 #include "entity/ball.h"
 #include "entity/enemy.h"
@@ -33,9 +32,6 @@ static void _init(void* context) {
         bl_text_init();
         bl_printf("#{P:4,64}First to 5 wins!");
 
-        _p_image = bl_image_create(BL_IMAGE_AESTHETIC);
-        _p_image->img_load(_p_image);
-
         bl_AudioData audio_data = {
             .arr = aesthetic_song,
             .info.len = aesthetic_song_length,
@@ -48,6 +44,10 @@ static void _init(void* context) {
         _init_once = bl_true;
     }
 
+    _p_image = bl_image_create(BL_IMAGE_AESTHETIC);
+    _p_image->img_load(_p_image);
+
+
     bl_register_event_handler(BL_EVENT_TYPE_PLAY_NOISE, _play_noise_event_handler);
     bl_register_event_handler(BL_EVENT_TYPE_GAME_OVER, _game_over_event_handler);
 
@@ -55,13 +55,13 @@ static void _init(void* context) {
     bl_load_entity(get_ball_entity_callbacks());
     bl_load_entity(get_hud_entity_callbacks());
     bl_load_entity(get_enemy_entity_callbacks());
-
 }
 
 static void _update(void* context) {}
 
 static void _level_exit(void* context) {
-    _p_image->img_unload(_p_image);
+    bl_image_destroy(_p_image);
+    //bl_audio_player_destroy(_p_audio);
 }
 
 static void _play_noise_event_handler(const bl_Event* p_event) {

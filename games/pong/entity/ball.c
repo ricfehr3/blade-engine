@@ -1,3 +1,4 @@
+#include "bl_level.h"
 #include "pong.h"
 #include "ball.h"
 
@@ -39,7 +40,7 @@ static const bl_CollisionInfo _ball_collider = {
     .type = COLLIDER_BALL,
 };
 
-static bl_EntityCallbackInfo _ball_callback_info = {
+static bl_EntityInfo _ball_callback_info = {
     .init_cb = _ball_init_callback,
     .frame_update_cb = _ball_frame_update_callback,
     .destroy_cb = _ball_destroy_callback,
@@ -47,7 +48,7 @@ static bl_EntityCallbackInfo _ball_callback_info = {
 
 static void _restart_level(void) {
     static bl_u32 level = 0;
-    bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&level);
+    bl_register_level_change_event(level);
 }
 
 static void _push_move_event(bl_Entity* p_entity) {
@@ -175,6 +176,6 @@ static void _ball_on_collision_callback(bl_Entity* p_entity_me, bl_Entity* p_ent
     }
 }
 
-bl_EntityCallbackInfo get_ball_entity_callbacks(void) {
+bl_EntityInfo get_ball_entity_callbacks(void) {
     return _ball_callback_info;
 }

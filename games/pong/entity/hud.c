@@ -11,7 +11,7 @@ static void _hud_frame_update_callback(bl_Entity* p_entity);
 static void _hud_destroy_callback(bl_Entity* p_entity);
 static void _score_increment_event_handler(const bl_Event* p_event);
 
-static bl_EntityCallbackInfo _hud_callback_info = {
+static bl_EntityInfo _hud_callback_info = {
     .init_cb = _hud_init_callback,
     .frame_update_cb = _hud_frame_update_callback,
     .destroy_cb = _hud_destroy_callback,
@@ -56,6 +56,6 @@ static void _hud_destroy_callback(bl_Entity* p_entity) {
     bl_erase_screen();
 }
 
-bl_EntityCallbackInfo get_hud_entity_callbacks(void) {
+bl_EntityInfo get_hud_entity_callbacks(void) {
     return _hud_callback_info;
 }

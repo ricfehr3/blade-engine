@@ -55,7 +55,7 @@ static bl_fixed _enemy_get_force(bl_Entity* p_entity) {
     return tmp;
 }
 
-static bl_EntityCallbackInfo _enemy_callback_info = {
+static bl_EntityInfo _enemy_callback_info = {
     .init_cb = _enemy_init_callback,
     .frame_update_cb = _enemy_frame_update_callback,
     .destroy_cb = _enemy_destroy_callback,
@@ -94,6 +94,6 @@ static void _enemy_destroy_callback(bl_Entity* p_entity) {
 static void _enemy_on_collision_callback(bl_Entity* p_entity_me, bl_Entity* p_entity_other) {
 }
 
-bl_EntityCallbackInfo get_enemy_entity_callbacks(void) {
+bl_EntityInfo get_enemy_entity_callbacks(void) {
     return _enemy_callback_info;
 }

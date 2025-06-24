@@ -2,9 +2,9 @@ BASEDIR := $(realpath $(dir $(lastword $(MAKEFILE_LIST))))
 
 -include $(BASEDIR)/config.mk
 
-#-include $(BASEDIR)/games/pong/game_config.mk
+-include $(BASEDIR)/games/pong/game_config.mk
 #-include $(BASEDIR)/games/payton/game_config.mk
--include $(BASEDIR)/games/gallery/game_config.mk
+#-include $(BASEDIR)/games/gallery/game_config.mk
 
 #---------------------------------------------------------------------------------
 .SUFFIXES:
@@ -62,6 +62,7 @@ ENGINEDIRS  := source/engine/audio                      \
                source/platform/gba/graphic              \
                source/platform/gba/graphic/image        \
                source/platform/gba/graphic/sprite       \
+               source/platform/gba/text                 \
                source/platform/gba/video                \
                source
 
@@ -78,7 +79,7 @@ MUSIC		:=
 #---------------------------------------------------------------------------------
 ARCH	:=	-mthumb -mthumb-interwork
 
-CFLAGS	+=	--std=c99 -g -O2 \
+CFLAGS	+= --std=c99 -g -O2 \
 		-mcpu=arm7tdmi -mtune=arm7tdmi \
 		$(ARCH)
 

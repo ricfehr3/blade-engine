@@ -27,6 +27,7 @@ bl_bool bl_register_event_handler(bl_EventType event_type, bl_EventHandler handl
             return bl_true;
         }
     }
+
     return bl_false;
 }
 
