@@ -30,3 +30,10 @@ sound_*.h
 *.raw
 tools/text-to-image/__pycache__/
 image_assets.h
+
+old_roms/
+
+games/gallery/graphics
+games/gallery/image_pairs.h
+
+*.bak
