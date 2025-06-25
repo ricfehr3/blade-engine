@@ -85,6 +85,7 @@ static void _level_exit(void* p_context);
 
 static void _gui_init(void) {
     _gui_selection = GUI_SEL_SOUND;
+
     galleryGamestate* p_gs = getGameState();
 
     bl_GuiWidgetInitInfo cursor_info = {

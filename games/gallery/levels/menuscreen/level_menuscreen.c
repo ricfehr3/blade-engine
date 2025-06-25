@@ -156,6 +156,8 @@ static void _init(void* p_context) {
 }
 
 static void _move_cursor(void) {
+    _p_cursor->sprite_info.p_sprite->hidden = bl_true;
+
     bl_bool flipped = bl_false;
 
     switch(_menu_selection) {
@@ -186,6 +188,9 @@ static void _move_cursor(void) {
 
 static void _update(void* p_context) {
     galleryGamestate* p_gs = getGameState();
+
+    _p_cursor->sprite_info.p_sprite->hidden = bl_false;
+
     if(bl_key_hit(KEY_DOWN)) {
         if(p_gs->sound) {
             _p_audio->play_simple_noise(_p_audio);
