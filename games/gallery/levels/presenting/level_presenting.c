@@ -27,6 +27,7 @@ static bl_AudioPlayer* _p_audio = BL_NULL;
 static bl_GuiWidget* _p_instructions;
 
 static bl_bool _hidden = bl_false;
+static bl_u32 _image_count = 0;
 
 static void _init_gui(void) {
     bl_GuiWidgetInitInfo instructions_info = {
@@ -42,6 +43,8 @@ static void _init_gui(void) {
 
 static void _init(void* p_context) {
     galleryGamestate* p_gs = getGameState();
+
+    _image_count = 0;
 
     if(p_gs->sound) {
         bl_AudioData audio_data = {
@@ -60,6 +63,10 @@ static void _init(void* p_context) {
     _hidden = bl_false;
 
     bl_load_entity(get_selectable_gallery_entity_callbacks());
+
+    //set_selectable_gallery_autoplay(bl_true);
+    //set_selectable_gallery_autoplay_wait_frames(1);
+
     bl_load_entity(bl_gui_get_entity_info());
 }
 

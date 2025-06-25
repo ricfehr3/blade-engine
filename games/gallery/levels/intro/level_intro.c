@@ -1,7 +1,5 @@
 #include "bl_entity.h"
 #include "bl_image.h"
-#include "tonc_memmap.h"
-#include BL_PLATFORM_HEADER_FILE
 
 #include "gallery.h"
 

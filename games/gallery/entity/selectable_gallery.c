@@ -16,10 +16,16 @@ static void _gallery_image_init_callback(bl_Entity* p_entity);
 static void _gallery_image_frame_update_callback(bl_Entity* p_entity);
 static void _transition_timer_callback(void* p_context);
 
+static const bl_u32 _wait_frames_default = 120;
+static bl_u32 _wait_frames;
+static bl_u32 _image_count = 0;
+static bl_u32 _image_count_max = 0;
+
 static bl_FrameTimer* _p_transition_timer;
 static bl_Image* _p_image_current;
 //static bl_Image* _p_image_next;
 static bl_ImageType _current_image_pair = 0; // TODO: maybe make this it's own "first image" variable
+static bl_FrameTimer* _p_wait_timer;
 
 typedef enum {
     TRANSITION_STATE_FADE_IN,
@@ -30,8 +36,18 @@ typedef enum {
 static TransitionState _current_transition_state = TRANSITION_STATE_FADE_IN;
 
 static GalleryState _g_state;
+static bl_bool _autoplay = bl_false;
+
+static void _wait_timer_callback(void* p_context) {
+    ((GalleryState*)_p_transition_timer->p_context)->direction = GALLERY_FORWARD;
+    bl_frame_timer_restart(_p_transition_timer);
+}
 
 static void _gallery_image_init_callback(bl_Entity* p_entity) {
+    _image_count = 0;
+    _wait_frames = _wait_frames_default;
+    _autoplay = bl_false;
+
     //REG_BLDCNT= BLD_ALL | BLD_WHITE;
     REG_BLDCNT= BLD_ALL | BLD_BLACK;
 
@@ -42,6 +58,8 @@ static void _gallery_image_init_callback(bl_Entity* p_entity) {
 
     _p_image_current = bl_image_create(_image_pairs[_current_image_pair].hi_res);
     _p_image_current->img_load(_p_image_current);
+
+    _p_wait_timer = bl_frame_timer_get(_wait_frames, _wait_timer_callback, BL_NULL);
 }
 
 // fade in/out depending on context "state"
@@ -87,6 +105,9 @@ static void _transition_timer_callback(void* p_context) {
             if(transition_blend <= 0) {
                 REG_BLDY = 0x00;
                 _current_transition_state = TRANSITION_STATE_FADE_IN;
+
+                bl_frame_timer_restart(_p_wait_timer);
+
                 break;
             }
 
@@ -99,7 +120,7 @@ static void _transition_timer_callback(void* p_context) {
     REG_BLDY = transition_blend / (scalar / 16);
 }
 
-static void _gallery_image_frame_update_callback(bl_Entity* p_entity) {
+static void _gallery_image_selectable(void) {
     if(bl_key_tri_horz() == 1) {
         ((GalleryState*)_p_transition_timer->p_context)->direction = GALLERY_FORWARD;
         bl_frame_timer_restart(_p_transition_timer);
@@ -109,8 +130,13 @@ static void _gallery_image_frame_update_callback(bl_Entity* p_entity) {
     }
 }
 
+static void _gallery_image_frame_update_callback(bl_Entity* p_entity) {
+    if(!_autoplay) _gallery_image_selectable();
+}
+
 static void _gallery_image_frame_exit_callback(bl_Entity* p_entity) {
     bl_frame_timer_delete(_p_transition_timer);
+    bl_frame_timer_delete(_p_wait_timer);
     _p_image_current->img_unload(_p_image_current);
     REG_BLDY = 0;
     _current_image_pair = 0;
@@ -124,4 +150,32 @@ static bl_EntityInfo _gallery_image_callback_info = {
 
 bl_EntityInfo get_selectable_gallery_entity_callbacks(void) {
     return _gallery_image_callback_info;
+}
+
+void set_selectable_gallery_autoplay(bl_bool autoplay) {
+    _autoplay = autoplay;
+    if(autoplay) {
+        bl_frame_timer_restart(_p_wait_timer);
+    } else {
+        bl_frame_timer_stop(_p_wait_timer);
+    }
+}
+
+bl_bool get_selectable_gallery_auto(void) {
+    return _autoplay;
+}
+
+void set_selectable_gallery_autoplay_wait_frames(bl_u32 frames) {
+    _wait_frames = frames;
+
+    bl_bool was_running = _p_wait_timer->is_running;
+
+    bl_frame_timer_delete(_p_wait_timer);
+    _p_wait_timer = bl_frame_timer_get(_wait_frames, _wait_timer_callback, BL_NULL);
+
+    if(was_running) bl_frame_timer_restart(_p_wait_timer);
+}
+
+bl_u32 get_selectable_gallery_autoplay_wait_frames(void) {
+    return _wait_frames;
 }

@@ -57,10 +57,9 @@ static inline bl_fixed _calculate_y_offset(bl_GuiWidgetAnimationInfo* p_animatio
 
 static void bl_update_widget(bl_GuiWidget* p_widget) {
     if(p_widget->animation_info.has_animation)  {
-        //p_widget->animation_info
         bl_fixed offset_y = _calculate_y_offset(&p_widget->animation_info);
-        p_widget->pos.x = BL_INT_TO_FIXED(p_widget->animation_info.origin.x);
-        p_widget->pos.y = BL_INT_TO_FIXED(p_widget->animation_info.origin.y) + offset_y;
+        p_widget->pos.x = p_widget->animation_info.origin.x;
+        p_widget->pos.y = p_widget->animation_info.origin.y + offset_y;
     }
 
     if(p_widget->sprite_info.p_sprite) {

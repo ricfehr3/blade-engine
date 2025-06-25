@@ -20,15 +20,6 @@
  *                                  MACROS                                    *
  ******************************************************************************/
 
-#define CURSOR_OPTION_IMAGE_X          BL_INT_TO_FIXED(10)
-#define CURSOR_OPTION_IMAGE_Y          BL_INT_TO_FIXED(80)
-
-#define SOUND_IMAGE_X                  BL_INT_TO_FIXED(100)
-#define SOUND_IMAGE_Y                  BL_INT_TO_FIXED(40)
-
-#define THEME_IMAGE_X                  BL_INT_TO_FIXED(200)
-#define THEME_IMAGE_Y                  BL_INT_TO_FIXED(80)
-
 
 /******************************************************************************
  *                                  ENUMS                                     *
@@ -39,7 +30,7 @@ typedef enum {
     GUI_SEL_THEME,
     GUI_SEL_CURSOR,
     GUI_SEL_MAX,
-} _guiSelections;
+} _GuiSelection;
 
 
 /******************************************************************************
@@ -59,13 +50,17 @@ static bl_GuiWidget* _p_cursor_option;
 
 static bl_bool _flipped_prev = bl_false;
 
-static _guiSelections _gui_selection = GUI_SEL_SOUND;
+static _GuiSelection _gui_selection = GUI_SEL_SOUND;
 
 
 /******************************************************************************
  *                     STATIC FUNCTIONS DECLARATIONS                          *
  ******************************************************************************/
 
+static void _init_cursor(void);
+static void _init_theme(void);
+static void _init_sound(void);
+static void _init_cursor_option(void);
 static void _gui_init(void);
 
 static void _move_cursor(void);
@@ -83,13 +78,9 @@ static void _level_exit(void* p_context);
  *                    STATIC FUNCTIONS IMPLEMENTATIONS                        *
  ******************************************************************************/
 
-static void _gui_init(void) {
-    _gui_selection = GUI_SEL_SOUND;
-
-    galleryGamestate* p_gs = getGameState();
-
+static void _init_cursor() {
     bl_GuiWidgetInitInfo cursor_info = {
-        .pos = bl_vec2d_create(0, 0),
+        .pos = bl_vec2d_zero(),
         .has_sprite = bl_true,
         .image_type = BL_IMAGE_SELECT_CURSOR,
         .p_text = BL_NULL,
@@ -97,8 +88,15 @@ static void _gui_init(void) {
         .on_select = BL_NULL,
     };
 
+    _p_cursor = bl_widget_get(cursor_info);
+}
+
+static void _init_theme() {
+    static const bl_u32 theme_image_x = BL_INT_TO_FIXED(200);
+    static const bl_u32 theme_image_y = BL_INT_TO_FIXED(80);
+
     bl_GuiWidgetInitInfo theme_info = {
-        .pos = bl_vec2d_create(THEME_IMAGE_X, THEME_IMAGE_Y),
+        .pos = bl_vec2d_create(theme_image_x, theme_image_y),
         .has_sprite = bl_true,
         .image_type = BL_IMAGE_THEME_A_ICON,
         .p_text = BL_NULL,
@@ -106,8 +104,15 @@ static void _gui_init(void) {
         .on_select = BL_NULL,
     };
 
+    _p_theme = bl_widget_get(theme_info);
+}
+
+static void _init_sound() {
+    static const bl_u32 sound_image_x = BL_INT_TO_FIXED(100);
+    static const bl_u32 sound_image_y = BL_INT_TO_FIXED(40);
+
     bl_GuiWidgetInitInfo sound_info = {
-        .pos = bl_vec2d_create(SOUND_IMAGE_X, SOUND_IMAGE_Y),
+        .pos = bl_vec2d_create(sound_image_x, sound_image_y),
         .has_sprite = bl_true,
         .image_type = BL_IMAGE_SOUND_OFF,
         .p_text = BL_NULL,
@@ -115,8 +120,15 @@ static void _gui_init(void) {
         .on_select = BL_NULL,
     };
 
+    _p_sound = bl_widget_get(sound_info);
+}
+
+static void _init_cursor_option() {
+    static const bl_u32 cursor_option_image_x = BL_INT_TO_FIXED(10);
+    static const bl_u32 cursor_option_image_y = BL_INT_TO_FIXED(80);
+
     bl_GuiWidgetInitInfo cursor_option_info = {
-        .pos = bl_vec2d_create(CURSOR_OPTION_IMAGE_X, CURSOR_OPTION_IMAGE_Y),
+        .pos = bl_vec2d_create(cursor_option_image_x, cursor_option_image_y),
         .has_sprite = bl_true,
         .image_type = BL_IMAGE_CURSOR_OPTION_ICON,
         .p_text = BL_NULL,
@@ -124,11 +136,14 @@ static void _gui_init(void) {
         .on_select = BL_NULL,
     };
 
-    _p_cursor = bl_widget_get(cursor_info);
-    _p_theme = bl_widget_get(theme_info);
-    _p_sound = bl_widget_get(sound_info);
-
     _p_cursor_option = bl_widget_get(cursor_option_info);
+}
+
+static void _gui_init(void) {
+    _init_cursor();
+    _init_theme();
+    _init_sound();
+    _init_cursor_option();
 }
 
 static void _move_cursor(void) {
@@ -243,7 +258,9 @@ static void _on_confirm_selection(galleryGamestate* p_gs) {
 }
 
 static void _level_init(void* p_context) {
+    _gui_selection = GUI_SEL_SOUND;
     _flipped_prev = bl_false;
+
     _p_bg_image = bl_image_create(BL_IMAGE_OPTIONS_SCREEN);
     _p_bg_image->img_load(_p_bg_image);
 
