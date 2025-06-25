@@ -4,7 +4,7 @@ import os
 def Ziparchive(cfg):
     zip_path = cfg.output_zipfile
     folder_to_zip = cfg.outdir + "/extracted"
-    file_to_zip = "../../blade-engine.gba"
+    file_to_zip = "../../../../blade-engine.gba"
 
     with zipfile.ZipFile(cfg.output_zipfile, 'w', zipfile.ZIP_DEFLATED) as zipf:
         # Add individual file
