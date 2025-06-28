@@ -1,3 +1,5 @@
+#include "bl_gba_image.h"
+#include "bl_math.h"
 #include "blade.h"
 
 #include "pong.h"
@@ -15,11 +17,16 @@
 #define ENEMY_START_X BL_INT_TO_FIXED(BL_SCREEN_WIDTH / 2)
 #define ENEMY_START_Y BL_INT_TO_FIXED(5)
 
-static bl_Vec2D _next_sprite_pos;
+BL_STRUCT _EnemyInfo {
+    bl_Sprite* p_sprite;
+    bl_RigidBody* p_rigidbody;
+    bl_Collider* p_collider;
+} _EnemyInfo;
 
+static bl_Vec2D _next_sprite_pos;
 static bl_RigidBody _enemy_rigidbody;
 
-static bl_CollisionInfo _enemy_collider;
+static bl_Collider _enemy_collider;
 
 static void _move_enemy_event_handler(const bl_Event* p_event);
 static bl_fixed _enemy_get_force(bl_Entity* p_entity);
@@ -44,8 +51,10 @@ static bl_fixed _enemy_get_force(bl_Entity* p_entity) {
     static const bl_fixed kd = BL_INT_TO_FIXED(2);
 
     bl_fixed deriv = p_entity->pos.x - prev_pos;
-    bl_fixed prop = _next_sprite_pos.x - p_entity->pos.x -
-        bl_fixed_div(p_entity->p_collider->info.box.offset.x, BL_INT_TO_FIXED(4));
+    bl_fixed prop = _next_sprite_pos.x - p_entity->pos.x;
+    //bl_fixed prop = _next_sprite_pos.x - p_entity->pos.x -
+        //bl_fixed_div(p_entity->p_collider->info.box.offset.x, BL_INT_TO_FIXED(4));
+    //bl_fixed prop = 0;
     bl_fixed tmp = bl_fixed_mul(prop, kp) - bl_fixed_mul(deriv, kd);
     if(bl_abs(tmp) > max_speed) tmp = max_speed * bl_sign(tmp);
 
@@ -54,33 +63,36 @@ static bl_fixed _enemy_get_force(bl_Entity* p_entity) {
     return tmp;
 }
 
-static bl_EntityInfo _enemy_callback_info = {
+static bl_EntityVTable _enemy_callback_info = {
     .init_cb = _enemy_init_callback,
     .frame_update_cb = _enemy_frame_update_callback,
     .destroy_cb = _enemy_destroy_callback,
 };
 
+_EnemyInfo _enemy;
+
 static void _enemy_init_callback(bl_Entity* p_entity) {
-    p_entity->visible = bl_true;
+    p_entity->p_ctx = &_enemy;
+
+    _EnemyInfo* p_enemy = p_entity->p_ctx;
 
     p_entity->pos = bl_vec2d_create(ENEMY_START_X, ENEMY_START_Y);
-    _enemy_rigidbody = bl_rigidbody_create(p_entity, PADDLE_MASS);
+
+    p_enemy->p_rigidbody = bl_rigidbody_create(PADDLE_MASS, p_entity);
 
     _next_sprite_pos = p_entity->pos;
 
-    p_entity->p_rigidbody = &_enemy_rigidbody;
+    p_enemy->p_collider = bl_collider_create_box(
+        paddle_get_collider_info(), BL_NULL, COLLIDER_ENEMY, p_entity);
 
-    _enemy_collider = paddle_get_collider(COLLIDER_ENEMY);
-    p_entity->p_collider = &_enemy_collider;
-
-    bl_entity_add_sprite(p_entity, bl_vec2d_zero(), BL_IMAGE_PLAYER_BLOCK);
+    p_enemy->p_sprite = bl_sprite_create(bl_vec2d_zero(), &p_entity->pos, BL_IMAGE_PLAYER_BLOCK);
 
     bl_register_event_handler(BL_EVENT_TYPE_MOVE_ENEMY, _move_enemy_event_handler);
 }
 
 static void _enemy_frame_update_callback(bl_Entity* p_entity) {
-    paddle_apply_move_force(p_entity, _enemy_get_force(p_entity));
-
+    _EnemyInfo* p_enemy = p_entity->p_ctx;
+    paddle_apply_move_force(p_enemy->p_rigidbody, _enemy_get_force(p_entity));
 }
 
 static void _enemy_destroy_callback(bl_Entity* p_entity) {
@@ -89,6 +101,6 @@ static void _enemy_destroy_callback(bl_Entity* p_entity) {
 static void _enemy_on_collision_callback(bl_Entity* p_entity_me, bl_Entity* p_entity_other) {
 }
 
-bl_EntityInfo get_enemy_entity_callbacks(void) {
+bl_EntityVTable get_enemy_entity_callbacks(void) {
     return _enemy_callback_info;
 }

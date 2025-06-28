@@ -19,7 +19,7 @@ bl_GuiWidget* bl_widget_get(bl_GuiWidgetInitInfo info) {
             bl_GuiWidget* p_widget = &_widgets[i].widget;
             p_widget->pos = info.pos;
             if(info.has_sprite) {
-                p_widget->sprite_info.p_sprite = bl_sprite_create(p_widget->pos, info.image_type);
+                p_widget->sprite_info.p_sprite = bl_sprite_create(p_widget->pos, &p_widget->pos, info.image_type);
             }
             p_widget->p_text = info.p_text;
             p_widget->update = info.on_update;

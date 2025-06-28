@@ -3,6 +3,7 @@
 #include "bl_gba.h"
 #include "bl_gba_image.h"
 #include "bl_image.h"
+#include "bl_math.h"
 #include "bl_sprite.h"
 #include "tonc_memdef.h"
 #include "tonc_types.h"
@@ -42,7 +43,7 @@ void bl_gba_sprite_init(void) {
     }
 }
 
-bl_Sprite* bl_gba_sprite_create(bl_Vec2D offset, bl_ImageType image_type) {
+bl_Sprite* bl_gba_sprite_create(bl_Vec2D offset, bl_Vec2D* p_pos, bl_ImageType image_type) {
     for (int i = 0; i < MAX_SPRITES; i++) {
         if (!_gba_sprite_pool[i].in_use) {
             bl_GbaSpritePoolEntry* p_gba_sprite = &_gba_sprite_pool[i];
@@ -54,9 +55,13 @@ bl_Sprite* bl_gba_sprite_create(bl_Vec2D offset, bl_ImageType image_type) {
             p_gba_sprite->sprite.set_position = _gba_sprite_set_position;
             p_gba_sprite->sprite.h_flip = bl_false;
             p_gba_sprite->sprite.hidden = bl_false;
+            p_gba_sprite->sprite.p_pos = p_pos;
 
             p_gba_sprite->in_use = bl_true;
-            //p_gba_sprite->sprite.set_position(&p_gba_sprite->sprite, pos);
+
+            p_gba_sprite->sprite.set_position(&p_gba_sprite->sprite, bl_vec2d_int_to_fixed(*p_pos));
+
+            p_gba_sprite->sprite.render(&p_gba_sprite->sprite);
 
             return &p_gba_sprite->sprite;
         }
@@ -73,7 +78,7 @@ void bl_gba_sprite_destroy(bl_Sprite* p_sprite) {
             bl_GbaImageData* p_data = p_sprite->p_image->p_platform_data;
             //bl_GbaSpritePoolEntry* p_entry = (bl_GbaSpritePoolEntry*)p_sprite->p_platform_data;
 
-            _indices = bl_unset_bit(_indices, p_data->graphic_attr.palette_bank_index);
+            _indices = bl_clear_bit(_indices, p_data->graphic_attr.palette_bank_index);
 
             //obj_hide(p_entry->p_attribute);
 
@@ -108,7 +113,7 @@ void bl_gba_sprite_flip(bl_Sprite* p_sprite) {
 void bl_gba_sprite_change_image(bl_Sprite* p_sprite, bl_ImageType image_type) {
     bl_GbaImageData* p_data = p_sprite->p_image->p_platform_data;
 
-    _indices = bl_unset_bit(_indices, p_data->graphic_attr.palette_bank_index);
+    _indices = bl_clear_bit(_indices, p_data->graphic_attr.palette_bank_index);
     p_data->graphic_attr.registered = bl_false;
 
     bl_image_destroy(p_sprite->p_image);
@@ -181,11 +186,10 @@ static void _gba_sprite_set_position(bl_Sprite* p_sprite, bl_Vec2D position) {
     obj_set_pos(p_entry->p_attribute, position.x, position.y);
 }
 
-// TODO, there's like 3 positions lol. this one wont even work bcuz it's going
-// to be a different sprite every time even if it's the same on cuz like, you
-// can't set the position like that. THIS should be screen pos tho
-
 static void _gba_sprite_update(bl_Sprite* p_sprite) {
+    //_gba_sprite_set_position(p_sprite, *p_sprite->p_pos);
+    _gba_sprite_set_position(p_sprite, bl_vec2d_fixed_to_int(*p_sprite->p_pos));
+
     bl_GbaSpritePoolEntry* p_entry = (bl_GbaSpritePoolEntry*)p_sprite->p_platform_data;
     if(p_sprite->hidden) {
         p_entry->p_attribute->attr0 |= ATTR0_HIDE;
@@ -200,5 +204,6 @@ void bl_gba_sprite_update(void) {
             _gba_sprite_pool[i].sprite.update(&_gba_sprite_pool[i].sprite);
         }
     }
+
     oam_copy(oam_mem, _obj_buffer, 128);
 }

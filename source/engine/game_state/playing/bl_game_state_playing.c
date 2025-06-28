@@ -16,8 +16,6 @@ void bl_game_state_playing_entry_cb(void* context) {
 }
 
 void bl_game_state_playing_update_cb(void* context) {
-    static bl_Entity* valid_entities[BL_MAX_ACTIVE_ENTITIES] = {0};
-
     bl_u32 valid_entity_num = 0;
     bl_u32 entity_len;
     bl_Entity* p_entity_array;
@@ -26,12 +24,7 @@ void bl_game_state_playing_update_cb(void* context) {
 
     p_entity_array = bl_get_entity_array(&entity_len);
 
-    for(bl_u32 i = 0; i < entity_len; i++) {
-        if(p_entity_array[i].p_rigidbody) {
-            bl_rigidbody_update(p_entity_array[i].p_rigidbody, BL_FIXED_SCALE_FACTOR/60);
-            valid_entities[valid_entity_num++] = &p_entity_array[i];
-        }
-    }
+    bl_rigidbody_update(BL_FIXED_SCALE_FACTOR/60);
 
     bl_collider_update(p_entity_array, entity_len);
     bl_level_frame();

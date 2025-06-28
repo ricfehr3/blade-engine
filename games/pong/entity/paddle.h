@@ -7,19 +7,14 @@
 
 #define PADDLE_MASS 100
 
-void paddle_apply_move_force(bl_Entity* p_entity, bl_fixed force_x);
+void paddle_apply_move_force(bl_RigidBody* p_body, bl_fixed force_x);
 
-static inline bl_CollisionInfo paddle_get_collider(bl_u32 type) {
-    bl_CollisionInfo collider = {
-        .info.box.offset = {
-            .x = BL_INT_TO_FIXED(32),
-            .y = BL_INT_TO_FIXED(7)
-        },
-        .shape = BL_COLLISION_SHAPE_BOX,
-        .on_collision_callback = BL_NULL,
-        .type = type,
+static inline bl_CollisionBoxInfo paddle_get_collider_info(void) {
+    bl_CollisionBoxInfo collision_info = {
+        .offset = bl_vec2d_create(BL_INT_TO_FIXED(32), BL_INT_TO_FIXED(7)),
     };
-    return collider;
+
+    return collision_info;
 }
 
 #endif // _PADDLE_H_

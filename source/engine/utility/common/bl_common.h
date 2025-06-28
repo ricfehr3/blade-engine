@@ -217,7 +217,7 @@ static inline bl_u32 bl_set_bit(bl_u32 value, bl_u8 bit) {
     return value | (1U << bit);
 }
 
-static inline bl_u32 bl_unset_bit(bl_u32 value, bl_u8 bit) {
+static inline bl_u32 bl_clear_bit(bl_u32 value, bl_u8 bit) {
     return value & ~(1U << bit);
 }
 

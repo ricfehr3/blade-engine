@@ -1,4 +1,6 @@
+#include "bl_entity.h"
 #include "bl_level.h"
+#include "bl_math.h"
 #include "pong.h"
 #include "ball.h"
 
@@ -16,7 +18,11 @@
 #define BALL_START_X BL_INT_TO_FIXED(BL_SCREEN_WIDTH  / 2)
 #define BALL_START_Y BL_INT_TO_FIXED(BL_SCREEN_HEIGHT / 2)
 
-static bl_Vec2D _ball_velocity;
+BL_STRUCT _BallInfo {
+    bl_Vec2D vel;
+    bl_Collider* p_collider;
+    bl_Sprite* p_sprite;
+} _BallInfo;
 
 static void _restart_level(void);
 static void _push_move_event(bl_Entity* p_entity);
@@ -26,19 +32,9 @@ static void _ball_init_callback(bl_Entity* p_entity);
 static void _ball_frame_update_callback(bl_Entity* p_entity);
 static void _ball_destroy_callback(bl_Entity* p_entity);
 
-static void _ball_on_collision_callback(bl_Entity* p_entity_me, bl_Entity* p_entity_other);
+static void _ball_on_collision_callback(bl_Collider* p_collider_me, bl_Collider* p_collider_other);
 
-static const bl_CollisionInfo _ball_collider = {
-    .info.box.offset = {
-        .x = BL_INT_TO_FIXED(8),
-        .y = BL_INT_TO_FIXED(8)
-    },
-    .shape = BL_COLLISION_SHAPE_BOX,
-    .on_collision_callback = _ball_on_collision_callback,
-    .type = COLLIDER_BALL,
-};
-
-static bl_EntityInfo _ball_callback_info = {
+static bl_EntityVTable _ball_callback_info = {
     .init_cb = _ball_init_callback,
     .frame_update_cb = _ball_frame_update_callback,
     .destroy_cb = _ball_destroy_callback,
@@ -66,36 +62,55 @@ static void _push_noise_event(void) {
     bl_push_event(event);
 }
 
+// TODO: figure out a standard data structure for object pools and use it here so you
+// can have multiple entities or in some way allocate memory for p_entity->p_ctx.
+// Not sure if it would make sense for every entity to have a pool that you configure?
+// Like 10 coin spots for on screen coins but one player?
+static _BallInfo _ball;
+
 static void _ball_init_callback(bl_Entity* p_entity) {
-    _ball_velocity = bl_vec2d_create(0, BL_INT_TO_FIXED(1));
+    p_entity->p_ctx = &_ball;
 
-    p_entity->visible = bl_true;
+    _BallInfo* p_ball = (_BallInfo*)p_entity->p_ctx;
 
+    //p_ball->vel = bl_vec2d_create(BL_INT_TO_FIXED(1), BL_INT_TO_FIXED(1));
+    p_ball->vel = bl_vec2d_create(0, BL_INT_TO_FIXED(1));
     p_entity->pos = bl_vec2d_create(BALL_START_X, BALL_START_Y);
 
-    p_entity->p_collider = &_ball_collider;
+    bl_CollisionBoxInfo box = { bl_vec2d_create(BL_INT_TO_FIXED(8), BL_INT_TO_FIXED(8)) };
+    p_ball->p_collider = bl_collider_create_box(box, _ball_on_collision_callback, COLLIDER_BALL, p_entity);
 
-    bl_entity_add_sprite(p_entity, bl_vec2d_zero(), BL_IMAGE_SMILE_BALL);
+    p_ball->p_sprite = bl_sprite_create(bl_vec2d_zero(), &p_entity->pos, BL_IMAGE_SMILE_BALL);
 }
 
-static bl_bool _ball_in_bounds_y(bl_Entity* p_entity, bl_fixed velocity_y) {
+// TODO, combine logic with other ball in bounds function, or better yet, make the walls colliders
+// and assign callbacks
+static bl_bool _ball_in_bounds_y(bl_Entity* p_entity) {
+    _BallInfo* p_ball = (_BallInfo*)p_entity->p_ctx;
+
     return BL_FIXED_TO_INT(p_entity->pos.y) >= 0 &&
-        BL_FIXED_TO_INT(p_entity->pos.y + p_entity->p_collider->info.box.offset.y + velocity_y) <=
+        BL_FIXED_TO_INT(p_entity->pos.y + p_ball->p_collider->info.box.offset.y + p_ball->vel.y) <=
         BL_SCREEN_HEIGHT;
 }
 
-static bl_bool _ball_in_bounds_x(bl_Entity* p_entity, bl_fixed velocity_x) {
+static bl_bool _ball_in_bounds_x(bl_Entity* p_entity) {
+    _BallInfo* p_ball = (_BallInfo*)p_entity->p_ctx;
+
     return BL_FIXED_TO_INT(p_entity->pos.x) >= 0 &&
-        BL_FIXED_TO_INT(p_entity->pos.x + p_entity->p_collider->info.box.offset.x + velocity_x) <=
+        BL_FIXED_TO_INT(p_entity->pos.x + p_ball->p_collider->info.box.offset.x + p_ball->vel.x) <=
         BL_SCREEN_WIDTH;
 }
 
 static void _ball_frame_update_callback(bl_Entity* p_entity) {
-    if(!_ball_in_bounds_x(p_entity, _ball_velocity.x)) {
-        _ball_velocity.x = -_ball_velocity.x;
+    _BallInfo* p_ball = (_BallInfo*)p_entity->p_ctx;
+
+    if(!_ball_in_bounds_x(p_entity)) {
+        p_ball->vel.x = -p_ball->vel.x;
     }
 
-    if(!_ball_in_bounds_y(p_entity, _ball_velocity.y)) {
+    if(!_ball_in_bounds_y(p_entity)) {
+        p_ball->vel.y = -p_ball->vel.y;
+        /*
         bl_Event event_increase_score = {
             .param1.integer = 1,
             .type = BL_EVENT_TYPE_INCREASE_SCORE,
@@ -110,66 +125,67 @@ static void _ball_frame_update_callback(bl_Entity* p_entity) {
         bl_push_event(event_increase_score);
 
         _restart_level();
+        */
     }
 
-    p_entity->pos.x += _ball_velocity.x;
-    p_entity->pos.y += _ball_velocity.y;
+    p_entity->pos = bl_vec2d_add(p_entity->pos, p_ball->vel);
 
     _push_move_event(p_entity);
 }
 
 static void _ball_destroy_callback(bl_Entity* p_entity) {
-    p_entity->pos.x = 0;
-    p_entity->pos.y = 0;
+    _BallInfo* p_ball = (_BallInfo*)p_entity->p_ctx;
+
+    bl_sprite_destroy(p_ball->p_sprite);
+    bl_collider_destroy(p_ball->p_collider);
 }
 
-static inline bl_fixed _get_paddle_halfway_point(bl_Entity* p_entity_me, bl_Entity* p_entity_other) {
-    return p_entity_other->pos.x + (p_entity_other->p_collider->info.box.offset.x / 2);
+static inline bl_fixed _get_paddle_halfway_point(bl_Collider* p_collider_me, bl_Collider* p_collider_other) {
+    return p_collider_other->p_entity->pos.x + (p_collider_other->info.box.offset.x / 2);
 }
 
-static void _ball_on_collision_callback(bl_Entity* p_entity_me, bl_Entity* p_entity_other) {
-    if(p_entity_me->p_collider->type == COLLIDER_BALL &&
-        (p_entity_other->p_collider->type == COLLIDER_PLAYER ||
-        p_entity_other->p_collider->type == COLLIDER_ENEMY))  {
+static void _ball_on_collision_callback(bl_Collider* p_collider_me, bl_Collider* p_collider_other) {
+    if(p_collider_me->type == COLLIDER_BALL &&
+        (p_collider_other->type == COLLIDER_PLAYER ||
+        p_collider_other->type == COLLIDER_ENEMY))  {
 
         static const bl_fixed y_speed_increase = BL_FIXED_SCALE_FACTOR / 16;
+        bl_u32 y_me = p_collider_me->p_entity->pos.y;
+        bl_u32 y_other = p_collider_other->p_entity->pos.y;
+        bl_u32 y_bound = p_collider_other->info.box.offset.y;
 
-        if(p_entity_me->pos.y >
-           p_entity_other->pos.y -
-           p_entity_other->p_collider->info.box.offset.y &&
-           p_entity_other->p_collider->type == COLLIDER_PLAYER)  {
-            p_entity_me->pos.y =
-                p_entity_other->pos.y -
-                p_entity_other->p_collider->info.box.offset.y - BL_INT_TO_FIXED(1);
+        if(y_me > y_other - y_bound &&
+           p_collider_other->type == COLLIDER_PLAYER)  {
+            y_me = y_other - y_bound - BL_INT_TO_FIXED(1);
         }
 
-        if(p_entity_me->pos.y <
-           p_entity_other->pos.y &&
-           p_entity_other->p_collider->type == COLLIDER_ENEMY)  {
-            p_entity_me->pos.y =
-                p_entity_other->pos.y +
-                p_entity_me->p_collider->info.box.offset.y + BL_INT_TO_FIXED(1);
+        if(y_me < y_other &&
+           p_collider_other->type == COLLIDER_ENEMY)  {
+            // TODO: see if this can be replaced with y_bound
+            y_me = y_other + p_collider_me->info.box.offset.y + BL_INT_TO_FIXED(1);
         }
 
-        _ball_velocity.y = -_ball_velocity.y;
+        _BallInfo* p_ball = (_BallInfo*)p_collider_me->p_entity->p_ctx;
 
-        if(bl_abs(_ball_velocity.y) + y_speed_increase > BL_INT_TO_FIXED(8)) {
-            _ball_velocity.y = bl_sign(_ball_velocity.y) * BL_INT_TO_FIXED(8);
+        p_ball->vel.y = -p_ball->vel.y;
+
+        if(bl_abs(p_ball->vel.y) + y_speed_increase > BL_INT_TO_FIXED(8)) {
+            p_ball->vel.y = bl_sign(p_ball->vel.y) * BL_INT_TO_FIXED(8);
         } else {
-            _ball_velocity.y += bl_sign(_ball_velocity.y) * y_speed_increase;
+            p_ball->vel.y += bl_sign(p_ball->vel.y) * y_speed_increase;
         }
 
-        bl_s32 distance = p_entity_me->pos.x - _get_paddle_halfway_point(p_entity_me, p_entity_other);
-        _ball_velocity.x += distance / 16;
+        bl_s32 distance = p_collider_me->p_entity->pos.x - _get_paddle_halfway_point(p_collider_me, p_collider_other);
+        p_ball->vel.x += distance / 16;
 
-        if(bl_abs(_ball_velocity.x) > BL_INT_TO_FIXED(BALL_MAX_SPEED_X)) {
-            _ball_velocity.x = bl_sign(_ball_velocity.x) * BL_INT_TO_FIXED(BALL_MAX_SPEED_X);
+        if(bl_abs(p_ball->vel.x) > BL_INT_TO_FIXED(BALL_MAX_SPEED_X)) {
+            p_ball->vel.x = bl_sign(p_ball->vel.x) * BL_INT_TO_FIXED(BALL_MAX_SPEED_X);
         }
 
         _push_noise_event();
     }
 }
 
-bl_EntityInfo get_ball_entity_callbacks(void) {
+bl_EntityVTable get_ball_entity_callbacks(void) {
     return _ball_callback_info;
 }

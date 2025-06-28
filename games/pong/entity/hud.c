@@ -1,3 +1,4 @@
+#include "bl_entity.h"
 #include BL_PLATFORM_HEADER_FILE
 
 #include "pong.h"
@@ -11,7 +12,7 @@ static void _hud_frame_update_callback(bl_Entity* p_entity);
 static void _hud_destroy_callback(bl_Entity* p_entity);
 static void _score_increment_event_handler(const bl_Event* p_event);
 
-static bl_EntityInfo _hud_callback_info = {
+static bl_EntityVTable _hud_callback_info = {
     .init_cb = _hud_init_callback,
     .frame_update_cb = _hud_frame_update_callback,
     .destroy_cb = _hud_destroy_callback,
@@ -38,14 +39,14 @@ static void _score_increment_event_handler(const bl_Event* p_event) {
         _score_player = 0;
         _score_enemy = 0;
     } else {
-        bl_printf("#{P:4,48}Enemy: %02u", _score_enemy);
-        bl_printf("#{P:4,80}Player: %02u", _score_player);
+        //bl_printf("#{P:4,48}Enemy: %02u", _score_enemy);
+        //bl_printf("#{P:4,80}Player: %02u", _score_player);
     }
 }
 
 static void _hud_init_callback(bl_Entity* p_entity) {
-	bl_printf("#{P:4,48}Enemy: %02u", _score_enemy);
-	bl_printf("#{P:4,80}Player: %02u", _score_player);
+	//bl_printf("#{P:4,48}Enemy: %02u", _score_enemy);
+	//bl_printf("#{P:4,80}Player: %02u", _score_player);
     bl_register_event_handler(BL_EVENT_TYPE_INCREASE_SCORE, _score_increment_event_handler);
 }
 
@@ -56,6 +57,6 @@ static void _hud_destroy_callback(bl_Entity* p_entity) {
     bl_erase_screen();
 }
 
-bl_EntityInfo get_hud_entity_callbacks(void) {
+bl_EntityVTable get_hud_entity_callbacks(void) {
     return _hud_callback_info;
 }

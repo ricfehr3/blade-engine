@@ -14,11 +14,6 @@
 #include "bl_common.h"
 #include "bl_math.h"
 
-#define BL_ENTITY_CALL(entity, fn_id, ctx)    \
-    do {                                      \
-        (entity).p_functions[(fn_id)]((ctx)); \
-    } while (0)
-
 /**
  * @brief Max number of active/tracked entities
  */
@@ -57,9 +52,7 @@ BL_STRUCT {
     bl_FrameEntityCallback frame_update_cb;
     /** Entity Destroy Callback */
     bl_DestroyEntityCallback destroy_cb;
-    /** Entity Unique Fucntions */
-    bl_FunctionPointer* p_functions;
-} bl_EntityInfo;
+} bl_EntityVTable;
 
 /**
  * @brief A struct holding information required for blade engine entities.
@@ -72,33 +65,34 @@ BL_STRUCT {
  */
 BL_STRUCT bl_Entity {
     /** Pointer to init/update/destroy callbacks for entity */
-    bl_EntityInfo info;
+    bl_EntityVTable vtable;
+
+    void* p_ctx;
 
     bl_Vec2D pos;
 
     // TODO: document, and make a list of these, or have a sprite
     // represent sprites of 0 - whatever number of sprites in a blob
     // or cluster of some sort idk, adaptable ya know.
-    bl_Sprite* p_sprite;
+    //bl_Sprite* p_sprite;
     // TODO: fix docs here
     /** Optional rigidbody information. See @ref bl_RigidBody info.
      *  A value of BL_NULL indicates no rigidbody. Rigidbody's are
      *  required for collisions. Sorry for the tight couples */
-    bl_RigidBody* p_rigidbody;
+    //bl_RigidBody* p_rigidbody;
 
     /** Optional rigidbody information. See @ref bl_RigidBody info.
      *  A value of BL_NULL indicates no rigidbody. Rigidbody's are
      *  required for collisions. Sorry for the tight couples */
-    const bl_Collider* p_collider;
+    //const bl_Collider* p_collider;
 
     /** Flag for if the entity will be rendered or not */
-    bl_bool visible;
+    //bl_bool visible;
 
     // An array of function pointers to run.
     // You put an enum in the header of your entity
     // and use those offsets to call functions unique
     // to that entity
-    bl_FunctionPointer* p_functions;
 } bl_Entity;
 
 /**
@@ -121,7 +115,7 @@ void bl_unload_entities(void);
  * the entities callback.
  * @returns bl_true if successful, false otherwise
  */
-bl_bool bl_load_entity(bl_EntityInfo entity_callback_info);
+bl_bool bl_load_entity(bl_EntityVTable entity_callback_info);
 
 /**
  * @brief Process update frame for loaded entities

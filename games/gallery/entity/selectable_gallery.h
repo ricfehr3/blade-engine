@@ -11,7 +11,7 @@ BL_STRUCT {
     } direction;
 } GalleryState;
 
-bl_EntityInfo get_selectable_gallery_entity_callbacks(void);
+bl_EntityVTable get_selectable_gallery_entity_callbacks(void);
 
 void set_selectable_gallery_autoplay(bl_bool autoplay);
 bl_bool get_selectable_gallery_auto(void);

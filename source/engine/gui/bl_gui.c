@@ -14,13 +14,13 @@ static void _destroy(bl_Entity* p_entity) {
     bl_widgets_destroy();
 }
 
-static bl_EntityInfo _gui_callback_info = {
+static bl_EntityVTable _gui_callback_info = {
     .init_cb = _init,
     .frame_update_cb = _update,
     .destroy_cb = _destroy,
 };
 
-bl_EntityInfo bl_gui_get_entity_info() {
+bl_EntityVTable bl_gui_get_entity_info() {
     return _gui_callback_info;
 }
 

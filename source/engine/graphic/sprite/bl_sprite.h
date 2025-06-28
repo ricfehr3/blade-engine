@@ -41,6 +41,8 @@ typedef struct bl_Sprite {
     /** Is the sprite hidden */
     bl_bool hidden;
 
+    bl_Vec2D* p_pos;
+
     /**
      * @brief Callback for render implementation
      * @param[in] Pointer to sprite to render, should be the struct it is in
@@ -68,7 +70,7 @@ typedef struct bl_Sprite {
  *
  * @return Pointer to newly created sprite
  */
-bl_Sprite* bl_sprite_create(bl_Vec2D offset, bl_ImageType image_type);
+bl_Sprite* bl_sprite_create(bl_Vec2D offset, bl_Vec2D* p_pos, bl_ImageType image_type);
 
 /**
  * @brief Destroy sprite

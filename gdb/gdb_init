@@ -33,13 +33,19 @@ file blade-engine.elf
 #b bl_sprite_init
 #b bl_gba_image_destroy
 #b _gba_sprite_render
-watch _indices
+#watch _indices
 #b ball.c:_ball_frame_update_callback
 #b level_0.c:_init
 #b ball.c:_restart_level
-b _change_level_event_handler
-watch _gba_sprite_pool[3].sprite
+#b _change_level_event_handler
+#watch _gba_sprite_pool[3].sprite
 #b ball.c:102
+#b _ball_init_callback
+#b _load_sprite
+#b bl_collider_update
+#b bl_collider_create_box
+b _ball_on_collision_callback
+#b bl_collider:36
 
 target remote localhost:2345
 

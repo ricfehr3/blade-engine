@@ -13,9 +13,9 @@ void bl_sprite_init(void) {
 #endif
 }
 
-bl_Sprite* bl_sprite_create(bl_Vec2D offset, bl_ImageType image_type) {
+bl_Sprite* bl_sprite_create(bl_Vec2D offset, bl_Vec2D* p_pos, bl_ImageType image_type) {
 #ifdef BL_PLATFORM_GBA
-    return bl_gba_sprite_create(offset, image_type);
+    return bl_gba_sprite_create(offset, p_pos, image_type);
 #endif
 }
 

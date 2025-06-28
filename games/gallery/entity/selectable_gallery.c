@@ -142,13 +142,13 @@ static void _gallery_image_frame_exit_callback(bl_Entity* p_entity) {
     _current_image_pair = 0;
 }
 
-static bl_EntityInfo _gallery_image_callback_info = {
+static bl_EntityVTable _gallery_image_callback_info = {
     .init_cb = _gallery_image_init_callback,
     .frame_update_cb = _gallery_image_frame_update_callback,
     .destroy_cb = _gallery_image_frame_exit_callback,
 };
 
-bl_EntityInfo get_selectable_gallery_entity_callbacks(void) {
+bl_EntityVTable get_selectable_gallery_entity_callbacks(void) {
     return _gallery_image_callback_info;
 }
 
