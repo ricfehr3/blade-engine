@@ -2,7 +2,7 @@ BASEDIR := $(realpath $(dir $(lastword $(MAKEFILE_LIST))))
 
 -include $(BASEDIR)/config.mk
 
-GAME ?= pong
+GAME ?= gallery
 ifeq ($(GAME),pong)
   -include $(BASEDIR)/games/pong/game_config.mk
 endif
@@ -60,6 +60,7 @@ ENGINEDIRS  := source/engine/audio                      \
                source/engine/physics/collider           \
                source/engine/physics/rigidbody          \
                source/engine/utility/common             \
+               source/engine/utility/pool               \
                source/engine/utility/queue              \
                source/engine/utility/random             \
                source/engine/utility/timer              \
