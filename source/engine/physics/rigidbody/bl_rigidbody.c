@@ -1,22 +1,13 @@
-#include "bl_rigidbody.h"
-
 #include "bl_common.h"
+
+#include "bl_rigidbody.h"
 #include "bl_entity.h"
 #include "bl_math.h"
+#include "bl_pool.h"
 
 #define BL_MAX_RIGIDBODIES 16
-bl_u32 _body_use_flag = 0;
-bl_RigidBody _body[BL_MAX_RIGIDBODIES] = {0};
 
-static inline bl_s32 get_free_offset(bl_u32 flag) {
-    bl_u32 i = 0;
-
-    do {
-        if(!bl_get_bit(flag, i)) return i;
-    } while(++i < BL_MAX_RIGIDBODIES);
-
-    return -1;
-}
+BL_DEFINE_POOL_TYPE(_gba_body, bl_RigidBody, BL_MAX_RIGIDBODIES);
 
 void bl_rigidbody_apply_force(bl_RigidBody* p_body, bl_Vec2D force) {
     if (p_body->mass > 0) {
@@ -26,10 +17,7 @@ void bl_rigidbody_apply_force(bl_RigidBody* p_body, bl_Vec2D force) {
 }
 
 bl_RigidBody* bl_rigidbody_create(bl_fixed mass, bl_Entity* p_entity) {
-    bl_u32 offset = get_free_offset(_body_use_flag);
-    _body_use_flag = bl_set_bit(_body_use_flag, offset);
-
-    bl_RigidBody* p_body =  &_body[offset];
+    bl_RigidBody* p_body = (bl_RigidBody*)bl_pool_get_free_entry(&_gba_body_pool);
 
     p_body->vel = bl_vec2d_zero();
     p_body->accel = bl_vec2d_zero();
@@ -40,20 +28,15 @@ bl_RigidBody* bl_rigidbody_create(bl_fixed mass, bl_Entity* p_entity) {
 }
 
 void bl_rigidbody_destroy(bl_RigidBody *p_body) {
-    for(bl_u32 i = 0; i < BL_MAX_RIGIDBODIES; i++) {
-        bl_RigidBody* p_b =  &_body[get_free_offset(_body_use_flag)];
-        if(p_b == p_body) {
-            _body_use_flag = bl_clear_bit(_body_use_flag, i);
-            return;
-        }
-    }
+    bl_pool_release_entry(&_gba_body_pool, p_body);
 }
 
 void bl_rigidbody_update(bl_fixed dt) {
-    for(bl_u32 i = 0; i < BL_MAX_RIGIDBODIES; i++) {
-        if(!bl_get_bit(_body_use_flag, i)) continue;
+    bl_PoolIterator it = bl_pool_iterator_init(&_gba_body_pool);
+    void* p_entry;
 
-        bl_RigidBody* p_body = &_body[i];
+    while((p_entry = bl_pool_iterator_next(&it))) {
+        bl_RigidBody* p_body = (bl_RigidBody*)p_entry;
 
         // Update velocity
         p_body->vel.x += bl_fixed_mul(p_body->accel.x, dt);
@@ -66,4 +49,8 @@ void bl_rigidbody_update(bl_fixed dt) {
         // Reset acceleration (forces are applied per update step)
         p_body->accel = bl_vec2d_zero();
     }
+}
+
+void bl_rigidbody_init(void) {
+    bl_pool_init(&_gba_body_pool);
 }

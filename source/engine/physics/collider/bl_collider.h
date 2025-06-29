@@ -42,7 +42,7 @@ BL_STRUCT bl_Collider {
     bl_Entity* p_entity;
 } bl_Collider;
 
-void bl_collision_init(void);
+void bl_collider_init(void);
 
 bl_Collider* bl_collider_create_box(bl_CollisionBoxInfo info,
                                     bl_OnCollisionCallback collision_callback,

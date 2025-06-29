@@ -58,6 +58,8 @@ static void _change_level_event_handler(const bl_Event* p_event) {
     bl_init_entities();
     bl_sprite_init();
     bl_image_init();
+    bl_collider_init();
+    bl_rigidbody_init();
 
     _current_level = p_event->param1.integer;
 

@@ -1,5 +1,6 @@
-#include "bl_collider.h"
 #include "bl_common.h"
+
+#include "bl_collider.h"
 #include "bl_entity.h"
 #include "bl_math.h"
 #include "bl_pool.h"
@@ -10,7 +11,7 @@ static bl_bool _is_collision(bl_Collider* A, bl_Collider* B);
 
 BL_DEFINE_POOL_TYPE(_gba_collider, bl_Sprite, BL_MAX_COLLIDERS);
 
-void bl_collision_init(void) {
+void bl_collider_init(void) {
     bl_pool_init(&_gba_collider_pool);
 }
 

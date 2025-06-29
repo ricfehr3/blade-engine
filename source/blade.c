@@ -8,6 +8,8 @@
 #include "bl_sprite.h"
 #include "bl_timer.h"
 #include "bl_platform_interface.h"
+#include "engine/physics/collider/bl_collider.h"
+#include "engine/physics/rigidbody/bl_rigidbody.h"
 
 void bl_init(void) {
     bl_init_entities();
@@ -18,6 +20,8 @@ void bl_init(void) {
     bl_frame_timers_init();
     bl_platform_init();
     bl_random_init();
+    bl_collider_init();
+    bl_rigidbody_init();
 }
 
 void bl_run(void) {

@@ -27,6 +27,7 @@ void bl_game_state_playing_update_cb(void* context) {
     bl_rigidbody_update(BL_FIXED_SCALE_FACTOR/60);
 
     bl_collider_update(p_entity_array, entity_len);
+
     bl_level_frame();
 }
 
