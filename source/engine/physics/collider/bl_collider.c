@@ -1,43 +1,38 @@
 #include "bl_collider.h"
 #include "bl_common.h"
 #include "bl_entity.h"
-#include "bl_gba.h"
 #include "bl_math.h"
-#include "bl_sin_cos_lookup.h"
+#include "bl_pool.h"
 
 static bl_bool _is_collision(bl_Collider* A, bl_Collider* B);
 
 #define BL_MAX_COLLIDERS 16
 
-bl_u32 _collider_use_flag = 0;
-bl_Collider _colliders[BL_MAX_COLLIDERS] = {0};
-
-static inline bl_s32 get_free_offset(bl_u32 flag) {
-    bl_u32 i = 0;
-
-    do {
-        if(!bl_get_bit(flag, i)) return i;
-    } while(++i < BL_MAX_COLLIDERS);
-
-    return -1;
-}
+BL_DEFINE_POOL_TYPE(_gba_collider, bl_Sprite, BL_MAX_COLLIDERS);
 
 void bl_collision_init(void) {
-    _collider_use_flag = 0;
-    BL_MEMSET(_colliders, 0, sizeof(bl_Collider) * BL_MAX_COLLIDERS);
+    bl_pool_init(&_gba_collider_pool);
 }
 
 void bl_collider_update(bl_Entity* p_entities, bl_u32 len) {
-    for(bl_u32 i = 0; i < BL_MAX_COLLIDERS; i++) {
-        if(!bl_get_bit(_collider_use_flag, i)) continue;
-        for(bl_u32 j = BL_MAX_COLLIDERS; j >= i + 1; j--) {
-            if(!bl_get_bit(_collider_use_flag, j)) continue;
-            if(_is_collision(&_colliders[i], &_colliders[j])) {
-                if(_colliders[i].on_collision_callback) {
-                    _colliders[i].on_collision_callback(&_colliders[i], &_colliders[j]);
+    bl_PoolIterator a_itr = bl_pool_iterator_init(&_gba_collider_pool);
+    void* p_a_entry;
+
+    while ((p_a_entry = bl_pool_iterator_next(&a_itr))) {
+        bl_Collider* p_a_collider = (bl_Collider*)p_a_entry;
+        void* p_b_entry;
+
+        bl_PoolIterator b_itr = bl_pool_iterator_init(&_gba_collider_pool);
+        while ((p_b_entry = bl_pool_iterator_prev(&b_itr))) {
+            if(p_b_entry == p_a_entry) break;
+
+            bl_Collider* p_b_collider = (bl_Collider*)p_b_entry;
+            if(_is_collision(p_a_collider, p_b_collider)) {
+                if(p_a_collider->on_collision_callback) {
+                    p_a_collider->on_collision_callback(p_a_collider, p_b_collider);
                 }
-                if(_colliders[j].on_collision_callback) {
-                    _colliders[j].on_collision_callback(&_colliders[j], &_colliders[i]);
+                if(p_b_collider->on_collision_callback) {
+                    p_b_collider->on_collision_callback(p_b_collider, p_a_collider);
                 }
             }
         }
@@ -48,10 +43,7 @@ bl_Collider* bl_collider_create_box(bl_CollisionBoxInfo info,
                                     bl_OnCollisionCallback collision_callback,
                                     bl_u32 type,
                                     bl_Entity* p_entity) {
-    bl_u32 offset = get_free_offset(_collider_use_flag);
-    _collider_use_flag = bl_set_bit(_collider_use_flag, offset);
-
-    bl_Collider* p_collider =  &_colliders[offset];
+    bl_Collider* p_collider = (bl_Collider*)bl_pool_get_free_entry(&_gba_collider_pool);
 
     p_collider->info.box = info;
     p_collider->shape = BL_COLLISION_SHAPE_BOX;
@@ -66,10 +58,7 @@ bl_Collider* bl_collider_create_circle(bl_CollisionCircleInfo info,
                                        bl_OnCollisionCallback collision_callback,
                                        bl_u32 type,
                                        bl_Entity* p_entity) {
-    bl_u32 offset = get_free_offset(_collider_use_flag);
-    _collider_use_flag = bl_set_bit(_collider_use_flag, offset);
-
-    bl_Collider* p_collider =  &_colliders[offset];
+    bl_Collider* p_collider = (bl_Collider*)bl_pool_get_free_entry(&_gba_collider_pool);
 
     p_collider->info.circle = info;
     p_collider->shape = BL_COLLISION_SHAPE_CIRCLE;
@@ -81,14 +70,7 @@ bl_Collider* bl_collider_create_circle(bl_CollisionCircleInfo info,
 }
 
 void bl_collider_destroy(bl_Collider* p_collider) {
-    // TODO: This is stinky. You know it is, when you abstract the pool into a data type fix this
-    for(bl_u32 i = 0; i < BL_MAX_COLLIDERS; i++) {
-        bl_Collider* p_c =  &_colliders[get_free_offset(_collider_use_flag)];
-        if(p_c == p_collider) {
-            _collider_use_flag = bl_clear_bit(_collider_use_flag, i);
-            return;
-        }
-    }
+    bl_pool_release_entry(&_gba_collider_pool, p_collider);
 }
 
 static bl_bool _is_collision(bl_Collider* A, bl_Collider* B) {

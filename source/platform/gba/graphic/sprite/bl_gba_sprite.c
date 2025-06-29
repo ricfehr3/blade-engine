@@ -8,6 +8,8 @@
 #include "tonc_memdef.h"
 #include "tonc_types.h"
 
+#define BL_MAX_SPRITES 8
+
 static void _load_sprite(bl_Sprite* p_sprite);
 static void _register_object_graphic_attribute(bl_ObjectGraphicAttribute* p_attr);
 
@@ -20,7 +22,7 @@ BL_STRUCT bl_GbaSpriteCtx {
     OBJ_ATTR* p_attribute;
 } bl_GbaSpriteCtx;
 
-BL_DEFINE_POOL_TYPE(_gba_sprite, bl_Sprite, bl_GbaSpriteCtx, MAX_SPRITES);
+BL_DEFINE_POOL_TYPE_WITH_CONTEXT(_gba_sprite, bl_Sprite, bl_GbaSpriteCtx, BL_MAX_SPRITES);
 
 OBJ_ATTR _obj_buffer[128] = {0};
 
@@ -109,7 +111,7 @@ static void _load_sprite(bl_Sprite* p_sprite) {
 }
 
 static bl_s32 _get_open_index() {
-    for(bl_u32 i = 0; i < MAX_SPRITES; i++) {
+    for(bl_u32 i = 0; i < BL_MAX_SPRITES; i++) {
         bl_bool set = bl_get_bit(_indices, i);
         if(!set) {
             _indices = bl_set_bit(_indices, i);
