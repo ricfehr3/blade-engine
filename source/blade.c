@@ -8,8 +8,8 @@
 #include "bl_sprite.h"
 #include "bl_timer.h"
 #include "bl_platform_interface.h"
-#include "engine/physics/collider/bl_collider.h"
-#include "engine/physics/rigidbody/bl_rigidbody.h"
+#include "bl_collider.h"
+#include "bl_rigidbody.h"
 
 void bl_init(void) {
     bl_collider_init();

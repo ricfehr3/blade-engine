@@ -1,6 +1,9 @@
+#include "bl_common.h"
 #include "bl_entity.h"
 #include "bl_level.h"
 #include "bl_math.h"
+#include "bl_pool.h"
+#include "bl_random.h"
 #include "pong.h"
 #include "ball.h"
 
@@ -62,19 +65,14 @@ static void _push_noise_event(void) {
     bl_push_event(event);
 }
 
-// TODO: figure out a standard data structure for object pools and use it here so you
-// can have multiple entities or in some way allocate memory for p_entity->p_ctx.
-// Not sure if it would make sense for every entity to have a pool that you configure?
-// Like 10 coin spots for on screen coins but one player?
-static _BallInfo _ball;
+BL_DEFINE_POOL_TYPE(_ball, _BallInfo, 4);
 
 static void _ball_init_callback(bl_Entity* p_entity) {
-    p_entity->p_ctx = &_ball;
+    p_entity->p_ctx = bl_pool_get_free_entry(&_ball_pool);
 
     _BallInfo* p_ball = (_BallInfo*)p_entity->p_ctx;
 
-    //p_ball->vel = bl_vec2d_create(BL_INT_TO_FIXED(1), BL_INT_TO_FIXED(1));
-    p_ball->vel = bl_vec2d_create(0, BL_INT_TO_FIXED(1));
+    p_ball->vel = bl_vec2d_create(bl_random_fixed_get(), BL_INT_TO_FIXED(1));
     p_entity->pos = bl_vec2d_create(BALL_START_X, BALL_START_Y);
 
     bl_CollisionBoxInfo box = { bl_vec2d_create(BL_INT_TO_FIXED(8), BL_INT_TO_FIXED(8)) };
@@ -110,22 +108,6 @@ static void _ball_frame_update_callback(bl_Entity* p_entity) {
 
     if(!_ball_in_bounds_y(p_entity)) {
         p_ball->vel.y = -p_ball->vel.y;
-        /*
-        bl_Event event_increase_score = {
-            .param1.integer = 1,
-            .type = BL_EVENT_TYPE_INCREASE_SCORE,
-        };
-
-        if(p_entity->pos.y > BL_SCREEN_HEIGHT / 2) {
-            event_increase_score.param2.boolean = false;
-        } else {
-            event_increase_score.param2.boolean = true;
-        }
-
-        bl_push_event(event_increase_score);
-
-        _restart_level();
-        */
     }
 
     p_entity->pos = bl_vec2d_add(p_entity->pos, p_ball->vel);
@@ -138,6 +120,8 @@ static void _ball_destroy_callback(bl_Entity* p_entity) {
 
     bl_sprite_destroy(p_ball->p_sprite);
     bl_collider_destroy(p_ball->p_collider);
+
+    bl_pool_release_entry(&_ball_pool, p_ball);
 }
 
 static inline bl_fixed _get_paddle_halfway_point(bl_Collider* p_collider_me, bl_Collider* p_collider_other) {

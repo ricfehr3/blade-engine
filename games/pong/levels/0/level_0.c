@@ -53,6 +53,9 @@ static void _init(void* context) {
 
     bl_load_entity(get_player_entity_callbacks());
     bl_load_entity(get_ball_entity_callbacks());
+    bl_load_entity(get_ball_entity_callbacks());
+    bl_load_entity(get_ball_entity_callbacks());
+    bl_load_entity(get_ball_entity_callbacks());
     //bl_load_entity(get_hud_entity_callbacks());
     bl_load_entity(get_enemy_entity_callbacks());
 }

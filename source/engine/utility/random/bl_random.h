@@ -22,5 +22,10 @@ void bl_random_init(void);
  * @return psuedo-random number from the random table
  */
 bl_u8 bl_random_get(void);
+/**
+ * @brief Get a random number 0 - 1 as fixed point
+ * @return psuedo-random number between 0.0 and 1.0 as fixed point
+ */
+bl_fixed bl_random_fixed_get(void);
 
 #endif // _BL_RANDOM_H_

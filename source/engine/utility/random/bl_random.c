@@ -48,3 +48,7 @@ bl_u8 bl_random_get(void) {
 
     return _random_table[_random_index];
 }
+
+bl_fixed bl_random_fixed_get(void) {
+    return BL_INT_TO_FIXED(bl_random_get()) / BL_RANDOM_TABLE_LEN;
+}
