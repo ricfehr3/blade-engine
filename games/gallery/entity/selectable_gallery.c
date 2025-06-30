@@ -17,15 +17,6 @@ static void _gallery_image_frame_update_callback(bl_Entity* p_entity);
 static void _transition_timer_callback(void* p_context);
 
 static const bl_u32 _wait_frames_default = 120;
-static bl_u32 _wait_frames;
-static bl_u32 _image_count = 0;
-static bl_u32 _image_count_max = 0;
-
-static bl_FrameTimer* _p_transition_timer;
-static bl_Image* _p_image_current;
-//static bl_Image* _p_image_next;
-static bl_ImageType _current_image_pair = 0; // TODO: maybe make this it's own "first image" variable
-static bl_FrameTimer* _p_wait_timer;
 
 typedef enum {
     TRANSITION_STATE_FADE_IN,
@@ -33,85 +24,113 @@ typedef enum {
     TRANSITION_STATE_MAX,
 } TransitionState;
 
-static TransitionState _current_transition_state = TRANSITION_STATE_FADE_IN;
+typedef enum {
+    GALLERY_DIR_FORWARD,
+    GALLERY_DIR_BACKWARD,
+} GalleryDir;
 
-static GalleryState _g_state;
-static bl_bool _autoplay = bl_false;
+
+BL_STRUCT _GalleryInfo {
+    bl_u32 wait_frames;
+    bl_u32 image_count;
+    bl_u32 image_count_max;
+
+    bl_FrameTimer* p_transition_timer;
+    bl_FrameTimer* p_wait_timer;
+
+    bl_Image* p_image_current;
+    bl_u32 itr;
+
+    bl_u32* images;
+
+    bl_bool autoplay;
+
+    GalleryDir dir;
+
+    TransitionState current_transition_state;
+} _GalleryInfo;
+
+static _GalleryInfo _g_info;
 
 static void _wait_timer_callback(void* p_context) {
-    ((GalleryState*)_p_transition_timer->p_context)->direction = GALLERY_FORWARD;
-    bl_frame_timer_restart(_p_transition_timer);
+    _GalleryInfo* p_info = p_context;
+    p_info->dir = GALLERY_DIR_FORWARD;
+    bl_frame_timer_restart(p_info->p_transition_timer);
 }
 
 static void _gallery_image_init_callback(bl_Entity* p_entity) {
-    _image_count = 0;
-    _wait_frames = _wait_frames_default;
-    _autoplay = bl_false;
+    p_entity->p_ctx = &_g_info;
+
+    _GalleryInfo* p_info = p_entity->p_ctx;
+
+    p_info->image_count = 0;
+    p_info->wait_frames = _wait_frames_default;
+    p_info->autoplay = bl_false;
+    p_info->dir = GALLERY_DIR_FORWARD;
+    p_info->current_transition_state = TRANSITION_STATE_FADE_IN;
 
     //REG_BLDCNT= BLD_ALL | BLD_WHITE;
     REG_BLDCNT= BLD_ALL | BLD_BLACK;
 
-    _g_state.direction = GALLERY_BACKWARD;
+    p_info->dir = GALLERY_DIR_BACKWARD;
 
-    // passing as a context for fun, idk I could just use the static state but eh, lets try it
-    _p_transition_timer = bl_frame_timer_get(1, _transition_timer_callback, &_g_state);
+    p_info->images = _image_pairs;
 
-    _p_image_current = bl_image_create(_image_pairs[_current_image_pair].hi_res);
-    _p_image_current->img_load(_p_image_current);
+    p_info->p_transition_timer = bl_frame_timer_get(1, _transition_timer_callback, p_info);
 
-    _p_wait_timer = bl_frame_timer_get(_wait_frames, _wait_timer_callback, BL_NULL);
+    p_info->p_image_current = bl_image_create(p_info->images[p_info->itr++]);
+    p_info->p_image_current->img_load(p_info->p_image_current);
+
+    p_info->p_wait_timer = bl_frame_timer_get(p_info->wait_frames, _wait_timer_callback, p_info);
 }
 
 // fade in/out depending on context "state"
 static void _transition_timer_callback(void* p_context) {
+    _GalleryInfo* p_info = p_context;
+
+    // TODO should probably make these entity specifc
     static u32 transition_blend = 0;
     static u32 scalar = 32; // gotta be bigger than 16, 0xf
 
-    GalleryState* p_state = (GalleryState*)p_context;
-
-    switch(_current_transition_state) {
+    switch(p_info->current_transition_state) {
         case TRANSITION_STATE_FADE_IN:
             transition_blend++;
 
             if(transition_blend >= scalar) {
                 REG_BLDY = 0xf;
 
-                _p_image_current->img_unload(_p_image_current);
+                p_info->p_image_current->img_unload(p_info->p_image_current);
 
-                // IDEA: maybe make an iterator that includes a range and it does
-                // these checks for > 0 and stuff in it. need it a lot
+                bl_ImageType next_image;
 
-                bl_ImageType _next_image_pair;
-
-                if(p_state->direction == GALLERY_FORWARD) {
-                    _next_image_pair = (_current_image_pair + 1) % IMAGE_PAIR_NUM;
+                if(p_info->dir == GALLERY_DIR_FORWARD) {
+                    next_image = (p_info->itr + 1) % IMAGE_PAIR_NUM;
                 } else {
-                    _next_image_pair = _current_image_pair == 0 ? IMAGE_PAIR_NUM - 1 : (_current_image_pair - 1);
+                    next_image = p_info->itr == 0 ? IMAGE_PAIR_NUM - 1 : (p_info->itr - 1);
                 }
 
-                _current_image_pair = _next_image_pair;
+                p_info->p_image_current = bl_image_create(p_info->images[next_image]);
+                p_info->p_image_current->img_load(p_info->p_image_current);
 
-                _p_image_current = bl_image_create(_image_pairs[_current_image_pair].hi_res);
-                _p_image_current->img_load(_p_image_current);
-
-                _current_transition_state = TRANSITION_STATE_FADE_OUT;
+                p_info->itr = next_image;
+                p_info->current_transition_state = TRANSITION_STATE_FADE_OUT;
             }
 
-            bl_frame_timer_restart(_p_transition_timer);
+            bl_frame_timer_restart(p_info->p_transition_timer);
             break;
         case TRANSITION_STATE_FADE_OUT:
             transition_blend--;
 
             if(transition_blend <= 0) {
                 REG_BLDY = 0x00;
-                _current_transition_state = TRANSITION_STATE_FADE_IN;
+                p_info->current_transition_state = TRANSITION_STATE_FADE_IN;
 
-                bl_frame_timer_restart(_p_wait_timer);
+                bl_frame_timer_restart(p_info->p_wait_timer);
 
                 break;
             }
 
-            bl_frame_timer_restart(_p_transition_timer);
+            bl_frame_timer_restart(p_info->p_transition_timer);
             break;
         default:
             break;
@@ -120,26 +139,31 @@ static void _transition_timer_callback(void* p_context) {
     REG_BLDY = transition_blend / (scalar / 16);
 }
 
-static void _gallery_image_selectable(void) {
+static void _gallery_image_selectable(_GalleryInfo* p_info) {
     if(bl_key_tri_horz() == 1) {
-        ((GalleryState*)_p_transition_timer->p_context)->direction = GALLERY_FORWARD;
-        bl_frame_timer_restart(_p_transition_timer);
+        p_info->dir = GALLERY_DIR_FORWARD;
+        bl_frame_timer_restart(p_info->p_transition_timer);
     } else if(bl_key_tri_horz() == -1) {
-        ((GalleryState*)_p_transition_timer->p_context)->direction = GALLERY_BACKWARD;
-        bl_frame_timer_restart(_p_transition_timer);
+        p_info->dir = GALLERY_DIR_BACKWARD;
+        bl_frame_timer_restart(p_info->p_transition_timer);
     }
 }
 
 static void _gallery_image_frame_update_callback(bl_Entity* p_entity) {
-    if(!_autoplay) _gallery_image_selectable();
+    _GalleryInfo* p_info = p_entity->p_ctx;
+
+    _gallery_image_selectable(p_entity->p_ctx);
 }
 
 static void _gallery_image_frame_exit_callback(bl_Entity* p_entity) {
-    bl_frame_timer_delete(_p_transition_timer);
-    bl_frame_timer_delete(_p_wait_timer);
-    _p_image_current->img_unload(_p_image_current);
+    _GalleryInfo* p_info = p_entity->p_ctx;
+
+    bl_frame_timer_delete(p_info->p_transition_timer);
+    bl_frame_timer_delete(p_info->p_wait_timer);
+    p_info->p_image_current->img_unload(p_info->p_image_current);
+    p_info->itr = 0;
+
     REG_BLDY = 0;
-    _current_image_pair = 0;
 }
 
 static bl_EntityVTable _gallery_image_callback_info = {
@@ -150,32 +174,4 @@ static bl_EntityVTable _gallery_image_callback_info = {
 
 bl_EntityVTable get_selectable_gallery_entity_callbacks(void) {
     return _gallery_image_callback_info;
-}
-
-void set_selectable_gallery_autoplay(bl_bool autoplay) {
-    _autoplay = autoplay;
-    if(autoplay) {
-        bl_frame_timer_restart(_p_wait_timer);
-    } else {
-        bl_frame_timer_stop(_p_wait_timer);
-    }
-}
-
-bl_bool get_selectable_gallery_auto(void) {
-    return _autoplay;
-}
-
-void set_selectable_gallery_autoplay_wait_frames(bl_u32 frames) {
-    _wait_frames = frames;
-
-    bl_bool was_running = _p_wait_timer->is_running;
-
-    bl_frame_timer_delete(_p_wait_timer);
-    _p_wait_timer = bl_frame_timer_get(_wait_frames, _wait_timer_callback, BL_NULL);
-
-    if(was_running) bl_frame_timer_restart(_p_wait_timer);
-}
-
-bl_u32 get_selectable_gallery_autoplay_wait_frames(void) {
-    return _wait_frames;
 }

@@ -101,13 +101,18 @@ echo "#define ${impl_guard}" >> "${impl_file}"
 echo "" >> "${impl_file}"
 echo "#include \"bl_common.h\"" >> "${impl_file}"
 echo "" >> "${impl_file}"
-echo "BL_STRUCT GalleryImagePair {" >> "${impl_file}"
-echo "    bl_u32 hi_res;" >> "${impl_file}"
-echo "    bl_u32 low_res;" >> "${impl_file}"
-echo "} GalleryImagePair;" >> "${impl_file}"
-echo "" >> "${impl_file}"
+#echo "BL_STRUCT GalleryImagePair {" >> "${impl_file}"
+#echo "    bl_u32 hi_res;" >> "${impl_file}"
+#echo "} GalleryImagePair;" >> "${impl_file}"
+#echo "" >> "${impl_file}"
 echo "#define IMAGE_PAIR_NUM ${file_num}" >> "${impl_file}"
-echo "static GalleryImagePair _image_pairs[IMAGE_PAIR_NUM] = {" >> "${impl_file}"
+#echo "static GalleryImagePair _image_pairs[IMAGE_PAIR_NUM] = {" >> "${impl_file}"
+echo "static bl_ImageType _intro_image_pairs[2] = {" >> "${impl_file}"
+echo "    BL_IMAGE_INTRO," >> "${impl_file}"
+echo "    BL_IMAGE_INTRO_SECOND," >> "${impl_file}"
+echo "};" >> "${impl_file}"
+
+echo "static bl_ImageType _image_pairs[IMAGE_PAIR_NUM] = {" >> "${impl_file}"
 
 # custom intro shit
 echo "#include \"intro.h\"" >> "${header_file}"
@@ -148,10 +153,10 @@ for ((i = 0; i < file_num; i++)); do
     echo "    X(${file_8bpp_caps}, ${file_8bpp_pfx}, 8) \\" >> "${mapped_file}"
 
     # Implementation
-    echo "    {" >> "${impl_file}"
-    echo "        .hi_res = BL_IMAGE_${file_8bpp_caps}," >> "${impl_file}"
-    echo "        .low_res = BL_IMAGE_${file_4bpp_caps}" >> "${impl_file}"
-    echo "    }," >> "${impl_file}"
+    echo "    BL_IMAGE_${file_8bpp_caps}," >> "${impl_file}"
+    #echo "    {" >> "${impl_file}"
+    #echo "        .hi_res = BL_IMAGE_${file_8bpp_caps}," >> "${impl_file}"
+    #echo "    }," >> "${impl_file}"
 done
 
 

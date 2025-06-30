@@ -94,7 +94,6 @@ echo "" >> "${impl_file}"
 echo "#include \"bl_common.h\"" >> "${impl_file}"
 echo "" >> "${impl_file}"
 echo "BL_STRUCT GalleryImagePair {" >> "${impl_file}"
-echo "    bl_u32 hi_res;" >> "${impl_file}"
 echo "    bl_u32 low_res;" >> "${impl_file}"
 echo "} GalleryImagePair;" >> "${impl_file}"
 echo "" >> "${impl_file}"
@@ -137,7 +136,6 @@ for ((i = 0; i < file_num; i++)); do
 
     # Implementation
     echo "    {" >> "${impl_file}"
-    echo "        .hi_res = BL_IMAGE_${file_8bpp_caps}," >> "${impl_file}"
     echo "        .low_res = BL_IMAGE_${file_4bpp_caps}" >> "${impl_file}"
     echo "    }," >> "${impl_file}"
 done

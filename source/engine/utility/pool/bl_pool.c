@@ -35,6 +35,7 @@ bl_PoolIterator bl_pool_iterator_init(bl_Pool* p_pool) {
         .p_pool = p_pool,
         .remaining_mask = p_pool->active_flags
     };
+
     return it;
 }
 

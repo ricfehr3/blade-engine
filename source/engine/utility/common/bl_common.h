@@ -198,13 +198,15 @@ typedef struct {
         bl_FatPtrInfo info;                                                    \
     } type##FatPtr;
 
-#define BL_MAKE_FAT_POINTER_STATIC_ARRAY(type, len) \
+//#define BL_MAKE_FAT_POINTER_STATIC_ARRAY(type, len) \
 
 
 BL_MAKE_TYPED_FAT_POINTER(bl_u8);
 BL_MAKE_TYPED_FAT_POINTER(bl_u16);
 BL_MAKE_TYPED_FAT_POINTER(bl_u32);
 
+// TODO: these don't work with struct members cuz the '.', you
+// shoudl fix this and use it in the gallery
 #define BL_ARRAY_AT_ITR(array) array.arr[array.info.itr]
 #define BL_ARRAY_AT_INC_ITR(array) array.arr[array.info.itr++]
 #define BL_ARRAY_REMAINING(array) array.info.len - array.info.itr
