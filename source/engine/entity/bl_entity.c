@@ -21,13 +21,13 @@ void bl_unload_entities(void) {
     _active_entity_offset = 0;
 }
 
-bl_bool bl_load_entity(bl_EntityVTable entity_info) {
+bl_Entity* bl_load_entity(bl_EntityVTable entity_info) {
     if(_active_entity_offset == BL_MAX_ACTIVE_ENTITIES) return bl_false;
     bl_Entity* p_entity = &_entities[_active_entity_offset];
     p_entity->vtable = entity_info;
     p_entity->vtable.init_cb(p_entity);
     _active_entity_offset++;
-    return bl_true;
+    return p_entity;
 }
 
 void bl_entity_update(void) {

@@ -113,9 +113,9 @@ void bl_unload_entities(void);
  *
  * @param[in] entity_callback_info: Pointer to struct with function pointers to
  * the entities callback.
- * @returns bl_true if successful, false otherwise
+ * @returns Pointer to the entity if sucessful, BL_NULL otherwise
  */
-bl_bool bl_load_entity(bl_EntityVTable entity_callback_info);
+bl_Entity* bl_load_entity(bl_EntityVTable entity_callback_info);
 
 /**
  * @brief Process update frame for loaded entities
