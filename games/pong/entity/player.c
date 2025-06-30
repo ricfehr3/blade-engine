@@ -37,7 +37,6 @@ static bl_EntityVTable _player_callback_info = {
 };
 
 static void _player_init_callback(bl_Entity* p_entity) {
-    // TODO: this is temporary
     p_entity->p_ctx = &_player;
 
     _PlayerInfo* p_player = p_entity->p_ctx;

@@ -37,6 +37,8 @@ static void _ball_destroy_callback(bl_Entity* p_entity);
 
 static void _ball_on_collision_callback(bl_Collider* p_collider_me, bl_Collider* p_collider_other);
 
+BL_DEFINE_POOL_TYPE(_ball, _BallInfo, 4);
+
 static bl_EntityVTable _ball_callback_info = {
     .init_cb = _ball_init_callback,
     .frame_update_cb = _ball_frame_update_callback,
@@ -64,8 +66,6 @@ static void _push_noise_event(void) {
 
     bl_push_event(event);
 }
-
-BL_DEFINE_POOL_TYPE(_ball, _BallInfo, 4);
 
 static void _ball_init_callback(bl_Entity* p_entity) {
     p_entity->p_ctx = bl_pool_get_free_entry(&_ball_pool);

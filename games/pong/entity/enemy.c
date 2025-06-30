@@ -52,9 +52,6 @@ static bl_fixed _enemy_get_force(bl_Entity* p_entity) {
 
     bl_fixed deriv = p_entity->pos.x - prev_pos;
     bl_fixed prop = _next_sprite_pos.x - p_entity->pos.x;
-    //bl_fixed prop = _next_sprite_pos.x - p_entity->pos.x -
-        //bl_fixed_div(p_entity->p_collider->info.box.offset.x, BL_INT_TO_FIXED(4));
-    //bl_fixed prop = 0;
     bl_fixed tmp = bl_fixed_mul(prop, kp) - bl_fixed_mul(deriv, kd);
     if(bl_abs(tmp) > max_speed) tmp = max_speed * bl_sign(tmp);
 
