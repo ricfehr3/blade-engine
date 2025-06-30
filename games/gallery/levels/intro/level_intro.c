@@ -8,7 +8,6 @@
 
 #include "bl_audio.h"
 
-#include "gallery_intro.h"
 #include "selectable_gallery.h"
 
 #include "sound_intro.h"
