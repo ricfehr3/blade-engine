@@ -135,7 +135,7 @@ typedef void (*bl_EventHandler)(const bl_Event* p_event);
 /**
  * @brief Initialize or Reset event system
  */
-void bl_init_events(void);
+void bl_events_init(void);
 
 /**
  * @brief Register an event and it's callback into the event system

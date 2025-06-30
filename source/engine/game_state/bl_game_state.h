@@ -56,7 +56,7 @@ BL_STRUCT {
 /**
  * @brief Initialize Game States
  */
-void bl_init_game_states(void);
+void bl_game_states_init(void);
 
 /**
  * @brief Run single frame update for current game state

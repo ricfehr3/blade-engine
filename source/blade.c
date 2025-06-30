@@ -12,16 +12,16 @@
 #include "engine/physics/rigidbody/bl_rigidbody.h"
 
 void bl_init(void) {
-    bl_init_entities();
-    bl_init_events();
-    bl_level_init();
-    bl_init_game_states();
-    bl_sprite_init();
+    bl_collider_init();
+    bl_entities_init();
+    bl_events_init();
     bl_frame_timers_init();
+    bl_game_states_init();
+    bl_level_init();
     bl_platform_init();
     bl_random_init();
-    bl_collider_init();
     bl_rigidbody_init();
+    bl_sprite_init();
 }
 
 void bl_run(void) {

@@ -8,7 +8,7 @@ static void _entity_set_all_values_zero(void);
 static bl_Entity _entities[BL_MAX_ACTIVE_ENTITIES] = {0};
 static bl_u32 _active_entity_offset = 0;
 
-void bl_init_entities(void) {
+void bl_entities_init(void) {
     bl_unload_entities();
     _entity_set_all_values_zero();
 }

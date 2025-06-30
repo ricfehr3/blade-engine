@@ -68,7 +68,7 @@ static void _change_state(bl_GameStateType new_state, void* context);
 /////└─────────────────────────────────────────────────────┘/////
 
 // Register event for state changes
-void bl_init_game_states(void) {
+void bl_game_states_init(void) {
     bl_register_event_handler(BL_EVENT_TYPE_CHANGE_GAME_STATE, _change_state_event_handler);
 }
 

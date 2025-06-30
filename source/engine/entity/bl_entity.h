@@ -98,7 +98,7 @@ BL_STRUCT bl_Entity {
 /**
  * @brief Init/Reset entities system to default state
  */
-void bl_init_entities(void);
+void bl_entities_init(void);
 
 /**
  * @brief Unload entities and call destroy callbacks on loaded entities

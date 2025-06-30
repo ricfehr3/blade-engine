@@ -8,7 +8,7 @@ BL_MAKE_TYPED_QUEUE(_event_queue, BL_MAX_QUEUE_EVENTS, bl_Event);
 
 static bl_EventHandler _handlers[BL_EVENT_TYPE_MAX][BL_MAX_EVENT_HANDLERS] = {0};
 
-void bl_init_events(void) {
+void bl_events_init(void) {
     BL_MEMSET(_handlers, 0, sizeof(_handlers));
 }
 
