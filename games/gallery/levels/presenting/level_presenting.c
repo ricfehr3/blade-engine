@@ -1,33 +1,64 @@
-#include BL_PLATFORM_HEADER_FILE
-
-#include "gallery.h"
-
-#include "level_presenting.h"
+/******************************************************************************
+ *                                  HEADERS                                   *
+ ******************************************************************************/
 
 #include "bl_audio.h"
+#include "bl_gui.h"
+#include "bl_level.h"
+#include "bl_input.h"
+#include "bl_widget.h"
 
-#include "bl_game_state.h"
-
-//#include "sound_shit.h"
-#include "sound_star.h"
-//#include "gallery_image.h"
-#include "selectable_gallery.h"
+#include "image_gallery.h"
 #include "image_pairs.h"
 
+#include "level_presenting.h"
+#include "gallery.h"
 
-#include "bl_input.h"
+#include "sound_star.h"
 
-#include "bl_widget.h"
-#include "bl_gui.h"
+
+/******************************************************************************
+ *                                  MACROS                                    *
+ ******************************************************************************/
 
 #define INSTRUCTIONS_IMAGE_X           2
 #define INSTRUCTIONS_IMAGE_Y         126
+
+
+/******************************************************************************
+ *                                  ENUMS                                     *
+ ******************************************************************************/
+
+
+/******************************************************************************
+ *                                 STRUCTS                                    *
+ ******************************************************************************/
+
+
+/******************************************************************************
+ *                     STATIC FUNCTIONS DECLARATIONS                          *
+ ******************************************************************************/
+
+static void _init_gui(void);
+static void _level_init(void* p_context);
+static void _level_update(void* p_context);
+static void _level_exit(void* p_context);
+
+
+/******************************************************************************
+ *                             STATIC VARIABLES                               *
+ ******************************************************************************/
 
 static bl_AudioPlayer* _p_audio = BL_NULL;
 static bl_GuiWidget* _p_instructions;
 
 static bl_bool _hidden = bl_false;
 static bl_u32 _image_count = 0;
+
+
+/******************************************************************************
+ *                    STATIC FUNCTIONS IMPLEMENTATIONS                        *
+ ******************************************************************************/
 
 static void _init_gui(void) {
     bl_GuiWidgetInitInfo instructions_info = {
@@ -41,7 +72,7 @@ static void _init_gui(void) {
     _p_instructions = bl_widget_get(instructions_info);
 }
 
-static void _init(void* p_context) {
+static void _level_init(void* p_context) {
     galleryGamestate* p_gs = getGameState();
 
     _image_count = 0;
@@ -62,16 +93,16 @@ static void _init(void* p_context) {
 
     _hidden = bl_false;
 
-    bl_Entity* p_gallery_entity = bl_load_entity(get_selectable_gallery_entity_callbacks());
-    set_selectable_gallery_images(p_gallery_entity, _image_pairs, IMAGE_PAIR_NUM);
+    bl_Entity* p_gallery_entity = bl_load_entity(get_image_gallery_entity_callbacks());
+    set_image_gallery_images(p_gallery_entity, _image_pairs, IMAGE_PAIR_NUM);
 
     bl_load_entity(bl_gui_get_entity_info());
 }
 
-static void _update(void* p_context) {
+static void _level_update(void* p_context) {
     if(bl_key_hit(KEY_B)) {
         galleryGamestate* p_gs = getGameState();
-        bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&p_gs->menu);
+        bl_register_level_change_event(p_gs->menu);
     } else if(bl_key_hit(KEY_L)) {
         _hidden = !_hidden;
         bl_gui_hide(_hidden);
@@ -82,10 +113,15 @@ static void _level_exit(void* p_context) {
     bl_audio_player_destroy(_p_audio);
 }
 
+
+/******************************************************************************
+ *                   EXPORTED FUNCTIONS IMPLEMENTATIONS                       *
+ ******************************************************************************/
+
 const bl_LevelCallbacksInfo get_level_presenting_callbacks_info(void) {
     static const bl_LevelCallbacksInfo _callbacks = {
-        .on_enter_cb = _init,
-        .on_update_cb = _update,
+        .on_enter_cb = _level_init,
+        .on_update_cb = _level_update,
         .on_exit_cb = _level_exit,
     };
 

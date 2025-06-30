@@ -24,14 +24,8 @@
 
 
 /******************************************************************************
- *                             STATIC VARIABLES                               *
+ *                                 STRUCTS                                    *
  ******************************************************************************/
-
-static bl_Image* _p_bg_image = BL_NULL;
-static bl_AudioPlayer* _p_audio = BL_NULL;
-
-static bl_u32 _counter = 0;
-static const bl_u32 _scale = 8;
 
 
 /******************************************************************************
@@ -41,6 +35,17 @@ static const bl_u32 _scale = 8;
 static void _level_init(void* p_context);
 static void _level_update(void* p_context);
 static void _level_exit(void* p_context);
+
+
+/******************************************************************************
+ *                             STATIC VARIABLES                               *
+ ******************************************************************************/
+
+static bl_Image* _p_bg_image = BL_NULL;
+static bl_AudioPlayer* _p_audio = BL_NULL;
+
+static bl_u32 _counter = 0;
+static const bl_u32 _scale = 8;
 
 
 /******************************************************************************

@@ -34,23 +34,8 @@ typedef enum {
 
 
 /******************************************************************************
- *                             STATIC VARIABLES                               *
+ *                                 STRUCTS                                    *
  ******************************************************************************/
-
-static const bl_u32 _cursor_offset_x = BL_INT_TO_FIXED(34);
-
-static bl_AudioPlayer* _p_audio = BL_NULL;
-static bl_Image* _p_bg_image = BL_NULL;
-
-static bl_GuiWidget* _p_theme;
-static bl_GuiWidget* _p_sound_on;
-static bl_GuiWidget* _p_sound;
-static bl_GuiWidget* _p_cursor;
-static bl_GuiWidget* _p_cursor_option;
-
-static bl_bool _flipped_prev = bl_false;
-
-static _GuiSelection _gui_selection = GUI_SEL_SOUND;
 
 
 /******************************************************************************
@@ -72,6 +57,26 @@ static void _on_confirm_selection(galleryGamestate* p_gs);
 static void _level_init(void* p_context);
 static void _level_update(void* p_context);
 static void _level_exit(void* p_context);
+
+
+/******************************************************************************
+ *                             STATIC VARIABLES                               *
+ ******************************************************************************/
+
+static const bl_u32 _cursor_offset_x = BL_INT_TO_FIXED(34);
+
+static bl_AudioPlayer* _p_audio = BL_NULL;
+static bl_Image* _p_bg_image = BL_NULL;
+
+static bl_GuiWidget* _p_theme;
+static bl_GuiWidget* _p_sound_on;
+static bl_GuiWidget* _p_sound;
+static bl_GuiWidget* _p_cursor;
+static bl_GuiWidget* _p_cursor_option;
+
+static bl_bool _flipped_prev = bl_false;
+
+static _GuiSelection _gui_selection = GUI_SEL_SOUND;
 
 
 /******************************************************************************

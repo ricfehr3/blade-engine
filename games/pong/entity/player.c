@@ -1,18 +1,34 @@
-#include "bl_gba_image.h"
+/******************************************************************************
+ *                                  HEADERS                                   *
+ ******************************************************************************/
+
+#include "bl_collider.h"
+#include "bl_input.h"
 #include "bl_math.h"
-#include "blade.h"
+#include "bl_rigidbody.h"
+#include "bl_sprite.h"
+
 #include "pong.h"
 #include "player.h"
 #include "paddle.h"
 
-#include "bl_collider.h"
-#include "bl_input.h"
-#include "bl_rigidbody.h"
-#include "bl_sin_cos_lookup.h"
-#include "bl_sprite.h"
+
+/******************************************************************************
+ *                                  MACROS                                    *
+ ******************************************************************************/
 
 #define PLAYER_START_X BL_INT_TO_FIXED(BL_SCREEN_WIDTH / 2)
 #define PLAYER_START_Y BL_INT_TO_FIXED(150)
+
+
+/******************************************************************************
+ *                                  ENUMS                                     *
+ ******************************************************************************/
+
+
+/******************************************************************************
+ *                                 STRUCTS                                    *
+ ******************************************************************************/
 
 BL_STRUCT _PlayerInfo {
     bl_Sprite* p_sprite;
@@ -20,7 +36,10 @@ BL_STRUCT _PlayerInfo {
     bl_Collider* p_collider;
 } _PlayerInfo;
 
-static _PlayerInfo _player;
+
+/******************************************************************************
+ *                     STATIC FUNCTIONS DECLARATIONS                          *
+ ******************************************************************************/
 
 static void _player_init_callback(bl_Entity* p_entity);
 static void _player_frame_update_callback(bl_Entity* p_entity);
@@ -28,13 +47,18 @@ static void _player_destroy_callback(bl_Entity* p_entity);
 
 static void _player_on_collision_callback(bl_Entity* p_entity_me, bl_Entity* p_entity_other);
 
+
+/******************************************************************************
+ *                             STATIC VARIABLES                               *
+ ******************************************************************************/
+
+static _PlayerInfo _player;
 static bl_Collider _player_collider;
 
-static bl_EntityVTable _player_callback_info = {
-    .init_cb = _player_init_callback,
-    .frame_update_cb = _player_frame_update_callback,
-    .destroy_cb = _player_destroy_callback,
-};
+
+/******************************************************************************
+ *                    STATIC FUNCTIONS IMPLEMENTATIONS                        *
+ ******************************************************************************/
 
 static void _player_init_callback(bl_Entity* p_entity) {
     p_entity->p_ctx = &_player;
@@ -62,6 +86,17 @@ static void _player_destroy_callback(bl_Entity* p_entity) {
     p_entity->pos.y = 0;
 }
 
+
+/******************************************************************************
+ *                   EXPORTED FUNCTIONS IMPLEMENTATIONS                       *
+ ******************************************************************************/
+
 bl_EntityVTable get_player_entity_callbacks(void) {
-    return _player_callback_info;
+    static bl_EntityVTable player_callback_info = {
+        .init_cb = _player_init_callback,
+        .frame_update_cb = _player_frame_update_callback,
+        .destroy_cb = _player_destroy_callback,
+    };
+
+    return player_callback_info;
 }

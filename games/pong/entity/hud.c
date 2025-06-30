@@ -1,25 +1,52 @@
+/******************************************************************************
+ *                                  HEADERS                                   *
+ ******************************************************************************/
+
 #include BL_PLATFORM_HEADER_FILE
 
 #include "bl_entity.h"
-#include "pong.h"
+#include "bl_event.h"
+
 #include "hud.h"
 
-#include "bl_event.h"
-#include "bl_text.h"
 
+/******************************************************************************
+ *                                  MACROS                                    *
+ ******************************************************************************/
+
+
+/******************************************************************************
+ *                                  ENUMS                                     *
+ ******************************************************************************/
+
+
+/******************************************************************************
+ *                                 STRUCTS                                    *
+ ******************************************************************************/
+
+
+/******************************************************************************
+ *                     STATIC FUNCTIONS DECLARATIONS                          *
+ ******************************************************************************/
+
+static void _score_increment_event_handler(const bl_Event* p_event);
 static void _hud_init_callback(bl_Entity* p_entity);
 static void _hud_frame_update_callback(bl_Entity* p_entity);
 static void _hud_destroy_callback(bl_Entity* p_entity);
-static void _score_increment_event_handler(const bl_Event* p_event);
 
-static bl_EntityVTable _hud_callback_info = {
-    .init_cb = _hud_init_callback,
-    .frame_update_cb = _hud_frame_update_callback,
-    .destroy_cb = _hud_destroy_callback,
-};
+
+/******************************************************************************
+ *                             STATIC VARIABLES                               *
+ ******************************************************************************/
 
 static bl_u32 _score_player;
 static bl_u32 _score_enemy;
+
+
+/******************************************************************************
+ *                    STATIC FUNCTIONS IMPLEMENTATIONS                        *
+ ******************************************************************************/
+
 static void _score_increment_event_handler(const bl_Event* p_event) {
     if(p_event->param2.boolean) {
         _score_player += p_event->param1.integer;
@@ -57,6 +84,17 @@ static void _hud_destroy_callback(bl_Entity* p_entity) {
     bl_erase_screen();
 }
 
+
+/******************************************************************************
+ *                   EXPORTED FUNCTIONS IMPLEMENTATIONS                       *
+ ******************************************************************************/
+
 bl_EntityVTable get_hud_entity_callbacks(void) {
-    return _hud_callback_info;
+    static const  bl_EntityVTable hud_callback_info = {
+        .init_cb = _hud_init_callback,
+        .frame_update_cb = _hud_frame_update_callback,
+        .destroy_cb = _hud_destroy_callback,
+    };
+
+    return hud_callback_info;
 }

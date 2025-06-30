@@ -1,18 +1,53 @@
+/******************************************************************************
+ *                                  HEADERS                                   *
+ ******************************************************************************/
+
 #include BL_PLATFORM_HEADER_FILE
-
-#include "pong.h"
-
-#include "level_1.h"
 
 #include "bl_game_state.h"
 #include "bl_image.h"
 #include "bl_timer.h"
-#include "bl_text.h"
 
-#include "chris.h"
+#include "pong.h"
+#include "level_1.h"
+
+
+/******************************************************************************
+ *                                  MACROS                                    *
+ ******************************************************************************/
+
+
+/******************************************************************************
+ *                                  ENUMS                                     *
+ ******************************************************************************/
+
+
+/******************************************************************************
+ *                                 STRUCTS                                    *
+ ******************************************************************************/
+
+
+/******************************************************************************
+ *                     STATIC FUNCTIONS DECLARATIONS                          *
+ ******************************************************************************/
+
+static void _timer_callback(void* p_context);
+static void _level_init(void* context);
+static void _level_update(void* context);
+static void _level_exit(void* context);
+
+
+/******************************************************************************
+ *                             STATIC VARIABLES                               *
+ ******************************************************************************/
 
 static bl_Image* _p_image = BL_NULL;
 static bl_FrameTimer* _p_timer = BL_NULL;
+
+
+/******************************************************************************
+ *                    STATIC FUNCTIONS IMPLEMENTATIONS                        *
+ ******************************************************************************/
 
 static void _timer_callback(void* p_context) {
     (void)p_context;
@@ -21,7 +56,7 @@ static void _timer_callback(void* p_context) {
     bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&level);
 }
 
-static void _init(void* context) {
+static void _level_init(void* context) {
     _p_image = bl_image_create(BL_IMAGE_CHRIS);
     _p_image->img_load(_p_image);
     bl_erase_screen();
@@ -35,17 +70,22 @@ static void _init(void* context) {
     bl_frame_timer_start(_p_timer);
 }
 
-static void _update(void* context) {}
+static void _level_update(void* context) {}
 
 static void _level_exit(void* context) {
     _p_image->img_unload(_p_image);
     tte_erase_screen();
 }
 
+
+/******************************************************************************
+ *                   EXPORTED FUNCTIONS IMPLEMENTATIONS                       *
+ ******************************************************************************/
+
 const bl_LevelCallbacksInfo get_pong_level_1_callbacks_info(void) {
     static const bl_LevelCallbacksInfo _callbacks = {
-        .on_enter_cb = _init,
-        .on_update_cb = _update,
+        .on_enter_cb = _level_init,
+        .on_update_cb = _level_update,
         .on_exit_cb = _level_exit,
     };
 

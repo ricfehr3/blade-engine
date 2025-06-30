@@ -35,20 +35,8 @@ typedef enum {
 
 
 /******************************************************************************
- *                             STATIC VARIABLES                               *
+ *                                 STRUCTS                                    *
  ******************************************************************************/
-
-static const bl_u32 _cursor_offset = BL_INT_TO_FIXED(31);
-
-static bl_AudioPlayer* _p_audio = BL_NULL;
-static bl_Image* p_bg_image = BL_NULL;
-
-static bl_GuiWidget* _p_play_button;
-static bl_GuiWidget* _p_options_button;
-static bl_GuiWidget* _p_question_button;
-static bl_GuiWidget* _p_cursor;
-
-static bl_bool _flipped_prev = bl_false;
 
 
 /******************************************************************************
@@ -68,6 +56,28 @@ static void _move_cursor(void);
 static void _level_init(void* p_context);
 static void _level_update(void* p_context);
 static void _level_exit(void* p_context);
+
+
+/******************************************************************************
+ *                             STATIC VARIABLES                               *
+ ******************************************************************************/
+
+static const bl_u32 _cursor_offset = BL_INT_TO_FIXED(31);
+
+static bl_AudioPlayer* _p_audio = BL_NULL;
+static bl_Image* p_bg_image = BL_NULL;
+
+static bl_GuiWidget* _p_play_button;
+static bl_GuiWidget* _p_options_button;
+static bl_GuiWidget* _p_question_button;
+static bl_GuiWidget* _p_cursor;
+
+static bl_bool _flipped_prev = bl_false;
+
+
+/******************************************************************************
+ *                    STATIC FUNCTIONS IMPLEMENTATIONS                        *
+ ******************************************************************************/
 
 static void _init_play_button() {
     static const bl_u32 play_button_x = BL_INT_TO_FIXED(10);
@@ -292,6 +302,7 @@ static void _level_exit(void* p_context) {
     p_bg_image = BL_NULL;
     bl_audio_player_destroy(_p_audio);
 }
+
 
 /******************************************************************************
  *                   EXPORTED FUNCTIONS IMPLEMENTATIONS                       *

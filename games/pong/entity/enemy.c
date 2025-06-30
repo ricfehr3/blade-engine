@@ -1,21 +1,32 @@
-#include "bl_gba_image.h"
+/******************************************************************************
+ *                                  HEADERS                                   *
+ ******************************************************************************/
+
+#include "bl_collider.h"
+#include "bl_event.h"
 #include "bl_math.h"
-#include "blade.h"
+#include "bl_sprite.h"
 
 #include "pong.h"
 #include "enemy.h"
 #include "paddle.h"
 
-#include "bl_sin_cos_lookup.h"
-#include "bl_collider.h"
-#include "bl_event.h"
-#include "bl_random.h"
-#include "bl_sprite.h"
 
-#include "player_block.h"
+/******************************************************************************
+ *                                  MACROS                                    *
+ ******************************************************************************/
 
 #define ENEMY_START_X BL_INT_TO_FIXED(BL_SCREEN_WIDTH / 2)
 #define ENEMY_START_Y BL_INT_TO_FIXED(5)
+
+/******************************************************************************
+ *                                  ENUMS                                     *
+ ******************************************************************************/
+
+
+/******************************************************************************
+ *                                 STRUCTS                                    *
+ ******************************************************************************/
 
 BL_STRUCT _EnemyInfo {
     bl_Sprite* p_sprite;
@@ -23,25 +34,41 @@ BL_STRUCT _EnemyInfo {
     bl_Collider* p_collider;
 } _EnemyInfo;
 
-static bl_Vec2D _next_sprite_pos;
-static bl_RigidBody _enemy_rigidbody;
 
-static bl_Collider _enemy_collider;
+/******************************************************************************
+ *                     STATIC FUNCTIONS DECLARATIONS                          *
+ ******************************************************************************/
 
 static void _move_enemy_event_handler(const bl_Event* p_event);
 static bl_fixed _enemy_get_force(bl_Entity* p_entity);
+
+static void _enemy_on_collision_callback(bl_Entity* p_entity_me, bl_Entity* p_entity_other);
 
 static void _enemy_init_callback(bl_Entity* p_entity);
 static void _enemy_frame_update_callback(bl_Entity* p_entity);
 static void _enemy_destroy_callback(bl_Entity* p_entity);
 
-static void _enemy_on_collision_callback(bl_Entity* p_entity_me, bl_Entity* p_entity_other);
+
+/******************************************************************************
+ *                             STATIC VARIABLES                               *
+ ******************************************************************************/
+
+static bl_Vec2D _next_sprite_pos;
+static bl_RigidBody _enemy_rigidbody;
+
+static bl_Collider _enemy_collider;
+
+static _EnemyInfo _enemy;
+
+
+/******************************************************************************
+ *                    STATIC FUNCTIONS IMPLEMENTATIONS                        *
+ ******************************************************************************/
 
 static void _move_enemy_event_handler(const bl_Event* p_event) {
     _next_sprite_pos = p_event->param1.vec2d;
 }
 
-// TODO Changing the fixed point resolution made this bad! Still works but isn't fun
 static bl_fixed _enemy_get_force(bl_Entity* p_entity) {
     static bl_s32 prev_pos = ENEMY_START_X;
 
@@ -60,13 +87,8 @@ static bl_fixed _enemy_get_force(bl_Entity* p_entity) {
     return tmp;
 }
 
-static bl_EntityVTable _enemy_callback_info = {
-    .init_cb = _enemy_init_callback,
-    .frame_update_cb = _enemy_frame_update_callback,
-    .destroy_cb = _enemy_destroy_callback,
-};
-
-_EnemyInfo _enemy;
+static void _enemy_on_collision_callback(bl_Entity* p_entity_me, bl_Entity* p_entity_other) {
+}
 
 static void _enemy_init_callback(bl_Entity* p_entity) {
     p_entity->p_ctx = &_enemy;
@@ -95,9 +117,17 @@ static void _enemy_frame_update_callback(bl_Entity* p_entity) {
 static void _enemy_destroy_callback(bl_Entity* p_entity) {
 }
 
-static void _enemy_on_collision_callback(bl_Entity* p_entity_me, bl_Entity* p_entity_other) {
-}
+
+/******************************************************************************
+ *                   EXPORTED FUNCTIONS IMPLEMENTATIONS                       *
+ ******************************************************************************/
 
 bl_EntityVTable get_enemy_entity_callbacks(void) {
-    return _enemy_callback_info;
+    static const bl_EntityVTable enemy_callback_info = {
+        .init_cb = _enemy_init_callback,
+        .frame_update_cb = _enemy_frame_update_callback,
+        .destroy_cb = _enemy_destroy_callback,
+    };
+
+    return enemy_callback_info;
 }
