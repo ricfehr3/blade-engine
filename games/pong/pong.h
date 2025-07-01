@@ -2,6 +2,7 @@
 #define _PONG_H_
 
 #include "bl_common.h"
+#include "bl_level.h"
 
 #include "aesthetic.h"
 #include "chris.h"
@@ -29,6 +30,8 @@ typedef enum {
 typedef struct {
     bl_bool game_over;
     bl_bool win;
+    bl_level lvl_play;
+    bl_level lvl_gameover;
 } PongGameState;
 
 PongGameState* get_pong_game_state(void);

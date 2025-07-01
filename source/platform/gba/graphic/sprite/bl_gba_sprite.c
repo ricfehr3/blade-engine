@@ -8,7 +8,7 @@
 #include "tonc_memdef.h"
 #include "tonc_types.h"
 
-#define BL_MAX_SPRITES 8
+#define BL_MAX_SPRITES 32
 
 static void _load_sprite(bl_Sprite* p_sprite);
 static void _register_object_graphic_attribute(bl_ObjectGraphicAttribute* p_attr);
@@ -26,13 +26,13 @@ BL_DEFINE_POOL_TYPE_WITH_CONTEXT(_gba_sprite, bl_Sprite, bl_GbaSpriteCtx, BL_MAX
 
 OBJ_ATTR _obj_buffer[128] = {0};
 
-static bl_u32 _indices = 0;
+static bl_u32 _attr_addr_flags = 0;
 
-static u32 _obj_offset = 0;
+static bl_u32 _obj_offset = 0;
 
 void bl_gba_sprite_init(void) {
     _obj_offset = 0;
-    _indices = 0;
+    _attr_addr_flags = 0;
     oam_init(_obj_buffer, 128);
     bl_pool_init(&_gba_sprite_pool);
 }
@@ -78,7 +78,7 @@ void bl_gba_sprite_flip(bl_Sprite* p_sprite) {
 void bl_gba_sprite_change_image(bl_Sprite* p_sprite, bl_ImageType image_type) {
     bl_GbaImageData* p_data = p_sprite->p_image->p_platform_data;
 
-    _indices = bl_clear_bit(_indices, p_data->graphic_attr.palette_bank_index);
+    _attr_addr_flags = bl_clear_bit(_attr_addr_flags, p_data->graphic_attr.palette_bank_index);
     p_data->graphic_attr.registered = bl_false;
 
     bl_image_destroy(p_sprite->p_image);
@@ -112,9 +112,9 @@ static void _load_sprite(bl_Sprite* p_sprite) {
 
 static bl_s32 _get_open_index() {
     for(bl_u32 i = 0; i < BL_MAX_SPRITES; i++) {
-        bl_bool set = bl_get_bit(_indices, i);
+        bl_bool set = bl_get_bit(_attr_addr_flags, i);
         if(!set) {
-            _indices = bl_set_bit(_indices, i);
+            _attr_addr_flags = bl_set_bit(_attr_addr_flags, i);
             return i;
         }
     }

@@ -17,7 +17,7 @@
 /**
  * @brief Max number of active/tracked entities
  */
-#define BL_MAX_ACTIVE_ENTITIES 16
+#define BL_MAX_ACTIVE_ENTITIES 64
 
 // Forward declare entity type
 typedef struct bl_Entity bl_Entity;

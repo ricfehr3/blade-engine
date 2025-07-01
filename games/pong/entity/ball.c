@@ -7,12 +7,8 @@
 #include "pong.h"
 #include "ball.h"
 
-#include "blade.h"
 #include "bl_collider.h"
 #include "bl_event.h"
-#include "bl_game_state.h"
-#include "bl_input.h"
-#include "bl_sin_cos_lookup.h"
 #include "bl_sprite.h"
 
 #define BALL_MAX_SPEED_X 4
@@ -37,7 +33,7 @@ static void _ball_destroy_callback(bl_Entity* p_entity);
 
 static void _ball_on_collision_callback(bl_Collider* p_collider_me, bl_Collider* p_collider_other);
 
-BL_DEFINE_POOL_TYPE(_ball, _BallInfo, 4);
+BL_DEFINE_POOL_TYPE(_ball, _BallInfo, 16);
 
 static bl_EntityVTable _ball_callback_info = {
     .init_cb = _ball_init_callback,
@@ -81,8 +77,6 @@ static void _ball_init_callback(bl_Entity* p_entity) {
     p_ball->p_sprite = bl_sprite_create(bl_vec2d_zero(), &p_entity->pos, BL_IMAGE_SMILE_BALL);
 }
 
-// TODO, combine logic with other ball in bounds function, or better yet, make the walls colliders
-// and assign callbacks
 static bl_bool _ball_in_bounds_y(bl_Entity* p_entity) {
     _BallInfo* p_ball = (_BallInfo*)p_entity->p_ctx;
 
@@ -128,28 +122,28 @@ static inline bl_fixed _get_paddle_halfway_point(bl_Collider* p_collider_me, bl_
     return p_collider_other->p_entity->pos.x + (p_collider_other->info.box.offset.x / 2);
 }
 
-static void _ball_on_collision_callback(bl_Collider* p_collider_me, bl_Collider* p_collider_other) {
-    if(p_collider_me->type == COLLIDER_BALL &&
+static void _ball_on_collision_callback(bl_Collider* p_collider_ball, bl_Collider* p_collider_other) {
+    if(p_collider_ball->type == COLLIDER_BALL &&
         (p_collider_other->type == COLLIDER_PLAYER ||
-        p_collider_other->type == COLLIDER_ENEMY))  {
+         p_collider_other->type == COLLIDER_ENEMY))  {
 
         static const bl_fixed y_speed_increase = BL_FIXED_SCALE_FACTOR / 16;
-        bl_u32 y_me = p_collider_me->p_entity->pos.y;
-        bl_u32 y_other = p_collider_other->p_entity->pos.y;
+
+        bl_Vec2D ball_pos = p_collider_ball->p_entity->pos;
+        bl_Vec2D paddle_pos = p_collider_other->p_entity->pos;
         bl_u32 y_bound = p_collider_other->info.box.offset.y;
 
-        if(y_me > y_other - y_bound &&
+        _BallInfo* p_ball = (_BallInfo*)p_collider_ball->p_entity->p_ctx;
+
+        if(ball_pos.y > paddle_pos.y - y_bound &&
            p_collider_other->type == COLLIDER_PLAYER)  {
-            y_me = y_other - y_bound - BL_INT_TO_FIXED(1);
+            ball_pos.y = paddle_pos.y - y_bound - BL_INT_TO_FIXED(1);
         }
 
-        if(y_me < y_other &&
+        if(ball_pos.y < paddle_pos.y &&
            p_collider_other->type == COLLIDER_ENEMY)  {
-            // TODO: see if this can be replaced with y_bound
-            y_me = y_other + p_collider_me->info.box.offset.y + BL_INT_TO_FIXED(1);
+            ball_pos.y = y_bound + BL_INT_TO_FIXED(1);
         }
-
-        _BallInfo* p_ball = (_BallInfo*)p_collider_me->p_entity->p_ctx;
 
         p_ball->vel.y = -p_ball->vel.y;
 
@@ -159,7 +153,7 @@ static void _ball_on_collision_callback(bl_Collider* p_collider_me, bl_Collider*
             p_ball->vel.y += bl_sign(p_ball->vel.y) * y_speed_increase;
         }
 
-        bl_s32 distance = p_collider_me->p_entity->pos.x - _get_paddle_halfway_point(p_collider_me, p_collider_other);
+        bl_s32 distance = p_collider_ball->p_entity->pos.x - _get_paddle_halfway_point(p_collider_ball, p_collider_other);
         p_ball->vel.x += distance / 16;
 
         if(bl_abs(p_ball->vel.x) > BL_INT_TO_FIXED(BALL_MAX_SPEED_X)) {

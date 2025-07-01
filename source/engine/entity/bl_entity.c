@@ -1,7 +1,4 @@
 #include "bl_entity.h"
-#include "bl_math.h"
-#include "bl_memory.h"
-#include "bl_sprite.h"
 
 static void _entity_set_all_values_zero(void);
 

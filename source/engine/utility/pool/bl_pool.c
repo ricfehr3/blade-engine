@@ -8,6 +8,7 @@ void bl_pool_init(bl_Pool* p_pool) {
 void* bl_pool_get_entry_ctx(bl_Pool* p_pool, void* p_entry) {
     bl_u32 offset = (bl_u32)p_entry - (bl_u32)p_pool->p_data;
     bl_u32 index = offset / p_pool->element_size;
+
     return (bl_char*)p_pool->p_ctx_data + index * p_pool->ctx_element_size;
 }
 
