@@ -8,6 +8,7 @@
 #include "bl_input.h"
 #include "bl_timer.h"
 #include "gallery.h"
+#include "tonc_memdef.h"
 #include "tonc_memmap.h"
 
 #include "image_pairs.h"
@@ -41,7 +42,7 @@ BL_STRUCT _GalleryInfo {
     bl_Image* p_image_current;
     bl_u32 itr;
 
-    bl_u32* p_images;
+    bl_ImageType* p_images;
 
     bl_bool autoplay;
 
@@ -157,7 +158,14 @@ static void _gallery_image_selectable(_GalleryInfo* p_info) {
 static void _gallery_image_frame_update_callback(bl_Entity* p_entity) {
     _GalleryInfo* p_info = p_entity->p_ctx;
 
-    _gallery_image_selectable(p_entity->p_ctx);
+    if(p_info->autoplay) {
+        if(bl_key_hit(KEY_A)) {
+            p_info->dir = GALLERY_DIR_FORWARD;
+            bl_frame_timer_restart(p_info->p_transition_timer);
+        }
+    } else {
+        _gallery_image_selectable(p_entity->p_ctx);
+    }
 }
 
 static void _gallery_image_frame_exit_callback(bl_Entity* p_entity) {
@@ -192,7 +200,7 @@ bl_bool get_selectable_gallery_auto(bl_Entity* p_entity) {
     return p_info->autoplay;
 }
 
-void set_selectable_gallery_images(bl_Entity* p_entity, bl_u32* p_images, bl_u32 len) {
+void set_selectable_gallery_images(bl_Entity* p_entity, bl_ImageType* p_images, bl_u32 len) {
     _GalleryInfo* p_info = p_entity->p_ctx;
     p_info->p_images = p_images;
     p_info->image_count_max = len;

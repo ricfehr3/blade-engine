@@ -2,7 +2,7 @@ BASEDIR := $(realpath $(dir $(lastword $(MAKEFILE_LIST))))
 
 -include $(BASEDIR)/config.mk
 
-GAME ?= pong
+GAME ?= gallery
 ifeq ($(GAME),pong)
   -include $(BASEDIR)/games/pong/game_config.mk
 endif
