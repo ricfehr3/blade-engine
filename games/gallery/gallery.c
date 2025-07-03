@@ -29,11 +29,7 @@ int main() {
     _gs.sound = bl_true;
     _gs.theme = GALLERY_THEME_A;
 
-    //bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&_gs.options);
-    //bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&_gs.about);
     bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&_gs.intro);
-    //bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&_gs.menu);
-    //bl_register_game_state_change_event(BL_GAME_STATE_PLAYING, (void*)&_gs.pres);
 
     bl_run();
 

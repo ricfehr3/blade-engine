@@ -1,17 +1,12 @@
 #include "selectable_gallery.h"
 #include "bl_collider.h"
 #include "bl_common.h"
-#include "bl_event.h"
-#include "bl_gba.h"
 #include "bl_gba_image.h"
 #include "bl_image.h"
 #include "bl_input.h"
 #include "bl_timer.h"
-#include "gallery.h"
 #include "tonc_memdef.h"
 #include "tonc_memmap.h"
-
-#include "image_pairs.h"
 
 static void _gallery_image_init_callback(bl_Entity* p_entity);
 static void _gallery_image_frame_update_callback(bl_Entity* p_entity);

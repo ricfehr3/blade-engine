@@ -64,6 +64,7 @@ static void _init(void* p_context) {
 
     bl_Entity* p_gallery_entity = bl_load_entity(get_selectable_gallery_entity_callbacks());
     set_selectable_gallery_images(p_gallery_entity, _image_pairs, IMAGE_PAIR_NUM);
+    set_selectable_gallery_autoplay(p_gallery_entity, bl_false);
 
     bl_load_entity(bl_gui_get_entity_info());
 }
