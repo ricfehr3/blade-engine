@@ -34,6 +34,7 @@ bl_FrameTimer* bl_frame_timer_get(
 void bl_frame_timer_delete(bl_FrameTimer* p_timer) {
     for(bl_u32 i = 0; i < BL_MAX_FRAME_TIMERS; i++) {
         if(_frame_timers[i].in_use && &_frame_timers[i].timer == p_timer) {
+            bl_frame_timer_stop(&_frame_timers[i].timer);
             _frame_timers[i].in_use = bl_false;
         }
     }

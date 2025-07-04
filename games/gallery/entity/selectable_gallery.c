@@ -126,9 +126,9 @@ static void _transition_timer_callback(void* p_context) {
                 REG_BLDY = 0x00;
                 p_info->current_transition_state = TRANSITION_STATE_FADE_IN;
 
-                bl_frame_timer_restart(p_info->p_wait_timer);
+                if(p_info->autoplay) bl_frame_timer_restart(p_info->p_wait_timer);
 
-                break;
+                return;
             }
 
             bl_frame_timer_restart(p_info->p_transition_timer);
@@ -187,7 +187,11 @@ bl_EntityVTable get_selectable_gallery_entity_callbacks(void) {
 void set_selectable_gallery_autoplay(bl_Entity* p_entity, bl_bool autoplay) {
     _GalleryInfo* p_info = p_entity->p_ctx;
     p_info->autoplay = autoplay;
-    bl_frame_timer_restart(p_info->p_wait_timer);
+    if(p_info->autoplay) {
+        bl_frame_timer_restart(p_info->p_wait_timer);
+    } else {
+        bl_frame_timer_stop(p_info->p_wait_timer);
+    }
 }
 
 bl_bool get_selectable_gallery_auto(bl_Entity* p_entity) {

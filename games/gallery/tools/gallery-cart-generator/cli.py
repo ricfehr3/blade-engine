@@ -141,7 +141,7 @@ def send_email(cfg):
 
 def fix_menu_image(filename):
     subprocess.run([
-        "magick", filename, "-resize", "240x160!", "-colors", "256", "-colorspace", "RGB", "-depth", "8", "+dither", "-posterize", "255", filename
+        "convert", filename, "-resize", "240x160!", "-colors", "256", "-colorspace", "RGB", "-depth", "8", "+dither", "-posterize", "255", "-auto-gamma", "-auto-level", filename
         ], check=True)
 
 def run_cli(cfg):
