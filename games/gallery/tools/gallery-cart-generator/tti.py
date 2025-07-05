@@ -24,7 +24,7 @@ def write_text(text, row, draw):
         y = padding_y + (row * text_height) + (row * spacing_y)
 
         # Draw the text
-        draw.text((x, y), text, font=font, fill='#ff69b4')
+        draw.text((x, y), text, font=font, fill='#ff00ff')
 
 def make_menu_image(title, name, output_file):
         img = Image.new('RGBA', (image_width, image_height), color='#00000000')
