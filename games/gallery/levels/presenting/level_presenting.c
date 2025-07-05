@@ -20,8 +20,8 @@
 #include "bl_widget.h"
 #include "bl_gui.h"
 
-#define INSTRUCTIONS_IMAGE_X           2
-#define INSTRUCTIONS_IMAGE_Y         126
+#define INSTRUCTIONS_IMAGE_X         BL_INT_TO_FIXED(2)
+#define INSTRUCTIONS_IMAGE_Y         BL_INT_TO_FIXED(126)
 
 static bl_AudioPlayer* _p_audio = BL_NULL;
 static bl_GuiWidget* _p_instructions;
