@@ -9,7 +9,8 @@ file_pfx="file"
 file_num=0
 
 grit_4bpp="-gt -gB4 -mRtp -mLs -gzl -ftc -pn16 -pT15"
-grit_8bpp="-gt -gB8 -mRtp -mLs -gzl -ftc -pn256 -pT255"
+#grit_8bpp="-gt -gB8 -mRtp -mLs -gzl -ftc -pn256 -pT255"
+grit_8bpp="-gt -gB8 -mRtp -mLs -gzl -ftc -pn256 -pT00000"
 
 function usage() {
     echo "Usage: "
