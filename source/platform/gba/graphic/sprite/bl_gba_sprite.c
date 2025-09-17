@@ -8,7 +8,7 @@
 #include "tonc_memdef.h"
 #include "tonc_types.h"
 
-#define BL_MAX_SPRITES 32
+#define BL_MAX_SPRITES 128
 
 static void _load_sprite(bl_Sprite* p_sprite);
 static void _register_object_graphic_attribute(bl_ObjectGraphicAttribute* p_attr);
@@ -24,7 +24,7 @@ BL_STRUCT bl_GbaSpriteCtx {
 
 BL_DEFINE_POOL_TYPE_WITH_CONTEXT(_gba_sprite, bl_Sprite, bl_GbaSpriteCtx, BL_MAX_SPRITES);
 
-OBJ_ATTR _obj_buffer[128] = {0};
+OBJ_ATTR _obj_buffer[BL_MAX_SPRITES] = {0};
 
 static bl_u32 _attr_addr_flags = 0;
 
@@ -33,8 +33,8 @@ static bl_u32 _obj_offset = 0;
 void bl_gba_sprite_init(void) {
     _obj_offset = 0;
     _attr_addr_flags = 0;
-    oam_init(_obj_buffer, 128);
-    bl_pool_init(&_gba_sprite_pool);
+    oam_init(_obj_buffer, BL_MAX_SPRITES);
+    bl_pool_init(&_gba_sprite_pool, BL_MAX_SPRITES);
 }
 
 bl_Sprite* bl_gba_sprite_create(bl_Vec2D offset, bl_Vec2D* p_pos, bl_ImageType image_type) {
@@ -163,5 +163,5 @@ void bl_gba_sprite_update(void) {
         p_sprite->update(p_sprite);
     }
 
-    oam_copy(oam_mem, _obj_buffer, 128);
+    oam_copy(oam_mem, _obj_buffer, BL_MAX_SPRITES);
 }

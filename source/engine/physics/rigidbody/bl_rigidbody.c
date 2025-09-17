@@ -52,5 +52,5 @@ void bl_rigidbody_update(bl_fixed dt) {
 }
 
 void bl_rigidbody_init(void) {
-    bl_pool_init(&_gba_body_pool);
+    bl_pool_init(&_gba_body_pool, BL_MAX_RIGIDBODIES);
 }

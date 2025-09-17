@@ -12,7 +12,7 @@ static bl_bool _is_collision(bl_Collider* A, bl_Collider* B);
 BL_DEFINE_POOL_TYPE(_gba_collider, bl_Sprite, BL_MAX_COLLIDERS);
 
 void bl_collider_init(void) {
-    bl_pool_init(&_gba_collider_pool);
+    bl_pool_init(&_gba_collider_pool, BL_MAX_COLLIDERS);
 }
 
 void bl_collider_update(bl_Entity* p_entities, bl_u32 len) {

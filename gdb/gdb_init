@@ -49,7 +49,10 @@ file blade-engine.elf
 #b _is_collision
 #b bl_collider:27
 #b bl_collider_update
-b _register_object_graphic_attribute
+#b _register_object_graphic_attribute
+b bl_pool_iterator_next
+b bl_pool_iterator_init
+b bl_pool_get_free_entry
 
 target remote localhost:2345
 

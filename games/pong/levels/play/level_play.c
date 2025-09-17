@@ -52,7 +52,8 @@ static void _level_init(void* context) {
     bl_register_event_handler(BL_EVENT_TYPE_GAME_OVER, _game_over_event_handler);
 
     bl_load_entity(get_player_entity_callbacks());
-    for(int i = 0; i < 14; i++) bl_load_entity(get_ball_entity_callbacks());
+    //for(int i = 0; i < 14; i++) bl_load_entity(get_ball_entity_callbacks());
+    for(int i = 0; i < 5; i++) bl_load_entity(get_ball_entity_callbacks());
     bl_load_entity(get_hud_entity_callbacks());
     bl_load_entity(get_enemy_entity_callbacks());
 }
